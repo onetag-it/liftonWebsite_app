@@ -1,14 +1,3 @@
-<<<<<<< HEAD
-import React from 'react';
-
-export default function Button({ children, onClick, className = '' }) {
-  return (
-    <button onClick={onClick} className={`px-4 py-2 rounded-md bg-primary text-white ${className}`}>
-      {children}
-    </button>
-  );
-}
-=======
 
 import React from 'react';
 
@@ -29,4 +18,3 @@ const Button = ({ children, variant = 'primary', className = '', ...props }) => 
 };
 
 export default Button;
->>>>>>> your-branch-dev-aman
