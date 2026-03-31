@@ -8,8 +8,10 @@ module.exports = {
         text: '#171717',
         background: '#ffffff',
       },
-      fontFamily: {
-        sans: ['Poppins', 'ui-sans-serif', 'system-ui'],
+     fontFamily: {
+        // This makes Poppins the default for the whole Lifton site
+        sans: ['Poppins', 'sans-serif'],
+        poppins: ['Poppins', 'sans-serif'],
       },
     },
   },
