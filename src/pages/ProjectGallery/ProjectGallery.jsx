@@ -31,7 +31,7 @@ const ProjectGallery = () => {
             </p>
           </div>
 
-          {/* Filter Pills */}
+         {/* Filter Pills */}
             <div className="flex flex-wrap justify-center gap-3">
               {categories.map((cat) => (
                 <button
@@ -48,22 +48,24 @@ const ProjectGallery = () => {
             </div>
         </div>
 
-        {/* Gallery Grid - Responsive Layout */}
+        {/* Gallery Grid - Fixed: Jiggling issue solved with layout="position" */}
         <motion.div 
           layout
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 min-h-[600px]"
         >
-          <AnimatePresence mode='popLayout'>
+          <AnimatePresence mode='popLayout' initial={false}>
             {filteredProjects.map((project) => (
               <motion.div
                 key={project.id}
-                layout // Crucial for smooth position changes
-                initial={{ opacity: 0, scale: 0.8, y: 20 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.8, transition: { duration: 0.2 } }}
+                layout="position" 
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.9 }}
                 transition={{ 
-                  duration: 0.5, 
-                  ease: [0.43, 0.13, 0.23, 0.96] // Smooth cubic-bezier
+                  type: "spring",
+                  stiffness: 260,
+                  damping: 25,
+                  mass: 1
                 }}
                 className="group relative h-[350px] md:h-[400px] rounded-[2rem] md:rounded-[2.5rem] overflow-hidden bg-slate-200 cursor-pointer shadow-md hover:shadow-2xl transition-all"
                 onClick={() => setSelectedImg(project)}
@@ -74,13 +76,8 @@ const ProjectGallery = () => {
                   className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
                 />
 
-                {/* Gallery Grid Card Overlay */}
-                <div className={`
-                  absolute inset-0 bg-gradient-to-t from-[#0A1D56]/90 via-[#0A1D56]/20 to-transparent 
-                  /* Mobile: Always Visible | Desktop: On Hover */
-                  opacity-100 md:opacity-0 md:group-hover:opacity-100 
-                  transition-all duration-500 flex flex-col justify-end p-6 md:p-10
-                `}>
+                {/* Card Overlay - Responsive opacity */}
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0A1D56]/90 via-[#0A1D56]/20 to-transparent opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-all duration-500 flex flex-col justify-end p-6 md:p-10">
                   <div className="flex justify-between items-end">
                     <div className="transform translate-y-0 md:translate-y-4 md:group-hover:translate-y-0 transition-transform duration-500">
                       <span className="text-blue-400 text-[10px] md:text-xs font-black uppercase tracking-widest block mb-1">
@@ -101,7 +98,7 @@ const ProjectGallery = () => {
         </motion.div>
       </div>
 
-      {/* Lightbox Overlay - Mobile Optimized */}
+      {/* Lightbox Overlay - Fully Fullscreen & Responsive */}
       <AnimatePresence>
         {selectedImg && (
           <motion.div
@@ -120,21 +117,21 @@ const ProjectGallery = () => {
             </button>
             
             {/* Image Container */}
-            <div className="relative w-full max-w-5xl h-full flex items-center justify-center pointer-events-none">
+            <div className="relative w-full max-w-5xl h-full flex flex-col items-center justify-center">
                 <motion.img
-                  initial={{ scale: 0.9, opacity: 0 }}
-                  animate={{ scale: 1, opacity: 1 }}
-                  exit={{ scale: 0.9, opacity: 0 }}
+                  initial={{ scale: 0.9, opacity: 0, y: 20 }}
+                  animate={{ scale: 1, opacity: 1, y: 0 }}
+                  exit={{ scale: 0.9, opacity: 0, y: 20 }}
                   src={selectedImg.img}
-                  className="max-w-full max-h-[70vh] md:max-h-[85vh] rounded-xl md:rounded-2xl object-contain shadow-2xl pointer-events-auto"
+                  className="max-w-full max-h-[70vh] md:max-h-[85vh] rounded-xl md:rounded-2xl object-contain shadow-2xl"
                 />
                 
                 {/* Details Container */}
-                <div className="absolute -bottom-16 left-0 right-0 md:bottom-0 md:left-0 text-white p-4 text-center md:text-left">
+                <div className="mt-6 text-white text-center md:text-left w-full max-w-md md:max-w-none">
                   <p className="text-blue-400 font-black uppercase tracking-widest text-xs md:text-sm mb-1">
                     {selectedImg.cat}
                   </p>
-                  <h2 className="text-2xl md:text-4xl font-bold">{selectedImg.title}</h2>
+                  <h2 className="text-2xl md:text-4xl font-bold leading-tight">{selectedImg.title}</h2>
                 </div>
             </div>
           </motion.div>
