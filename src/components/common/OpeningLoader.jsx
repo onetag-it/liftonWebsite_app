@@ -1,4 +1,7 @@
 import React, { useEffect } from 'react';
+import { motion } from 'framer-motion';
+// Fixed the import path to match your folder structure
+import ShinyText from '../ui/ShinyText'; 
 import { motion } from 'motion/react';
 import ShinyText from '../ui/ShinyText'; 
 import { cn } from '../../utils/helpers'; 
