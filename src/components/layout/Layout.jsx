@@ -1,6 +1,6 @@
 import React from 'react';
-import Navbar from '../common/navbar.jsx';
-import Footer from '../common/Footer.jsx';
+import Navbar from '../common/navbar';
+import Footer from '../common/Footer';
 
 export default function Layout({ children }) {
   return (

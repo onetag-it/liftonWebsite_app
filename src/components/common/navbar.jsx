@@ -60,7 +60,7 @@ export default function Navbar() {
           <div className="flex items-center gap-3">
             <Link
               to="/contact"
-              className="hidden lg:flex items-center gap-2 bg-[#0040c1] text-white text-[15px] font-medium px-5 py-3.5 rounded-full no-underline hover:bg-[#003399] transition-colors"
+              className="hidden lg:flex items-center gap-2 bg-[#155dfc] text-white text-[15px] font-medium px-5 py-3.5 rounded-full no-underline hover:bg-[#003399] transition-colors"
             >
               Contact Us
               {/* <ArrowForward style={{ fontSize: 16 }} /> */}
