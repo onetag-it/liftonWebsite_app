@@ -1,0 +1,50 @@
+📂 git-cmd.txt
+🚀 ESSENTIAL DAILY COMMANDS
+Task	Command
+Check Current Branch	                    git branch or git status
+Switch Branch	                            git checkout <branch-name>
+Pull Latest Code	                        git pull origin <branch-name>
+Save All Changes	                        git add .
+Commit Changes	                            git commit -m "Your description here"
+Push to GitHub	                            git push origin <branch-name>
+________________________________________
+🛠️ RECOVERY & CLEANUP (Run after Merges)
+Task	Command
+Delete node_modules	                        Remove-Item -Recurse -Force node_modules
+Clean pnpm Cache	                        pnpm store prune
+Fresh Install	                            pnpm install
+Start Dev Server	                        pnpm dev
+________________________________________
+👥 TEAM BRANCH WORKFLOW
+🟦 MAIN BRANCH (The Gold Standard)
+The stable version of the project. Only push here after testing.
+
+1.	                                        git checkout main
+2.	                                        git pull origin main (Get the latest)
+3.	                                        git merge dev-aman (Bring in your finished work)
+4.                                      	git push origin main
+🟩 DEV-AMAN (Aman's Workspace)
+Where UI/UX design, Tailwind v4 fixes, and MERN stack features happen.
+•	To start work: git checkout dev-aman
+•	To save: git add . -> git commit -m "description" -> git push origin dev-aman
+•	To get Gajju's work: git pull origin Gajju
+🟧 GAJJU (Gajendra's Workspace)
+Backend updates and core project structure.
+•	To merge Gajju's work into yours: git fetch origin -> git merge origin/Gajju
+🟨 TANMAY (Tanmay's Workspace)
+Collaboration and startup core logic.
+•	To see Tanmay's latest: git pull origin tanmay
+________________________________________
+⚠️ MERGE CONFLICT RESOLUTION
+If you see "CONFLICT (content)" in .gitignore or index.css:
+1.	Open the file in VS Code.
+2.	Find the <<<<<<< and >>>>>>> markers.
+3.	Edit the code to keep the best version.
+4.	Save the file.
+5.	Run: git add .
+6.	Run: git commit -m "Merge: Fixed conflicts"
+________________________________________
+💡 PRO-TIP FOR THE TEAM
+Before starting any new feature for Lifton, always run:
+git checkout main -> git pull origin main -> git checkout dev-aman -> git merge main
+

@@ -2,12 +2,12 @@ import { useState, useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Close, ArrowForward, Menu as MenuIcon } from '@mui/icons-material'
-
+import Logo from '../../assets/logos/Logo.svg'
 const navLinks = [
   { label: 'Home', href: '/' },
   { label: 'About', href: '/about' },
   { label: 'Services', href: '/services' },
-  { label: 'Features', href: '/features' },
+  { label: 'Products', href: '/products' },
   { label: 'Updates', href: '/updates' },
   { label: 'Contact', href: '/contact' },
 ]
@@ -35,13 +35,10 @@ export default function Navbar() {
           scrolled ? 'bg-white/90 backdrop-blur-xl shadow-sm' : 'bg-transparent'
         }`}
       >
-        <div className="flex items-center justify-between px-6 py-4 lg:px-10 xl:px-20 max-w-[1920px] mx-auto">
+       <div className="flex items-center justify-between px-6 py-4 lg:px-10 xl:px-20 max-w-[1920px] mx-auto">
           {/* logo */}
           <Link to="/" className="flex items-center gap-2 no-underline select-none">
-            <div className="w-7 h-7 rounded bg-[#0040c1] flex items-center justify-center">
-              <span className="text-white font-bold text-xs">L</span>
-            </div>
-            <span className="font-bold text-lg text-[#171717] tracking-tight">Lifton</span>
+            <img src={Logo} alt="Lifton Logo" className="w-auto h-18 object-contain" />
           </Link>
 
           {/* desktop links */}
@@ -50,7 +47,7 @@ export default function Navbar() {
               <Link
                 key={link.label}
                 to={link.href}
-                className="inline-flex items-center !px-6 !py-2.5 rounded-full text-[15px] font-medium text-[#171717]/70 hover:text-[#0040c1] hover:bg-[#d1e0ff75] transition-all no-underline"
+                className="inline-flex items-center !px-6 !py-2.5 rounded-full text-[15px] font-medium text-[#171717]/70 hover:text-[#155dfc] hover:bg-[#d1e0ff75] transition-all no-underline"
               >
                 {link.label}
               </Link>
@@ -70,7 +67,7 @@ export default function Navbar() {
             <button
               ref={btnRef}
               onClick={() => setMobileOpen(true)}
-              className={`lg:hidden relative w-11 h-11 rounded-full bg-[#0040c1] flex items-center justify-center cursor-pointer border-none p-0 z-[60] transition-opacity duration-300 ${
+              className={`lg:hidden relative w-11 h-11 rounded-full bg-[#155dfc] flex items-center justify-center cursor-pointer border-none p-0 z-[60] transition-opacity duration-300 ${
                 mobileOpen ? 'opacity-0 pointer-events-none' : 'opacity-100'
               }`}
             >
@@ -90,7 +87,7 @@ export default function Navbar() {
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
         onClick={() => setMobileOpen(false)}
-        className="fixed inset-0 bg-black/10 backdrop-blur-md z-40"
+        className="fixed inset-0 bg-black/5 backdrop-blur-sm z-40"
       />
 
       {/* 2. Floating Menu Card with Expanding Effect */}
@@ -108,19 +105,16 @@ export default function Navbar() {
           opacity: 0 
         }}
         transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1] }}
-        className="fixed top-4 left-1/2 -translate-x-1/2 w-[94vw] max-w-[85vh] max-h-[75vh] h-full z-50 flex flex-col bg-[#0040c1] rounded-[2.5rem] shadow-2xl overflow-hidden"
+        className="fixed top-4 left-1/2 -translate-x-1/2 w-[94vw] max-w-[85vh] max-h-[75vh] h-full z-50 flex flex-col bg-[#155dfc] rounded-[2.5rem] shadow-2xl overflow-hidden"
       >
         {/* Top bar inside menu */}
-        <div className="flex items-center justify-between bg-transparent p-4">
-          <div className="flex items-center gap-2">
-            <div className="w-7 h-7 rounded bg-white flex items-center justify-center">
-              <span className="text-[#0040c1] font-bold text-xs">L</span>
-            </div>
-            <span className="font-bold text-lg text-white tracking-tight">Lifton</span>
-          </div>
+        <div className="flex items-center justify-between bg-transparent p-4 bg-white">
+         <div className="flex items-center gap-2">
+          <img src={Logo} alt="Lifton Logo" className="w-auto h-14 object-contain mb-[-6px] ml-2" />
+        </div>
           <button
             onClick={() => setMobileOpen(false)}
-            className="w-11 h-11 rounded-full bg-transparent flex items-center justify-center text-[#ffff] cursor-pointer border-none"
+            className="w-11 h-11 rounded-full bg-transparent flex items-center justify-center text-[#202020] cursor-pointer border-none"
           >
             <Close style={{ fontSize: 30 }} />
           </button>
@@ -158,7 +152,7 @@ export default function Navbar() {
             </div>
             <Link
               to="/contact"
-              className="w-full text-center bg-white text-[#0040c1] font-bold text-lg py-4 rounded-full no-underline"
+              className="w-full text-center bg-white text-[#115dfc] font-bold text-lg py-4 rounded-full no-underline"
             >
               Request Quote
             </Link>

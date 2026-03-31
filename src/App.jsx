@@ -6,6 +6,9 @@ import Home from './pages/Home/Home';
 import About from './pages/About/About'; 
 // 1. Import your new Gallery component
 import ProjectGallery from './pages/ProjectGallery/ProjectGallery'; 
+import Services from './pages/Services/Services';
+import Contact from './pages/Contact/Contact';
+import Updates from './pages/Updates/Updates';
 import './styles/app.css';
 
 // 2. Helper component to fix scroll position on page change
@@ -28,6 +31,9 @@ function App() {
         
         {/* 3. Add the Gallery route to match the Link in About.jsx */}
         <Route path="/portfolio" element={<ProjectGallery />} />
+        <Route path="/services" element={<Services />} />
+        <Route path="/updates" element={<Updates />} />
+        <Route path="/contact" element={<Contact />} />
       </Routes>
       <Footer />
     </Router>
