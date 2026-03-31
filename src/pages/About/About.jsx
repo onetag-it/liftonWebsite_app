@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
+import { Link } from 'react-router-dom';
 import {
   ShieldCheck, ArrowRight, Building2, Factory,
   Quote, ChevronLeft, ChevronRight
@@ -8,12 +9,12 @@ import {
 // Swiper Imports
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, Pagination, Navigation } from 'swiper/modules';
-
-// Swiper Styles
 import 'swiper/css/bundle';
 
-// --- 1. HELPER COMPONENT: STAT COUNTER ---
-// This handles the "counting up" effect when the section enters the viewport.
+// 1. IMPORT TESTIMONIAL DATA
+import { testimonials } from '../../components/Data/AboutPageTestimonials';
+
+// --- HELPER COMPONENT: STAT COUNTER ---
 const StatCounter = ({ value }) => {
   const [count, setCount] = useState(0);
   const ref = useRef(null);
@@ -23,9 +24,8 @@ const StatCounter = ({ value }) => {
     if (isInView) {
       let start = 0;
       const end = parseInt(value);
-      const duration = 2000; // 2 seconds
-      const increment = end / (duration / 16); // 60fps approx
-
+      const duration = 2000;
+      const increment = end / (duration / 16);
       const timer = setInterval(() => {
         start += increment;
         if (start >= end) {
@@ -49,27 +49,6 @@ const About = () => {
     viewport: { once: true },
     transition: { duration: 0.8, ease: "easeOut" }
   };
-
-  const testimonials = [
-    {
-      text: "Lifton Elevators transformed our commercial complex. Their MRL technology is silent, fast, and remarkably energy-efficient.",
-      author: "Estate Manager",
-      company: "Skyline Heights",
-      image: "https://i.pravatar.cc/100?img=33"
-    },
-    {
-      text: "The customization options allowed us to match the elevator interior perfectly with our hotel's luxury lobby aesthetic.",
-      author: "Chief Architect",
-      company: "Grand Plaza",
-      image: "https://i.pravatar.cc/100?img=12"
-    },
-    {
-      text: "Our residents appreciate the smooth ride and the modern interface. The safety protocols give us total peace of mind.",
-      author: "Project Director",
-      company: "The Landmark Residencies",
-      image: "https://i.pravatar.cc/100?img=15"
-    }
-  ];
 
   return (
     <div className="min-h-screen bg-[#F9F9FF] font-sans text-slate-900 overflow-x-hidden">
@@ -114,7 +93,7 @@ const About = () => {
         </div>
       </section>
 
-      {/* 2. STATS STRIP - ANIMATED DROP & COUNT */}
+      {/* 2. STATS STRIP */}
       <section className="py-16 bg-white border-y border-slate-100 overflow-hidden">
         <div className="container mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-8">
           {[
@@ -143,17 +122,13 @@ const About = () => {
         </div>
       </section>
 
-      {/* 3. OUR MISSION - MOBILE OPTIMIZED */}
+      {/* 3. OUR MISSION */}
       <section className="py-16 md:py-24 container mx-auto px-6">
-        {/* Header: Centered on mobile, left-aligned on desktop */}
         <div className="flex flex-col md:flex-row justify-between items-center md:items-end mb-12 md:mb-16 gap-6 text-center md:text-left">
           <div className="w-full">
             <h2 className="text-3xl md:text-5xl font-bold text-[#0A1D56] leading-tight">
               The Lifton <br className="hidden md:block" /> Philosophy
             </h2>
-            <p className="text-slate-500 mt-4 md:hidden text-sm">
-              Crafting the future of vertical transit through three core pillars.
-            </p>
           </div>
           <p className="hidden md:block text-slate-500 max-w-xs border-l-2 border-blue-600 pl-4">
             Crafting the future of vertical transit through three core pillars.
@@ -161,8 +136,7 @@ const About = () => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-6">
-          {/* Pillar 1: Full width on mobile */}
-          <motion.div 
+          <motion.div
             whileHover={{ y: -5 }}
             className="md:col-span-8 bg-white p-8 md:p-12 rounded-[2rem] shadow-sm border border-slate-100 hover:shadow-md transition-all"
           >
@@ -173,8 +147,7 @@ const About = () => {
             </p>
           </motion.div>
 
-          {/* Pillar 2: Full width on mobile */}
-          <motion.div 
+          <motion.div
             whileHover={{ y: -5 }}
             className="md:col-span-4 bg-[#0A1D56] p-8 md:p-12 rounded-[2rem] text-white shadow-xl flex flex-col justify-center"
           >
@@ -185,8 +158,7 @@ const About = () => {
             </p>
           </motion.div>
 
-          {/* Pillar 3: Fluid Logistics */}
-          <motion.div 
+          <motion.div
             whileHover={{ y: -5 }}
             className="md:col-span-4 bg-slate-100 p-8 md:p-12 rounded-[2rem] flex flex-col justify-between group"
           >
@@ -199,16 +171,11 @@ const About = () => {
             </div>
           </motion.div>
 
-          {/* Fixed Image Container: Height restricted for mobile */}
-          <motion.div 
-            className="md:col-span-8 rounded-[2rem] overflow-hidden h-[250px] md:h-auto shadow-lg bg-slate-200"
-          >
+          <motion.div className="md:col-span-8 rounded-[2rem] overflow-hidden h-[250px] md:h-auto shadow-lg bg-slate-200">
             <img
               src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&q=80"
               className="w-full h-full object-cover"
               alt="Logistics Technology"
-              // Adding an onError handler to prevent the alt text look from your screenshot
-              onError={(e) => { e.target.src = 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=2070&auto=format&fit=crop'; }}
             />
           </motion.div>
         </div>
@@ -240,16 +207,20 @@ const About = () => {
         </div>
       </section>
 
-      {/* 5. PROJECT GALLERY - MOBILE OPTIMIZED */}
+      {/* 5. PROJECT GALLERY LINKED */}
       <section className="py-24 container mx-auto px-6">
-        <div className="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
+        <div className="flex flex-col md:flex-row justify-between items-center md:items-end mb-12 gap-6 text-center md:text-left">
           <div>
             <h2 className="text-4xl font-bold text-[#0A1D56]">Portfolio</h2>
             <p className="text-slate-500 mt-2">Witness our precision across global skylines.</p>
           </div>
-          <button className="bg-[#0A1D56] text-white px-8 py-3 rounded-full flex items-center gap-2 hover:bg-blue-600 transition-all shadow-lg text-sm font-bold">
-            View All Projects <ArrowRight size={18} />
-          </button>
+          <Link
+            to="/portfolio"
+            className="bg-[#0A1D56] text-white px-8 py-3 rounded-full flex items-center gap-2 hover:bg-blue-600 transition-all shadow-lg text-sm font-bold group"
+          >
+            View All Projects
+            <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
+          </Link>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -258,9 +229,9 @@ const About = () => {
             { cat: "Hospitality", title: "Hotel Interiors", img: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&q=80", shift: true },
             { cat: "Residential", title: "Luxury Living", img: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&q=80" }
           ].map((project, i) => (
-            <motion.div 
-              key={i} 
-              whileHover={{ y: -10 }} 
+            <motion.div
+              key={i}
+              whileHover={{ y: -10 }}
               className={`h-[450px] rounded-3xl bg-slate-200 overflow-hidden shadow-lg relative group ${project.shift ? 'md:translate-y-12' : ''}`}
             >
               <img src={project.img} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" alt={project.title} />
@@ -274,36 +245,74 @@ const About = () => {
         </div>
       </section>
 
-      {/* 6. TESTIMONIALS */}
-      <section className="py-32 bg-slate-50 overflow-hidden">
-        <div className="container mx-auto px-6">
-          <div className="text-center mb-16">
-            <h2 className="text-blue-600 font-bold uppercase tracking-widest text-xs mb-3">Testimonials</h2>
-            <h3 className="text-4xl md:text-5xl font-bold text-[#0A1D56]">Voices of Trust</h3>
+      {/* 6. TESTIMONIALS SECTION - UPDATED */}
+      <section className="py-20 md:py-32 bg-slate-50 overflow-hidden">
+        <style dangerouslySetInnerHTML={{ __html: `
+          .testimonial-swiper {
+            padding-bottom: 50px !important; 
+          }
+          .testimonial-swiper .swiper-pagination-bullets {
+            bottom: 0px !important;
+          }
+          .testimonial-swiper .swiper-pagination-bullet-active {
+            background: #2563eb !important;
+          }
+        `}} />
+
+        <div className="container mx-auto px-4 md:px-6">
+          <div className="text-center mb-12 md:mb-16">
+            <h2 className="text-blue-600 font-bold uppercase tracking-widest text-[10px] md:text-xs mb-3">Testimonials</h2>
+            <h3 className="text-3xl md:text-5xl font-bold text-[#0A1D56]">Voices of Trust</h3>
           </div>
 
           <div className="max-w-5xl mx-auto relative group">
+            <button className="swiper-prev absolute left-[-80px] top-1/2 -translate-y-1/2 z-10 text-slate-300 hover:text-blue-600 transition-all hidden lg:flex">
+              <ChevronLeft size={40} strokeWidth={1.5} />
+            </button>
+            <button className="swiper-next absolute right-[-80px] top-1/2 -translate-y-1/2 z-10 text-slate-300 hover:text-blue-600 transition-all hidden lg:flex">
+              <ChevronRight size={40} strokeWidth={1.5} />
+            </button>
+
             <Swiper
-              spaceBetween={30}
+              modules={[Autoplay, Pagination, Navigation]}
+              spaceBetween={20}
+              loop={true}
+              autoHeight={true} 
+              grabCursor={true}
               centeredSlides={true}
               autoplay={{ delay: 5000, disableOnInteraction: false }}
               pagination={{ clickable: true, dynamicBullets: true }}
               navigation={{ nextEl: '.swiper-next', prevEl: '.swiper-prev' }}
-              modules={[Autoplay, Pagination, Navigation]}
-              className="pb-16"
+              className="testimonial-swiper"
             >
-              {testimonials.map((item, index) => (
-                <SwiperSlide key={index}>
-                  <div className="bg-white p-8 md:p-16 rounded-[2.5rem] shadow-xl border border-slate-100 flex flex-col items-center text-center mx-4">
-                    <div className="bg-blue-50 w-16 h-16 rounded-full flex items-center justify-center mb-8">
-                      <Quote className="text-blue-600" size={32} />
+              {testimonials.map((item) => (
+                <SwiperSlide key={item.id}>
+                  {/* h-auto + min-h ensure dynamic resizing */}
+                  <div className="bg-white p-8 md:p-16 rounded-[2rem] md:rounded-[2.5rem] shadow-xl border border-slate-100 flex flex-col items-center text-center mx-2 md:mx-4 
+                                  h-auto min-h-fit md:min-h-[400px] transition-all">
+                    
+                    <div className="w-full flex-grow flex flex-col items-center">
+                      <div className="bg-blue-50 w-12 h-12 md:w-16 md:h-16 rounded-full flex items-center justify-center mb-6 md:mb-8 shrink-0">
+                        <Quote className="text-blue-600 w-6 h-6 md:w-8 md:h-8" />
+                      </div>
+
+                      <p className="text-lg md:text-2xl text-slate-700 leading-relaxed italic mb-6 md:mb-8 max-w-full break-words">
+                        "{item.text}"
+                      </p>
                     </div>
-                    <p className="text-xl md:text-2xl text-slate-700 leading-relaxed italic mb-10 max-w-3xl">"{item.text}"</p>
-                    <div className="flex flex-col items-center gap-4">
-                      <img src={item.image} className="w-16 h-16 rounded-full border-4 border-blue-100 shadow-sm" alt={item.author} />
+
+                    {/* mt-auto removed to prevent pushing to bottom of fixed container */}
+                    <div className="flex flex-col items-center gap-3 md:gap-4 mt-4 shrink-0 border-t border-slate-50 pt-6 w-full">
+                      <img 
+                        src={item.image} 
+                        className="w-14 h-14 md:w-16 md:h-16 rounded-full border-4 border-blue-100 shadow-sm object-cover" 
+                        alt={item.author} 
+                      />
                       <div>
-                        <p className="font-bold text-lg text-[#0A1D56]">{item.author}</p>
-                        <p className="text-blue-600 text-xs uppercase font-black tracking-widest">{item.company}</p>
+                        <p className="font-bold text-base md:text-lg text-[#0A1D56]">{item.author}</p>
+                        <p className="text-blue-600 text-[10px] md:text-xs uppercase font-black tracking-widest mt-1">
+                          {item.company}
+                        </p>
                       </div>
                     </div>
                   </div>
@@ -349,7 +358,7 @@ const About = () => {
                   <p className="text-blue-300 text-[10px] font-bold uppercase tracking-widest mt-2">Recyclable</p>
                 </div>
               </div>
-              <motion.button whileTap={{ scale: 0.95 }} className="mt-12 w-fit bg-blue-600 text-white px-10 py-4 rounded-full font-bold flex items-center gap-3 transition-all">
+              <motion.button whileTap={{ scale: 0.95 }} className="mt-12 w-fit bg-blue-600 text-white px-10 py-4 rounded-full font-bold flex items-center gap-3 transition-all hover:bg-blue-700">
                 Request Inquiry <ArrowRight size={20} />
               </motion.button>
             </div>
