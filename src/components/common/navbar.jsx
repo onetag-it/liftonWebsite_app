@@ -31,14 +31,14 @@ export default function Navbar() {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          scrolled ? 'bg-white/90 backdrop-blur-xl shadow-sm' : 'bg-transparent'
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+          scrolled ? 'bg-white/50 backdrop-blur-md shadow-sm' : 'bg-transparent'
         }`}
       >
-       <div className="flex items-center justify-between px-6 py-4 lg:px-10 xl:px-20 max-w-[1920px] mx-auto">
+       <div className="flex items-center justify-between px-6 py-2   lg:px-10 xl:px-20 max-w-[1920px] mx-auto">
           {/* logo */}
           <Link to="/" className="flex items-center gap-2 no-underline select-none">
-            <img src={Logo} alt="Lifton Logo" className="w-auto h-18 object-contain" />
+            <img src={Logo} alt="Lifton Logo" className="w-auto h-20  object-contain" />
           </Link>
 
           {/* desktop links */}
@@ -47,7 +47,7 @@ export default function Navbar() {
               <Link
                 key={link.label}
                 to={link.href}
-                className="inline-flex items-center !px-6 !py-2.5 rounded-full text-[15px] font-medium text-[#171717]/70 hover:text-[#155dfc] hover:bg-[#d1e0ff75] transition-all no-underline"
+                className="inline-flex items-center !px-6 !py-2.5 rounded-full text-[18px] font-medium text-[#171717]/70 hover:text-[#155dfc] hover:bg-[#d1e0ff75] transition-all no-underline"
               >
                 {link.label}
               </Link>
@@ -110,7 +110,7 @@ export default function Navbar() {
         {/* Top bar inside menu */}
         <div className="flex items-center justify-between bg-transparent p-4 bg-white">
          <div className="flex items-center gap-2">
-          <img src={Logo} alt="Lifton Logo" className="w-auto h-14 object-contain mb-[-6px] ml-2" />
+          <img src={Logo} alt="Lifton Logo" className="w-auto h-16 object-contain mb-[-6px] ml-2" />
         </div>
           <button
             onClick={() => setMobileOpen(false)}
@@ -163,7 +163,7 @@ export default function Navbar() {
   )}
 </AnimatePresence>
 
-      <div className="h-[72px]" />
+      <div className="h-[95px]" />
     </>
   )
 }

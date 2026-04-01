@@ -44,7 +44,7 @@ const ServicesPage = () => {
         </div>
 
         <div className="container mx-auto px-6 relative z-10">
-          <div className="max-w-5xl mx-auto text-center">
+          <div className="max-w-5xl mx-auto mt-[-110px] text-center">
             <div className="inline-flex items-center gap-2 px-6 py-3 rounded-full mb-8 border"
               style={{ background: `${BRAND_LIGHT}cc`, borderColor: BRAND_MID }}>
               <Sparkles size={20} style={{ color: BRAND }} />
