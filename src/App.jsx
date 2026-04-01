@@ -7,7 +7,7 @@ import Navbar from './components/common/navbar';
 import Footer from './components/common/Footer';
 
 // Pages
-import Home from './pages/Home/Home';
+import HomePage from './pages/Home/Home';
 import About from './pages/About/About'; 
 import ProjectGallery from './pages/ProjectGallery/ProjectGallery'; 
 import Services from './pages/Services/Services';
@@ -49,7 +49,7 @@ function App() {
       {/* 3. Page Routes */}
       <main className="app-content">
         <Routes>
-          <Route path="/" element={<Home />} />
+          <Route path="/" element={<HomePage />} />
           <Route path="/about" element={<About />} />
           
           {/* Matches Link in About.jsx for your Portfolio/Gallery */}
@@ -61,7 +61,7 @@ function App() {
           <Route path="/contact" element={<Contact />} />
           
           {/* Fallback for 404 - Optional */}
-          <Route path="*" element={<Home />} />
+          <Route path="*" element={<HomePage />} />
         </Routes>
       </main>
       

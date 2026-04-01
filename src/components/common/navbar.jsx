@@ -30,15 +30,24 @@ export default function Navbar() {
 
   return (
     <>
-      <header
-        className={`fixed top-0 left-0 right-0 z-50 py-[10px] transition-all duration-500 ${
-          scrolled ? 'bg-white/50 backdrop-blur-md shadow-sm' : 'bg-transparent'
-        }`}
-      >
-       <div className="flex items-center justify-between px-6 py-2  lg:px-10 xl:px-20 max-w-[1920px] mx-auto">
+         <header
+  className={`fixed top-4 left-1/2 -translate-x-1/2 z-50 transition-all duration-500 rounded-full
+    /* Base Mobile Width (for 428px screens) */
+    w-full
+    /* The specific 94% width you wanted for mobile feel */
+    min-[328px]:w-[94%] 
+    /* Desktop constraint to keep it a pill */
+    max-w-480 
+    ${
+      scrolled 
+        ? 'bg-white/70 backdrop-blur-md shadow-lg' 
+        : 'bg-transparent shadow-none'
+    }`}
+>
+       <div className="flex items-center justify-between px-4  md:px-10 lg:px-3 xl:px-3 max-w-480 mx-auto">
           {/* logo */}
           <Link to="/" className="flex items-center gap-2 no-underline select-none">
-            <img src={Logo} alt="Lifton Logo" className="w-auto h-20  object-contain" />
+            <img src={Logo} alt="Lifton Logo" className="w-auto h-20 ml-4 object-contain" />
           </Link>
 
           {/* desktop links */}
@@ -47,7 +56,7 @@ export default function Navbar() {
               <Link
                 key={link.label}
                 to={link.href}
-                className="inline-flex items-center !px-6 !py-2.5 rounded-full text-[18px] font-medium text-[#121212] hover:text-[#155dfc] hover:bg-[#d1e0ff75] transition-all no-underline"
+                className="inline-flex items-center px-2 py-3 xl:px-7 rounded-full text-[18px] font-medium text-[#121212] hover:text-[#155dfc] hover:bg-[#d1e0ff75] transition-all no-underline"
               >
                 {link.label}
               </Link>
@@ -105,12 +114,12 @@ export default function Navbar() {
           opacity: 0 
         }}
         transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1] }}
-        className="fixed top-4 left-1/2 -translate-x-1/2 w-[94vw] max-w-[85vh] max-h-[75vh] h-full z-50 flex flex-col bg-[#155dfc] rounded-[2.5rem] shadow-2xl overflow-hidden"
+        className="fixed top-4 left-1/2 -translate-x-1/2 w-[94vw] max-w-[85vh] max-h-[75vh] h-full z-50 flex flex-col bg-white/5 backdrop-blur-xl rounded-[2.5rem] shadow-2xl overflow-hidden"
       >
         {/* Top bar inside menu */}
-        <div className="flex items-center justify-between bg-transparent p-4  bg-white">
+        <div className="flex items-center justify-between p-4 ">
          <div className="flex items-center gap-2">
-          <img src={Logo} alt="Lifton Logo" className="w-auto h-16 object-contain mb-[-6px] ml-2" />
+          <img src={Logo} alt="Lifton Logo" className="w-auto h-16 object-contain mb-[-6px] ml-4" />
         </div>
           <button
             onClick={() => setMobileOpen(false)}
@@ -129,30 +138,31 @@ export default function Navbar() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3 + i * 0.05 }}
             >
-              <Link
-                to={link.href}
-                onClick={() => setMobileOpen(false)}
-                className="block py-1.5 text-[24px] font-semibold text-white no-underline opacity-90"
-              >
-                {link.label}
-              </Link>
+             <Link
+  to={link.href}
+  onClick={() => setMobileOpen(false)}
+  /* Added drop-shadow with a deep navy/dark blue (#001a4d) */
+  className="block py-1 text-[24px] font-semibold text-white no-underline opacity-90 drop-shadow-[0_2px_4px_rgba(0,26,77,0.8)] hover:opacity-100 transition-opacity"
+>
+  {link.label}
+</Link>
             </motion.div>
           ))}
         </nav>
 
         {/* Bottom section */}
         <div className="px-8 pb-6">
-          <div className="border-t border-slate-50/80 pt-6 flex flex-col items-center gap-6">
+          <div className="border-t border-[#ffffff] pt-6 flex flex-col items-center gap-6">
             <div className="flex items-center gap-4">
               {['F', 'In', 'X', 'Li'].map((icon, i) => (
-                <div key={i} className="w-10 h-10 rounded-full border border-slate-50 flex items-center justify-center text-white">
+                <div key={i} className="w-10 h-10 rounded-full border border-[#ffffff] flex items-center justify-center text-[#ffffff]">
                   <span className="text-[11px] font-bold">{icon}</span>
                 </div>
               ))}
             </div>
             <Link
               to="/contact"
-              className="w-full text-center bg-white text-[#115dfc] font-bold text-lg py-4 rounded-full no-underline"
+              className="w-full text-center bg-[#155dfc] text-white font-bold text-lg py-4 rounded-full no-underline"
             >
               Request Quote
             </Link>
@@ -164,7 +174,7 @@ export default function Navbar() {
   )}
 </AnimatePresence>
 
-      <div className="h-[92px]" />
+      <div className="h-[86px] bg-white/70 backdrop-blur-md shadow-none" />
     </>
   )
 }
