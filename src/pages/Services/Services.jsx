@@ -1,26 +1,10 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
-  Shield,
-  Zap,
-  Wind,
-  VolumeX,
-  TrendingUp,
-  Building2,
-  Phone,
-  Palette,
-  AlertTriangle,
-  Cpu,
-  Wifi,
-  BarChart3,
-  Clock,
-  CheckCircle2,
-  ArrowRight,
-  ChevronDown,
-  Sparkles,
-  Leaf,
-  Thermometer,
-  Weight
+  Shield, Zap, Wind, VolumeX, TrendingUp, Building2, Phone, Palette,
+  AlertTriangle, Cpu, Wifi, BarChart3, Clock, CheckCircle2, ArrowRight,
+  ChevronDown, Sparkles, Leaf, Thermometer, Weight, Pin, X
 } from 'lucide-react';
+import { catalogData } from '../../components/Data/elevatorData';
 
 const BRAND = '#155dfc';
 const BRAND_DARK = '#0f46c7';
@@ -28,8 +12,35 @@ const BRAND_LIGHT = '#e8effe';
 const BRAND_MID = '#c7d8fd';
 
 const ServicesPage = () => {
+  // Accordion State Management
+  const [activeCategory, setActiveCategory] = useState('cabins');
+  const [lockedCategory, setLockedCategory] = useState(null);
+
   const scrollDown = () => {
     window.scrollBy({ top: window.innerHeight, behavior: 'smooth' });
+  };
+
+  // --- Hover & Lock Mix Logic ---
+  const handleMouseEnter = (key) => {
+    if (!lockedCategory) {
+      setActiveCategory(key);
+    }
+  };
+
+  const handleMouseLeave = () => {
+    if (!lockedCategory) {
+      setActiveCategory(null);
+    }
+  };
+
+  const togglePin = (e, key) => {
+    e.stopPropagation();
+    if (lockedCategory === key) {
+      setLockedCategory(null);
+    } else {
+      setLockedCategory(key);
+      setActiveCategory(key);
+    }
   };
 
   return (
@@ -281,52 +292,62 @@ const ServicesPage = () => {
       </section>
 
       {/* ===== SECTION 5: DESIGN ===== */}
-      <section className="w-full py-20" style={{ background: `linear-gradient(135deg, ${BRAND_LIGHT} 0%, #fff 50%, #f3f0ff 100%)` }}>
-        <div className="container mx-auto px-6">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-5xl font-bold mb-4" style={{ color: '#202020' }}>
-              Bespoke <span style={{ color: BRAND }}>Interior Design</span>
-            </h2>
-            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-              Transform your elevator cabin into a stunning architectural statement with our
-              customizable design options and premium materials.
-            </p>
+    {/* ===== SECTION 5: DESIGN CATALOG ===== */}
+      <section className="w-full py-24 bg-gray-50/50">
+        <div className="container mx-auto px-6 max-w-6xl">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl md:text-5xl font-bold mb-4">Design <span style={{ color: BRAND }}>Catalog</span></h2>
+            <p className="text-gray-500 max-w-xl mx-auto text-center">Hover to preview styles, click the pin to lock your choice.</p>
           </div>
+          <div className="flex flex-col gap-6">
+            {Object.keys(catalogData).map((key) => {
+              const section = catalogData[key];
+              const isCurrentlyActive = activeCategory === key;
+              const isCurrentlyLocked = lockedCategory === key;
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {[
-              { Icon: Building2, title: 'Modern Minimalist', desc: 'Clean lines, premium stainless steel, and LED ambient lighting', tags: ['Steel', 'Glass'], grad: `linear-gradient(135deg, ${BRAND}, ${BRAND_DARK})`, tagBg: BRAND_LIGHT, tagColor: BRAND },
-              { Icon: Sparkles, title: 'Luxury Classic', desc: 'Marble finishes, brass accents, and ornate detailing', tags: ['Marble', 'Brass'], grad: 'linear-gradient(135deg, #f6ad55, #dd6b20)', tagBg: '#fef3c7', tagColor: '#b45309' },
-              { Icon: Leaf, title: 'Eco-Friendly', desc: 'Sustainable materials, bamboo panels, recycled elements', tags: ['Bamboo', 'Recycled'], grad: 'linear-gradient(135deg, #68d391, #276749)', tagBg: '#f0fff4', tagColor: '#276749' },
-              { Icon: Palette, title: 'Custom Art', desc: 'Bespoke artwork, digital displays, personalized themes', tags: ['Digital', 'Custom'], grad: 'linear-gradient(135deg, #b794f4, #6b46c1)', tagBg: '#f3f0ff', tagColor: '#6b46c1' },
-            ].map(({ Icon, title, desc, tags, grad, tagBg, tagColor }) => (
-              <div key={title} className="overflow-hidden rounded-3xl bg-white shadow-xl hover:shadow-2xl transition-all duration-300">
-                <div className="h-40 flex items-center justify-center" style={{ background: grad }}>
-                  <Icon className="text-white" size={44} />
-                </div>
-                <div className="p-5">
-                  <h3 className="font-bold text-base mb-2">{title}</h3>
-                  <p className="text-gray-600 text-sm mb-3">{desc}</p>
-                  <div className="flex gap-2 flex-wrap">
-                    {tags.map(tag => (
-                      <span key={tag} className="px-3 py-1 rounded-full text-xs font-medium"
-                        style={{ background: tagBg, color: tagColor }}>{tag}</span>
-                    ))}
+              return (
+                <div key={key} onMouseEnter={() => handleMouseEnter(key)} onMouseLeave={handleMouseLeave}
+                  className={`border-2 rounded-[2rem] transition-all duration-500 ${isCurrentlyActive ? 'bg-white shadow-2xl border-blue-100' : 'bg-white border-gray-100 opacity-80'}`}>
+                  <div className="w-full flex items-center justify-between p-6 md:p-8">
+                    <div className="flex items-center gap-6 text-left">
+                      <div className={`w-14 h-14 rounded-2xl flex items-center justify-center ${isCurrentlyActive ? 'bg-blue-600 text-white' : 'bg-gray-100 text-gray-400'}`}>
+                         <Palette size={28} />
+                      </div>
+                      <div>
+                        <span className="text-xl md:text-2xl font-bold block">{section.title}</span>
+                        {isCurrentlyLocked && <span className="text-[10px] text-blue-600 font-bold uppercase bg-blue-50 px-2 py-0.5 rounded">Pinned</span>}
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-4">
+                      <button onClick={(e) => togglePin(e, key)} className={`p-3 rounded-xl border-2 transition-all ${isCurrentlyLocked ? 'bg-blue-600 border-blue-600 text-white' : 'bg-white border-gray-100 text-gray-400 hover:text-blue-600'}`}>
+                        {isCurrentlyLocked ? <X size={20} /> : <Pin size={20} />}
+                      </button>
+                      <ChevronDown className={`transition-transform duration-300 ${isCurrentlyActive ? 'rotate-180 text-blue-600' : 'text-gray-300'}`} size={24} />
+                    </div>
+                  </div>
+                  <div className={`overflow-hidden transition-all duration-500 ${isCurrentlyActive ? 'max-h-[5000px] opacity-100 pb-10' : 'max-h-0 opacity-0'}`}>
+                    <div className="px-6 md:px-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-left">
+                      {section.items.map((item) => (
+                        <div key={item.id} className="group bg-white rounded-3xl border border-gray-100 overflow-hidden hover:shadow-xl transition-all">
+                          <div className="h-48 relative overflow-hidden flex items-center justify-center">
+                             {key.includes('shades') ? (
+                               <div className="w-full h-full" style={{ backgroundColor: item.hex, background: `linear-gradient(135deg, ${item.hex} 0%, rgba(255,255,255,0.3) 100%)` }} />
+                             ) : (
+                               <img src={item.image} alt={item.title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                                    onError={(e) => { e.target.src = "https://via.placeholder.com/400x400?text=Liftone+Design"; }} />
+                             )}
+                          </div>
+                          <div className="p-5">
+                            <h4 className="font-bold text-lg">{item.title}</h4>
+                            <p className="text-gray-500 text-xs mt-1 leading-relaxed">{item.desc}</p>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-8 grid sm:grid-cols-3 gap-4">
-            {['Premium LED Lighting', 'Touchless Controls', 'ADA Compliant'].map(label => (
-              <div key={label} className="flex items-center gap-3 p-4 rounded-2xl" style={{ background: 'rgba(255,255,255,0.75)' }}>
-                <div className="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0" style={{ background: BRAND_LIGHT }}>
-                  <CheckCircle2 size={20} style={{ color: BRAND }} />
-                </div>
-                <span className="font-medium text-sm">{label}</span>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
