@@ -1,6 +1,6 @@
 
-import homeImg from '../../assets/Product/Home.jpg';
-import passengerImg from '../../assets/Product/passenger.jpg'
+import homeImg from '../../assets/Product/Home.jpeg';
+import passengerImg from '../../assets/Product/passenger.jpeg'
 
 const productsData = [
   {
