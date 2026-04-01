@@ -31,11 +31,11 @@ export default function Navbar() {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+        className={`fixed top-0 left-0 right-0 z-50 py-[10px] transition-all duration-500 ${
           scrolled ? 'bg-white/50 backdrop-blur-md shadow-sm' : 'bg-transparent'
         }`}
       >
-       <div className="flex items-center justify-between px-6 py-2   lg:px-10 xl:px-20 max-w-[1920px] mx-auto">
+       <div className="flex items-center justify-between px-6 py-2  lg:px-10 xl:px-20 max-w-[1920px] mx-auto">
           {/* logo */}
           <Link to="/" className="flex items-center gap-2 no-underline select-none">
             <img src={Logo} alt="Lifton Logo" className="w-auto h-20  object-contain" />
@@ -47,7 +47,7 @@ export default function Navbar() {
               <Link
                 key={link.label}
                 to={link.href}
-                className="inline-flex items-center !px-6 !py-2.5 rounded-full text-[18px] font-medium text-[#171717]/70 hover:text-[#155dfc] hover:bg-[#d1e0ff75] transition-all no-underline"
+                className="inline-flex items-center !px-6 !py-2.5 rounded-full text-[18px] font-medium text-[#121212] hover:text-[#155dfc] hover:bg-[#d1e0ff75] transition-all no-underline"
               >
                 {link.label}
               </Link>
@@ -108,7 +108,7 @@ export default function Navbar() {
         className="fixed top-4 left-1/2 -translate-x-1/2 w-[94vw] max-w-[85vh] max-h-[75vh] h-full z-50 flex flex-col bg-[#155dfc] rounded-[2.5rem] shadow-2xl overflow-hidden"
       >
         {/* Top bar inside menu */}
-        <div className="flex items-center justify-between bg-transparent p-4 bg-white">
+        <div className="flex items-center justify-between bg-transparent p-4  bg-white">
          <div className="flex items-center gap-2">
           <img src={Logo} alt="Lifton Logo" className="w-auto h-16 object-contain mb-[-6px] ml-2" />
         </div>
@@ -159,11 +159,12 @@ export default function Navbar() {
           </div>
         </div>
       </motion.div>
+     
     </>
   )}
 </AnimatePresence>
 
-      <div className="h-[95px]" />
+      <div className="h-[92px]" />
     </>
   )
 }

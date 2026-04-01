@@ -54,7 +54,7 @@ const Products = () => {
       </div> */}
 
       {/* PRODUCTS */}
-      <div className="max-w-5xl mx-auto px-6  mb-20 flex flex-col gap-6">
+      <div className="max-w-5xl w-full mx-auto px-6  mb-20 flex flex-col gap-6">
         {productsData.map((p, i) => (
           <motion.div
             key={p.n}

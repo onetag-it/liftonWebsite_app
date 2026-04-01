@@ -269,9 +269,9 @@ export default function Footer() {
           </div>
         </div>
       </div>
-        <div className='w-full p-6 text-center'>
-          <p className="text-[#6b7280] text-[14px]">
-        Developed & Maintained by <span className="font-semibold text-[#0040c1]">Team@ OneTagIT</span>
+        <div className='w-full py-7  border-t border-gray-300 text-center'>
+          <p className="text-[#121212] text-[14px]">
+        Developed & Maintained by <span className="font-semibold text-[#f00800]">Team@ OneTagIT</span>
     </p>
         </div>
     </footer>
