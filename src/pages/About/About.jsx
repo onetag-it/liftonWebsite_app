@@ -18,7 +18,8 @@ import { testimonials } from '../../components/Data/AboutPageTestimonials';
 const StatCounter = ({ value }) => {
   const [count, setCount] = useState(0);
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-50px" });
+  // Change once: true to once: false
+  const isInView = useInView(ref, { once: false, margin: "-50px" });
 
   useEffect(() => {
     if (isInView) {
@@ -36,6 +37,10 @@ const StatCounter = ({ value }) => {
         }
       }, 16);
       return () => clearInterval(timer);
+    } else {
+      // Optional: Reset count to 0 when it goes out of view 
+      // so it starts from zero again when scrolling back
+      setCount(0);
     }
   }, [isInView, value]);
 
@@ -94,33 +99,37 @@ const About = () => {
       </section>
 
       {/* 2. STATS STRIP */}
-      <section className="py-16 bg-white border-y border-slate-100 overflow-hidden">
-        <div className="container mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-8">
-          {[
-            { label: "Installations", value: 2500, suffix: "+" },
-            { label: "Cities Reached", value: 45, suffix: "+" },
-            { label: "Safety Tests", value: 100, suffix: "%" },
-            { label: "Support Hours", value: 24, suffix: "/7" },
-          ].map((stat, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, y: -50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.8, delay: i * 0.1, ease: "easeOut" }}
-              className="text-center"
-            >
-              <div className="text-4xl md:text-6xl font-black text-[#0A1D56] mb-2 flex items-center justify-center">
-                <StatCounter value={stat.value} />
-                <span>{stat.suffix}</span>
-              </div>
-              <p className="text-blue-600 text-[10px] md:text-xs font-black uppercase tracking-[0.2em]">
-                {stat.label}
-              </p>
-            </motion.div>
-          ))}
+<section className="py-16 bg-white border-y border-slate-100 overflow-hidden">
+  <div className="container mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-8">
+    {[
+      { label: "Installations", value: 2500, suffix: "+" },
+      { label: "Cities Reached", value: 45, suffix: "+" },
+      { label: "Safety Tests", value: 100, suffix: "%" },
+      { label: "Support Hours", value: 24, suffix: "/7" },
+    ].map((stat, i) => (
+      <motion.div
+        key={i}
+        initial={{ opacity: 0, y: 30 }} // Reduced y for subtler motion
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: false, margin: "-100px" }} // Changed to once: false
+        transition={{ 
+          duration: 0.8, 
+          delay: i * 0.2, // Increased delay from 0.1 to 0.2 for better visual pacing
+          ease: "easeOut" 
+        }}
+        className="text-center"
+      >
+        <div className="text-4xl md:text-6xl font-black text-[#0A1D56] mb-2 flex items-center justify-center">
+          <StatCounter value={stat.value} />
+          <span>{stat.suffix}</span>
         </div>
-      </section>
+        <p className="text-blue-600 text-[10px] md:text-xs font-black uppercase tracking-[0.2em]">
+          {stat.label}
+        </p>
+      </motion.div>
+    ))}
+  </div>
+</section>
 
       {/* 3. OUR MISSION */}
       <section className="py-16 md:py-24 container mx-auto px-6">
