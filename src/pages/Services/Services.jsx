@@ -33,10 +33,10 @@ const ServicesPage = () => {
   };
 
   return (
-    <div style={{ fontFamily: "'Poppins', sans-serif", color: '#202020', backgroundColor: '#fff' }} className="overflow-x-hidden">
+    <div style={{ fontFamily: "'Poppins', sans-serif", color: '#202020', backgroundColor: '#fff' }} className=" mt-[-22px] overflow-x-hidden">
 
       {/* ===== SECTION 1: HERO ===== */}
-      <section className="min-h-screen w-full flex items-center justify-center relative overflow-hidden py-20"
+      <section className="min-h-screen w-full top-12 flex items-center justify-center relative overflow-hidden pb-20"
         style={{ background: `linear-gradient(135deg, ${BRAND_LIGHT} 0%, #fff 50%, #dce8ff 100%)` }}>
         <div className="absolute inset-0 pointer-events-none opacity-30">
           <div className="absolute top-20 left-10 w-72 h-72 rounded-full blur-3xl opacity-50" style={{ background: BRAND_MID }} />
@@ -44,7 +44,7 @@ const ServicesPage = () => {
         </div>
 
         <div className="container mx-auto px-6 relative z-10">
-          <div className="max-w-5xl mx-auto text-center">
+          <div className="max-w-5xl mx-auto mt-[-110px] text-center">
             <div className="inline-flex items-center gap-2 px-6 py-3 rounded-full mb-8 border"
               style={{ background: `${BRAND_LIGHT}cc`, borderColor: BRAND_MID }}>
               <Sparkles size={20} style={{ color: BRAND }} />

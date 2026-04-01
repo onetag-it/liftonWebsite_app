@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
+import Logo from '../../assets/logos/Logo.svg'
 import { 
   GitHub,  
   X as Twitter, 
@@ -71,10 +72,7 @@ export default function Footer() {
           <div className="lg:col-span-2 space-y-8">
             {/* Logo */}
             <Link to="/" className="flex items-center gap-2 no-underline select-none">
-              <div className="w-10 h-10 rounded bg-[#0040c1] flex items-center justify-center">
-                <span className="text-white font-bold text-sm">L</span>
-              </div>
-              <span className="font-bold text-2xl text-[#171717] tracking-tight">Lifton</span>
+              <img src={Logo} alt="Lifton Elevators Logo" className="w-auto h-20" />
             </Link>
 
             {/* Description */}
@@ -87,15 +85,15 @@ export default function Footer() {
             {/* Contact Info */}
             <div className="space-y-3">
               <div className="flex items-center gap-3 text-[#525252] text-[14px]">
-                <LocationOn style={{ fontSize: 18, color: '#0040c1' }} />
+                <LocationOn style={{ fontSize: 18, color: '#155dfc' }} />
                 <span>123 Elevator Street, Nagpur, India</span>
               </div>
               <div className="flex items-center gap-3 text-[#525252] text-[14px]">
-                <Phone style={{ fontSize: 18, color: '#0040c1' }} />
+                <Phone style={{ fontSize: 18, color: '#155dfc' }} />
                 <span>+91 123 456 7890</span>
               </div>
               <div className="flex items-center gap-3 text-[#525252] text-[14px]">
-                <AccessTime style={{ fontSize: 18, color: '#0040c1' }} />
+                <AccessTime style={{ fontSize: 18, color: '#155dfc' }} />
                 <span>24/7 Support Available</span>
               </div>
             </div>
@@ -106,14 +104,14 @@ export default function Footer() {
               <p className="text-[#525252] text-[13px]">Get the latest updates and offers</p>
               <div className="flex gap-2">
                 <div className="flex-1 relative">
-                  <Email className="absolute left-3 top-1/2 -translate-y-1/2 text-[#9ca3af]" style={{ fontSize: 18 }} />
+                  <Email className="absolute left-6 top-1/2 -translate-y-1/2 text-[#9ca3af]" style={{ fontSize: 18 }} />
                   <input
                     type="email"
                     placeholder="your@email.com"
-                    className="w-full bg-[#f5f5f5] border border-[#e5e7eb] rounded-lg pl-10 pr-4 py-3 text-[14px] text-[#171717] placeholder-[#9ca3af] focus:outline-none focus:border-[#0040c1] transition-colors"
+                    className="w-full bg-[#f5f5f5] border border-[#e5e7eb] rounded-[30px] pl-12 pr-4 py-3 text-[14px] text-[#171717] placeholder-[#9ca3af] focus:outline-none focus:border-[#155dfc] transition-colors"
                   />
                 </div>
-                <button className="bg-[#0040c1] hover:bg-[#003399] text-white px-3 py-3 rounded-full transition-colors">
+                <button className="bg-[#155dfc] hover:bg-[#003399] text-white px-3.5 py-3 rounded-full transition-colors">
                   <ArrowForward style={{ fontSize: 20 }} />
                 </button>
               </div>
@@ -131,7 +129,7 @@ export default function Footer() {
       <li key={link.label}>
         <Link
           to={link.href}
-          className="text-[#525252] text-[14px] hover:text-[#0040c1] transition-colors no-underline"
+          className="text-[#525252] text-[14px] hover:text-[#155dfc] transition-colors no-underline"
         >
           {link.label}
         </Link>
@@ -150,7 +148,7 @@ export default function Footer() {
       <li key={link.label}>
         <Link
           to={link.href}
-          className="text-[#525252] text-[14px] hover:text-[#0040c1] transition-colors no-underline"
+          className="text-[#525252] text-[14px] hover:text-[#155dfc] transition-colors no-underline"
         >
           {link.label}
         </Link>
@@ -169,7 +167,7 @@ export default function Footer() {
       <li key={link.label}>
         <Link
           to={link.href}
-          className="text-[#525252] text-[14px] hover:text-[#0040c1] transition-colors no-underline"
+          className="text-[#525252] text-[14px] hover:text-[#155dfc] transition-colors no-underline"
         >
           {link.label}
         </Link>
@@ -188,7 +186,7 @@ export default function Footer() {
       <li key={link.label}>
         <Link
           to={link.href}
-          className="text-[#525252] text-[14px] hover:text-[#0040c1] transition-colors no-underline"
+          className="text-[#525252] text-[14px] hover:text-[#155dfc] transition-colors no-underline"
         >
           {link.label}
         </Link>
@@ -217,7 +215,7 @@ export default function Footer() {
                 className="inline-flex items-center mx-8 text-[16px] font-medium text-[#374151]"
               >
                 {item}
-                <span className="mx-8 text-[#0040c1]">•</span>
+                <span className="mx-8 text-[#155dfc]">•</span>
               </span>
             ))}
           </motion.div>
@@ -240,7 +238,7 @@ export default function Footer() {
                 href={social.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 rounded-full bg-[#f5f5f5] border border-[#e5e7eb] flex items-center justify-center text-[#6b7280] hover:text-[#0040c1] hover:border-[#0040c1] transition-all"
+                className="w-10 h-10 rounded-full bg-[#f5f5f5] border border-[#e5e7eb] flex items-center justify-center text-[#6b7280] hover:text-[#155dfc] hover:border-[#155dfc] transition-all"
                 aria-label={social.name}
               >
                 <social.icon style={{ fontSize: 18 }} />
@@ -252,25 +250,30 @@ export default function Footer() {
           <div className="flex items-center gap-6">
             <Link
               to="/privacy"
-              className="text-[#6b7280] text-[14px] hover:text-[#0040c1] transition-colors no-underline"
+              className="text-[#6b7280] text-[14px] hover:text-[#155dfc] transition-colors no-underline"
             >
               Privacy Policy
             </Link>
             <Link
               to="/terms"
-              className="text-[#6b7280] text-[14px] hover:text-[#0040c1] transition-colors no-underline"
+              className="text-[#6b7280] text-[14px] hover:text-[#155dfc] transition-colors no-underline"
             >
               Terms of Service
             </Link>
             <Link
               to="/cookies"
-              className="text-[#6b7280] text-[14px] hover:text-[#0040c1] transition-colors no-underline"
+              className="text-[#6b7280] text-[14px] hover:text-[#155dfc] transition-colors no-underline"
             >
               Cookies
             </Link>
           </div>
         </div>
       </div>
+        <div className='w-full py-7  border-t border-gray-300 text-center'>
+          <p className="text-[#121212] text-[14px]">
+        Developed & Maintained by <span className="font-semibold text-[#f00800]">Team@ OneTagIT</span>
+    </p>
+        </div>
     </footer>
   )
 }
