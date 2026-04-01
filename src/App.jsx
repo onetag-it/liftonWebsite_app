@@ -41,42 +41,27 @@ const ScrollToTop = () => {
 function App() {
   return (
     <Router>
-      {/* 1. Global Utilities */}
       <ScrollToTop /> 
       
-      {/* 2. Navigation */}
       <Navbar />
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/about" element={<About />} />
-        
-        {/* 3. Add the Gallery route to match the Link in About.jsx */}
-        <Route path="/portfolio" element={<ProjectGallery />} />
-        <Route path="/services" element={<Services />} />
-        <Route path="/updates" element={<Updates />} />
-        <Route path="/contact" element={<Contact />} />
-      </Routes>
-      
-      {/* 3. Page Routes */}
+
+      {/* REMOVED THE REDUNDANT ROUTES BLOCK FROM HERE */}
+
       <main className="app-content">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
-          
-          {/* Matches Link in About.jsx for your Portfolio/Gallery */}
           <Route path="/portfolio" element={<ProjectGallery />} />
-          
           <Route path="/services" element={<Services />} />
           <Route path="/products" element={<Products />} />
           <Route path="/updates" element={<Updates />} />
           <Route path="/contact" element={<Contact />} />
           
-          {/* Fallback for 404 - Optional */}
+          {/* Fallback for 404 */}
           <Route path="*" element={<Home />} />
         </Routes>
       </main>
       
-      {/* 4. Footer */}
       <Footer />
     </Router>
   );
