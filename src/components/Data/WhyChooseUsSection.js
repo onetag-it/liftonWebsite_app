@@ -1,0 +1,39 @@
+const WhyChooseUsSectionData = [
+  {
+    title: "ADVANCED SAFETY SYSTEMS",
+    description: "Automatic rescue devices, overload protection & emergency alarms.",
+    iconName: "Shield",
+    accentColor: "#155dfc",
+    bgColor: "rgba(21, 93, 252, 0.1)"
+  },
+  {
+    title: "ENERGY-EFFICIENT TECHNOLOGY",
+    description: "Low power consumption with eco-friendly designs.",
+    iconName: "Leaf",
+    accentColor: "#16a34a",
+    bgColor: "rgba(22, 163, 74, 0.1)"
+  },
+  {
+    title: "EXPERT ENGINEERING",
+    description: "Durable and high-performance elevators designed by professionals.",
+    iconName: "Award",
+    accentColor: "#8b5cf6",
+    bgColor: "rgba(139, 92, 246, 0.1)"
+  },
+  {
+    title: "WELL EXPANDED SERVICE NETWORK",
+    description: "Timely installation, maintenance & customer support.",
+    iconName: "Users",
+    accentColor: "#f97316",
+    bgColor: "rgba(249, 115, 22, 0.1)"
+  },
+  {
+    title: "CUSTOMIZATION OPTIONS",
+    description: "Interiors, finishes, and sizes tailored to your lifestyle or business needs.",
+    iconName: "Palette",
+    accentColor: "#ec4899",
+    bgColor: "rgba(236, 72, 153, 0.1)"
+  }
+];
+
+export default WhyChooseUsSectionData;
