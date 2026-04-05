@@ -1,5 +1,6 @@
+
 import homeImg from '../../assets/Product/Home.jpeg';
-import passengerImg from '../../assets/Product/passenger.jpeg';
+import passengerImg from '../../assets/Product/passenger.jpeg'
 
 const productsData = [
   {
@@ -33,7 +34,7 @@ const productsData = [
       "Smooth & Silent Operation",
       "Advanced Braking Systems"
     ],
-   ac: "#0040c1",
+    ac: "#008080",
     tag: "Modern",
     cat: "MRL",
     img: passengerImg
@@ -51,7 +52,7 @@ const productsData = [
       "Customizable Interiors",
       "Advanced Safety Systems"
     ],
-    ac: "#0040c1",
+    ac: "#00a86b",
     tag: "Residential",
     cat: "Home",
     img: homeImg        
@@ -69,7 +70,7 @@ const productsData = [
       "Cost-Effective Solution",
       "Emergency Rescue Device"
     ],
-   ac: "#0040c1",
+    ac: "#e67e22",
     tag: "Industrial",
     cat: "Hydraulic",
     img: homeImg        
@@ -87,7 +88,7 @@ const productsData = [
       "Gearless Traction",
       "Minimal Structural Changes"
     ],
-    ac: "#0040c1",
+    ac: "#8e44ad",
     tag: "Versatile",
     cat: "Cantilever",
     img: passengerImg
@@ -105,7 +106,7 @@ const productsData = [
       "Easy Maintenance",
       "Robust Machinery"
     ],
-    ac: "#0040c1",
+    ac: "#16a085",
     tag: "Compact",
     cat: "Mini MR",
     img: homeImg        
@@ -123,7 +124,7 @@ const productsData = [
       "Automatic Rescue Devices",
       "Smooth & Silent Ride"
     ],
-    ac: "#0040c1",
+    ac: "#dc143c",
     tag: "Medical",
     cat: "Healthcare",
     img: homeImg        
@@ -141,7 +142,7 @@ const productsData = [
       "Architectural Elegance",
       "Luxury Experience"
     ],
-    ac: "#0040c1",
+    ac: "#ffd700",
     tag: "Luxury",
     cat: "Observation",
     img: passengerImg
@@ -159,7 +160,7 @@ const productsData = [
       "Interlock Safety",
       "Versatile Applications"
     ],
-  ac: "#0040c1",
+    ac: "#7f8c8d",
     tag: "Utility",
     cat: "Service",
     img: homeImg        
@@ -177,7 +178,7 @@ const productsData = [
       "Modern Aesthetics",
       "High Safety Standards"
     ],
-ac: "#0040c1",
+    ac: "#2c3e50",
     tag: "Commercial",
     cat: "Escalator",
     img: passengerImg
