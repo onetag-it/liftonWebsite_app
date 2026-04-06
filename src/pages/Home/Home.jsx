@@ -499,7 +499,7 @@ export const MissionVisionCommitment = () => {
     {
       title: "Our Commitment",
       description:
-        "Customer satisfaction is our priority. From consultation to after-sales, we ensure a smooth, reliable experience for the future of mobility.",
+        "At LIFTON ELEVATORS,Customer satisfaction is our priority. From consultation to after-sales, we ensure a smooth, reliable experience for the future of mobility.",
       icon: <Handshake className="w-8 h-8" />,
       accent: "#8b5cf6",
       bg: "rgba(139, 92, 246, 0.05)",
