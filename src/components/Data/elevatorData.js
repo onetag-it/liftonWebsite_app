@@ -134,6 +134,7 @@ stainless_steel_shades: {
       { id: 'bm', title: 'Black Mirror', hex: '#1a1a1a', desc: 'Deep reflective black' },
       { id: 'sh', title: 'SS Hairline', hex: '#c0c0c0', desc: 'Standard silver brushed' },
       { id: 'sm', title: 'SS Mirror', hex: '#e5e5e5', desc: 'High-polish silver reflection' },
+
       { id: 'rg', title: 'SS Rose Gold', hex: '#b76e79', desc: 'Classic rose gold tint' },
       { id: 'gh', title: 'Gold Hairline', hex: '#d4af37', desc: 'Brushed gold texture' },
       { id: 'gm', title: 'Gold Mirror', hex: '#ffd700', desc: 'Polished brilliant gold' },
@@ -142,26 +143,85 @@ stainless_steel_shades: {
       { id: 'rmg', title: 'SS Rose Mirror Gold', hex: '#e0ac9a', desc: 'Mirror finish rose gold' },
     ]
   },
-  cabins: {
-    title: "Types of Cabins",
+  ss_finishes: {
+    title: "SS Etching Panel Finishes",
     items: [
-      { id: 'c1', title: 'Gold Mirror Etching', desc: 'Luxury gold finish with patterns.', image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=400' },
-      { id: 'c2', title: 'Hairline SS Finish', desc: 'Professional brushed steel.', image: 'https://images.unsplash.com/photo-1511467687858-23d96c32e4ae?q=80&w=400' },
+      { id: 'ss1', title: 'Hexagon Etching', desc: 'Textured SS panel.', image: '/images/finishes/hex.jpg' },
+      { id: 'ss2', title: 'Numeric Lock SS', desc: 'Functional secure finish.', image: '/images/finishes/lock.jpg' },
     ]
   },
-  ceilings: {
-    title: "Types of Ceilings",
-    items: [
-      { id: 'ce1', title: 'Floral Laser Cut', desc: 'Artistic LED backlighting.', image: 'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?q=80&w=400' },
-    ]
-  },
- 
-  security: {
-    title: "RFID & Security Systems",
-    items: [
-      { id: 's1', title: 'Face Recognition', desc: 'Touchless secure mobility.', image: 'https://images.unsplash.com/photo-1557597774-9d273605dfa9?q=80&w=400' },
-    ]
-  }
+
+control_panels: {
+  title: "LOP / COP Displays",
+  items: [
+    { 
+      id: 'cp1', 
+      title: 'TFT Touch Panel', 
+      desc: 'High-definition interactive touch interface with customizable themes (Gold/Rose Gold/Black frames).', 
+      image: '/images/controls/tft-touch.jpg' 
+    },
+    { 
+      id: 'cp2', 
+      title: 'Glass COP (Black)', 
+      desc: 'Car Operating Panel with sleek black finish and illuminated premium push buttons.', 
+      image: '/images/controls/cop-black.jpg' 
+    },
+    { 
+      id: 'cp3', 
+      title: 'Slim LOP (White)', 
+      desc: 'Landing Operating Panel in pure white with digital floor indicator and soft-touch buttons.', 
+      image: '/images/controls/lop-white.jpg' 
+    },
+    { 
+      id: 'cp4', 
+      title: 'Classic MS Panel', 
+      desc: 'Durable Mild Steel panel with robust push-button design for high-traffic use.', 
+      image: '/images/controls/cop-classic.jpg' 
+    },
+  ]
+},
+security: {
+  title: "RFID - Security System",
+  items: [
+    { 
+      id: 's1', 
+      title: 'Thumb Lock / Unlock', 
+      desc: 'Biometric fingerprint scanner integrated with a numeric keypad for dual-layer security.', 
+      image: '/images/security/thumb-lock.jpg' 
+    },
+    { 
+      id: 's2', 
+      title: 'Numeric Lock / Unlock', 
+      desc: 'Sleek, touch-sensitive numeric keypad for secure code-based entry.', 
+      image: '/images/security/numeric-lock.jpg' 
+    },
+    { 
+      id: 's3', 
+      title: 'RFID Card Lock', 
+      desc: 'High-frequency RFID card reader for fast and secure "tap-and-go" access.', 
+      image: '/images/security/rfid-card.jpg' 
+    },
+    { 
+      id: 's4', 
+      title: 'Face Lock / Unlock', 
+      desc: 'Next-gen facial recognition system for completely touchless vertical mobility.', 
+      image: '/images/security/face-lock.jpg' 
+    },
+    { 
+      id: 's5', 
+      title: 'Emergency Alarm', 
+      desc: 'Dedicated emergency alarm systems with high-decibel output and visual indicators.', 
+      image: '/images/security/emergency-alarm.jpg' 
+    },
+    { 
+      id: 's6', 
+      title: 'GSM Intercom System', 
+      desc: 'Wireless GSM-based intercom for direct two-way communication with rescue teams.', 
+      image: '/images/security/gsm-intercom.jpg' 
+    },
+  ]
+},
+
 };
 
 // CRITICAL: Ensure 'export' is here
