@@ -7,7 +7,7 @@ import Navbar from './components/common/navbar';
 import Footer from './components/common/Footer';
 
 // Pages
-import Home from './pages/Home/Home';
+import HomePage from './pages/Home/Home';
 import About from './pages/About/About'; 
 // 1. Import your new Gallery component
 import ProjectGallery from './pages/ProjectGallery/ProjectGallery'; 
@@ -49,7 +49,7 @@ function App() {
 
       <main className="app-content">
         <Routes>
-          <Route path="/" element={<Home />} />
+          <Route path="/" element={<HomePage />} />
           <Route path="/about" element={<About />} />
           <Route path="/portfolio" element={<ProjectGallery />} />
           <Route path="/services" element={<Services />} />
@@ -57,8 +57,8 @@ function App() {
           <Route path="/updates" element={<Updates />} />
           <Route path="/contact" element={<Contact />} />
           
-          {/* Fallback for 404 */}
-          <Route path="*" element={<Home />} />
+          {/* Fallback for 404 - Optional */}
+          <Route path="*" element={<HomePage />} />
         </Routes>
       </main>
       
