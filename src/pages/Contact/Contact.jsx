@@ -294,7 +294,7 @@ const ContactPage = () => {
                   </div>
 
                   {/* Floor Count Slider */}
-                  <div>
+                  {/* <div>
                     <label className="block text-sm font-medium text-gray-700 mb-1.5">
                       Floor Count: <span className="text-sky-600 font-bold">{formData.floorCount}</span>
                     </label>
@@ -311,10 +311,10 @@ const ContactPage = () => {
                       <span>2 floors</span>
                       <span>100+ floors</span>
                     </div>
-                  </div>
+                  </div> */}
 
                   {/* Service Interest - Bento Grid */}
-                  <div>
+                  {/* <div>
                     <label className="block text-sm font-medium text-gray-700 mb-3">Services Interested In</label>
                     <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                       {serviceOptions.map((service) => (
@@ -333,7 +333,7 @@ const ContactPage = () => {
                         </button>
                       ))}
                     </div>
-                  </div>
+                  </div> */}
 
                   {/* Message */}
                   <div>
@@ -395,7 +395,7 @@ const ContactPage = () => {
               <div className="w-12 h-12 bg-gradient-to-br from-purple-100 to-purple-200 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
                 <Sparkles className="text-purple-600" size={24} />
               </div>
-              <h3 className="font-bold mb-2">Interior Modernization</h3>
+              <h3 className="font-bold mb-2">New Inqui</h3>
               <p className="text-sm text-gray-600 mb-4">
                 Custom cabin designs, premium materials, LED ambient lighting, and touchless controls.
               </p>
@@ -423,7 +423,7 @@ const ContactPage = () => {
               <div className="w-12 h-12 bg-gradient-to-br from-sky-100 to-sky-200 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
                 <Building2 className="text-sky-600" size={24} />
               </div>
-              <h3 className="font-bold mb-2">Weight Capacity Upgrade</h3>
+              <h3 className="font-bold mb-2">repair & Mordern Upgrade</h3>
               <p className="text-sm text-gray-600 mb-4">
                 Scale your elevator from 450kg to 5000kg+ with reinforced systems and smart load management.
               </p>
@@ -451,7 +451,7 @@ const ContactPage = () => {
               <div className="w-12 h-12 bg-gradient-to-br from-green-100 to-green-200 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
                 <Leaf className="text-green-600" size={24} />
               </div>
-              <h3 className="font-bold mb-2">Energy Consumption Audit</h3>
+              <h3 className="font-bold mb-2">amc</h3>
               <p className="text-sm text-gray-600 mb-4">
                 Reduce energy costs by up to 40% with regenerative drives and AI-optimized operations.
               </p>

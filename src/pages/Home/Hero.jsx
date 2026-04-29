@@ -5,9 +5,9 @@ import heroImage from '../../assets/hero.png';
 
 const Hero = () => {
   return (
-    <section className="relative pt-32 pb-20 lg:pt-40 lg:pb-32 overflow-hidden">
+    <section className="relative  pt-32 pb-20 lg:pt-40 lg:pb-32 overflow-hidden">
       <div className="container-custom">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
+        <div className="grid lg:grid-cols-2 gap-12 items-center ">
           <div>
             <h1 className="text-4xl lg:text-6xl font-bold text-slate-900 leading-tight mb-6">
               Start Managing Your Finance — With Our Tool

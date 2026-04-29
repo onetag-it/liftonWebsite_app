@@ -1,3 +1,4 @@
+/** @type {import('tailwindcss').Config} */
 module.exports = {
   content: ['./index.html', './src/**/*.{js,jsx,ts,tsx}'],
   theme: {
@@ -7,9 +8,12 @@ module.exports = {
         accent: '#d1e0ff',
         text: '#171717',
         background: '#ffffff',
+        // Adding your specific gradient shades here
+        'grad-start': 'var(--grad-start, #f3f8ff)',
+        'grad-via': 'var(--grad-via, #deecff)',
+        'grad-end': 'var(--grad-end, #c6cfff)',
       },
-     fontFamily: {
-        // This makes Poppins the default for the whole Lifton site
+      fontFamily: {
         sans: ['Poppins', 'sans-serif'],
         poppins: ['Poppins', 'sans-serif'],
       },

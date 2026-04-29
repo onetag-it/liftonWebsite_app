@@ -23,7 +23,7 @@ import {
 import { motion, useScroll, useTransform } from "framer-motion";
 import HomeImage from "../../assets/images/home_image.jpeg";
 import WhyChooseUsSectionData from "../../components/Data/WhyChooseUsSection";
-
+import Cover_Image from "../../assets/images/Cover_background/Cover_background1.jpg";
 export const ScrollVelocityContainer = ({ children, className = "" }) => {
   return (
     <div className={`relative w-full overflow-hidden ${className}`}>
@@ -191,285 +191,95 @@ const Counter = ({ value }) => {
   );
 };
 
+
 export const HeroSection = () => (
-  <div
-    className="relative min-h-[86vh] mt-6 overflow-hidden"
-    style={{
-      background: `linear-gradient(135deg, ${BRAND_LIGHT} 0%, #fff 55%, #dce8ff 100%)`,
-      color: TEXT,
-    }}
-  >
-    <div
-      className="absolute top-6 right-20 w-96 h-96 rounded-full blur-3xl pointer-events-none"
-      style={{ background: `${BRAND}18` }}
+  <div className="relative min-h-screen  h-full w-full overflow-hidden flex items-center">
+    {/* Background Image Layer */}
+    <div 
+      className="absolute inset-0 z-0"
+      style={{
+        backgroundImage: `url(${Cover_Image})`,
+        backgroundSize: 'cover',
+        backgroundPosition: 'center'
+      }}
     />
-    <div
-      className="absolute bottom-20 left-20 w-72 h-72 rounded-full blur-3xl pointer-events-none"
-      style={{ background: `${BRAND_MID}55` }}
-    />
+    
+    {/* Dark Overlay for Text Legibility (Optional but recommended) */}
+    <div className="absolute inset-0 bg-black/40 z-1" />
 
-    <div className="container mx-auto px-6 py-10 lg:py-16 relative z-10">
-      <div className="grid lg:grid-cols-2 gap-16 pb-20 items-center">
-        <div className="space-y-8">
-          <div
-            className="inline-flex items-center gap-2 rounded-full px-4 py-2 border"
-            style={{ background: BRAND_LIGHT, borderColor: BRAND_MID }}
-          >
-            <Award className="w-4 h-4" style={{ color: BRAND }} />
-            <span
-              className="text-sm font-semibold select-none"
-              style={{ color: BRAND }}
-            >
-              QUALITY THAT EVERYONE RELIES UPON
-            </span>
-          </div>
-
-          <div className="space-y-3 select-none">
-            <h1
-              className="text-5xl lg:text-6xl xl:text-7xl font-bold leading-tight"
-              style={{ color: TEXT }}
-            >
-              Lifton
-              <span className="block" style={{ color: BRAND }}>
-                Elevators
-              </span>
-            </h1>
-            <p
-              className="text-xl lg:text-2xl font-medium"
-              style={{ color: "#121212" }}
-            >
-              Safe, Reliable & Future-Ready Elevator Solutions
-            </p>
-          </div>
-
-          <p
-            className="text-lg leading-relaxed max-w-xl"
-            style={{ color: "#121212" }}
-          >
-            Lifton Elevators leverages cutting-edge technology and precision
-            engineering to deliver world-class vertical mobility solutions.
-            Specializing in residential, commercial, and customized lifts, the
-            brand prioritizes safety and design excellence.
-          </p>
-
-          {/* <div className="grid sm:grid-cols-2 gap-4">
-            {heroFeatures.map((f, i) => (
-              <div key={i} className="flex items-start gap-3">
-                <div
-                  className="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0"
-                  style={{ background: BRAND }}
-                >
-                  {f.icon}
-                </div>
-                <div>
-                  <h3 className="font-semibold" style={{ color: TEXT }}>
-                    {f.title}
-                  </h3>
-                  <p className="text-sm" style={{ color: "#6b7280" }}>
-                    {f.description}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div> */}
-
-          <div className="flex flex-wrap gap-4 pt-2">
-            <button
-              className="group flex items-center gap-2 px-8 py-4 rounded-full font-semibold transition-all duration-500"
-              style={{
-                background: "#fff",
-                color: BRAND,
-                boxShadow: `0 8px 28px ${BRAND}40`,
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.background = BRAND;
-                e.currentTarget.style.color = "#fff";
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.background = "#fff";
-                e.currentTarget.style.color = BRAND;
-              }}
-            >
-              Explore Products
-              <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-            </button>
-            <button
-              className="flex items-center gap-2 px-8 py-4  rounded-full font-semibold border-2 transition-all"
-              style={{
-                background: BRAND,
-                color: "#fff",
-                borderColor: BRAND_MID,
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.borderColor = BRAND;
-                e.currentTarget.style.color = BRAND;
-                e.currentTarget.style.background = "#fff";
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.borderColor = "transparent";
-                e.currentTarget.style.color = "#fff";
-                e.currentTarget.style.background = BRAND;
-              }}
-            >
-              Get Free Consultation
-            </button>
-          </div>
-        </div>
-
-        <div className="relative">
-          <div className="relative aspect-square max-w-lg mx-auto">
-            <div
-              className="absolute inset-0 rounded-[30px] shadow-2xl overflow-hidden"
-              style={{
-                background: `linear-gradient(135deg, ${BRAND}, #1e3a8a)`,
-              }}
-            >
-              {/* Hero Image */}
-              <img
-                src={HomeImage}
-                alt="Modern Elevator Building"
-                className="absolute inset-0 w-full h-full object-cover"
-              />
-
-              {/* Overlay Gradient */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
-
-              {/* Center Content (Optional - remove if you just want the image) */}
-              {/* <div className="absolute inset-0 flex items-center justify-center">
-        <div className="text-center p-8">
-          <div
-            className="w-32 h-32 mx-auto mb-4 rounded-2xl flex items-center justify-center"
-            style={{ background: "rgba(255,255,255,0.2)", backdropFilter: "blur(10px)" }}
-          >
-            <TrendingUp className="w-16 h-16 text-white" />
-          </div>
-          <p className="text-white font-semibold text-lg">
-            Hero Image Space
-          </p>
-          <p
-            className="text-sm mt-2"
-            style={{ color: "rgba(255,255,255,0.7)" }}
-          >
-            Modern Elevator / Building Image
-          </p>
-        </div>
-      </div> */}
-            </div>
-
-            {/* Bottom Left Card - Years of Excellence */}
-            <div className="absolute -bottom-6 -left-6 bg-white  border border-gray-300 rounded-[30px] shadow-xl p-6 max-w-xs">
-              <div className="flex items-center gap-4">
-                <div
-                  className="w-14 h-14 rounded-xl flex items-center justify-center"
-                  style={{ background: BRAND_LIGHT }}
-                >
-                  <Award className="w-7 h-7" style={{ color: BRAND }} />
-                </div>
-                <div>
-                  <p className="text-3xl font-bold" style={{ color: TEXT }}>
-                    15+
-                  </p>
-                  <p className="text-sm text-gray-500">Years of Excellence</p>
-                </div>
-              </div>
-            </div>
-
-            {/* Top Right Card - ISO Certified */}
-            <div className="absolute -top-8 -right-6 bg-white border border-gray-300 rounded-[30px] shadow-xl p-6">
-              <div className="flex items-center gap-3">
-                <div
-                  className="w-12 h-12 rounded-full flex items-center justify-center"
-                  style={{ background: "#dcfce7" }}
-                >
-                  <Shield className="w-6 h-6" style={{ color: "#16a34a" }} />
-                </div>
-                <div>
-                  <p className="font-bold" style={{ color: TEXT }}>
-                    ISO Certified
-                  </p>
-                  <p className="text-xs text-gray-500">Quality Assured</p>
-                </div>
-              </div>
-            </div>
-
-            {/* Decorative Blur Effects */}
-            <div
-              className="absolute top-1/2 -right-12 w-24 h-24 rounded-full blur-xl"
-              style={{ background: `${BRAND}33` }}
-            />
-            <div
-              className="absolute -bottom-8 -left-8 w-32 h-32 rounded-full blur-xl"
-              style={{ background: `${BRAND_MID}55` }}
-            />
-          </div>
-        </div>
-      </div>
-      <div className="my-40">
-        <motion.div
-          className="text-center mb-16"
-          initial={{ opacity: 0, y: -20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+    <div className="container mx-auto px-6 relative z-10">
+      <div className="max-w-3xl mt-[-80px] ml-20 space-y-8">
+        {/* Quality Badge */}
+        {/* <div
+          className="inline-flex items-center gap-2 rounded-full px-4 py-2 border backdrop-blur-md"
+          style={{ background: `${BRAND_LIGHT}CC`, borderColor: BRAND_MID }}
         >
-          <h2 className="text-4xl font-black mb-4">Our Products</h2>
-          <div
-            className="w-20 h-1.5 bg-blue-600 mx-auto rounded-full"
-            style={{ backgroundColor: BRAND }}
-          />
-        </motion.div>
+          <Award className="w-4 h-4" style={{ color: BRAND }} />
+          <span className="text-sm font-semibold select-none" style={{ color: BRAND }}>
+            QUALITY THAT EVERYONE RELIES UPON
+          </span>
+        </div> */}
 
-        <div className="relative m-auto left-0">
-          <ScrollVelocityContainer className="text-base font-semibold tracking-wide">
-            <ScrollVelocityRow baseVelocity={15} direction={1} className="py-4">
-              {productCategories.map((product, index) => (
-                <ProductCard key={`row1-${index}`} product={product} />
-              ))}
-            </ScrollVelocityRow>
+        {/* Headlines */}
+        <div className="space-y-3 ">
+          <h1 className="text-5xl lg:text-7xl font-bold leading-tighter text-white drop-shadow-md">
+            Lifton
+            <span className="block" style={{ color: BRAND }}>
+              Elevators
+            </span>
+          </h1>
+          <p className="text-xl lg:text-2xl pt-2 font-medium text-white/90">
+            Future-ready mobility powered by cutting-edge technology and uncompromising safety.
+          </p>
+        </div>
 
-            <ScrollVelocityRow
-              baseVelocity={12}
-              direction={-1}
-              className="py-4"
-            >
-              {[...productCategories].reverse().map((product, index) => (
-                <ProductCard key={`row2-${index}`} product={product} />
-              ))}
-            </ScrollVelocityRow>
-          </ScrollVelocityContainer>
+        {/* Description */}
+        {/* <p className="text-lg leading-relaxed max-w-xl text-white/80 drop-shadow-sm">
+          Lifton Elevators leverages cutting-edge technology and precision
+          engineering to deliver world-class vertical mobility solutions.
+          Specializing in residential, commercial, and customized lifts.
+        </p> */}
 
-          <div className="pointer-events-none absolute inset-y-0 left-0 w-32 bg-transparent  rounded-[30px] z-10" />
-          <div className="pointer-events-none absolute inset-y-0 right-0 w-32 bg-transparent  rounded-[30px] z-10" />
+        {/* CTA Buttons */}
+        <div className="flex flex-wrap">
+          <button
+            className="group flex items-center gap-2 px-8 py-4 rounded-full font-semibold transition-all duration-500 bg-white"
+          
+            onMouseEnter={(e) => {
+              e.currentTarget.style.background = BRAND;
+              e.currentTarget.style.color = "#fff";
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.background = "#fff";
+              e.currentTarget.style.color = BRAND;
+            }}
+          >
+            Learn More
+            <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+          </button>
+          
+          {/* <button
+            className="flex items-center gap-2 px-8 py-4 rounded-full font-semibold border-2 transition-all"
+            style={{
+              background: BRAND,
+              color: "#fff",
+              borderColor: BRAND_MID,
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.borderColor = BRAND;
+              e.currentTarget.style.color = BRAND;
+              e.currentTarget.style.background = "#fff";
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.borderColor = "transparent";
+              e.currentTarget.style.color = "#fff";
+              e.currentTarget.style.background = BRAND;
+            }}
+          >
+            Get Free Consultation
+          </button> */}
         </div>
       </div>
-      {/* <div className="mt-20 py-16 border-t" style={{ borderColor: BRAND_MID }}>
-        <div className="text-center mb-12">
-          <p className="font-semibold mb-2" style={{ color: BRAND }}>OUR PRODUCTS</p>
-          <h2 className="text-3xl lg:text-4xl font-bold" style={{ color: TEXT }}>
-            Comprehensive Elevator Solutions
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-3xl mx-auto">
-          {productCategories.map((p, i) => (
-            <div
-              key={i}
-              className="rounded-xl p-4 text-center cursor-pointer transition-all border"
-              style={{ background: '#f3f4f6', borderColor: '#e5e7eb' }}
-              onMouseEnter={e => {
-                e.currentTarget.style.background = BRAND_LIGHT;
-                e.currentTarget.style.borderColor = BRAND_MID;
-              }}
-              onMouseLeave={e => {
-                e.currentTarget.style.background = '#f3f4f6';
-                e.currentTarget.style.borderColor = '#e5e7eb';
-              }}
-            >
-              <div className="text-3xl mb-2">{p.icon}</div>
-              <p className="text-sm font-semibold" style={{ color: TEXT }}>{p.name}</p>
-            </div>
-          ))}
-        </div>
-      </div> */}
     </div>
   </div>
 );
