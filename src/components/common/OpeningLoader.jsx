@@ -1,11 +1,8 @@
 import React, { useEffect } from 'react';
 import { motion } from 'framer-motion';
-// Fixed the import path to match your folder structure
-import ShinyText from '../ui/ShinyText'; 
-import { motion } from 'motion/react';
-import ShinyText from '../ui/ShinyText'; 
-import { cn } from '../../utils/helpers'; 
-import GridPattern from '../ui/GridPattern'; 
+import ShinyText from '../ui/ShinyText';
+import { cn } from '../../utils/helpers';
+import GridPattern from '../ui/GridPattern';
 
 const OpeningLoader = ({ setLoading }) => {
   useEffect(() => {
@@ -19,8 +16,8 @@ const OpeningLoader = ({ setLoading }) => {
     <motion.div
       initial={{ x: 0 }}
       exit={{ x: "100%" }} 
-      transition={{ duration:8, ease: [0.76, 0, 0.24, 1] }}
-      className="fixed inset-0 z-[9999] w-screen h-screen flex items-center justify-center overflow-hidden bg-[#2245e3]"
+      transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }}
+      className="fixed inset-0 z-[9999] w-screen h-screen flex items-center justify-center overflow-hidden bg-[#155dfc]"
     >
       {/* GRID: Forced white color */}
       <GridPattern

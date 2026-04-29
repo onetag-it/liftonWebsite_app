@@ -1,12 +1,12 @@
 import { Link } from 'react-router-dom'
-import { motion } from 'framer-motion'
 import Logo from '../../assets/logos/Logo.svg'
-import { 
-  GitHub,  
-  X as Twitter, 
-  YouTube, 
-  LinkedIn, 
-  Email, 
+import Carousel from './Carousel'
+import {
+  GitHub,
+  X as Twitter,
+  YouTube,
+  LinkedIn,
+  Email,
   ArrowForward,
   LocationOn,
   Phone,
@@ -51,38 +51,67 @@ const socialLinks = [
   { name: 'LinkedIn', icon: LinkedIn, href: 'https://linkedin.com/company/lifton-elevators' },
 ]
 
-const marqueeItems = [
-  '🏗️ Premium Elevator Solutions',
-  '⚡ Fast & Silent Technology',
-  '🛡️ Safety Certified',
-  '🏆 25+ Years Experience',
-  '🌍 5000+ Installations Worldwide',
-  '⭐ 24/7 Customer Support',
-  '🔧 Free Consultation',
-  '💯 Quality Guaranteed',
+// Partner & Client logos for carousel
+// Note: Using URL-encoded paths for special characters in filenames
+const carouselItems = [
+  { type: 'image', src: '/assets/images/Partners/Indian_Railways.png', alt: 'Indian Railways', title: 'Indian Railways' },
+  { type: 'image', src: '/assets/images/Partners/National_Thermal_Power_logo.svg', alt: 'NTPC', title: 'NTPC' },
+  { type: 'image', src: '/assets/images/Partners/midcLogo.fe5ca28d.svg', alt: 'MIDC', title: 'MIDC' },
+  { type: 'image', src: '/assets/images/Partners/MOIL_%28company%29.svg', alt: 'MOIL', title: 'MOIL' },
+  { type: 'image', src: '/assets/images/Partners/tribal-logo.jpg', alt: 'Tribal', title: 'Tribal Development' },
+  { type: 'image', src: '/assets/images/Partners/rtmnu-logo.png', alt: 'RTMNU', title: 'RTMNU' },
+  { type: 'image', src: '/assets/images/Partners/Power_Grid_Corporation_of_India_Logo.svg', alt: 'Power Grid', title: 'Power Grid' },
+  { type: 'image', src: '/assets/images/Partners/demo-hosting-logo-white.png', alt: 'Demo Hosting', title: 'Demo Hosting' },
+  { type: 'image', src: '/assets/images/Partners/GMR_Group_%28logo%29.svg', alt: 'GMR Group', title: 'GMR Group' },
+  { type: 'image', src: '/assets/images/Partners/Software_Technology_Parks_of_India_logo.jpg', alt: 'STPI', title: 'STPI' },
+  { type: 'image', src: '/assets/images/Partners/Employee_State_Insurance_Corporation_Logo.png', alt: 'ESIC', title: 'ESIC' },
+  { type: 'image', src: '/assets/images/Partners/Prime_Minister_Gati_Shakti_%28or_%27PM_Gati_Shakti%27%29_logo.png', alt: 'PM Gati Shakti', title: 'PM Gati Shakti' },
+  { type: 'image', src: '/assets/images/Partners/imd_logo_a.webp', alt: 'IMD', title: 'IMD' },
 ]
 
 export default function Footer() {
   return (
+
+    
+    
     <footer className="bg-white text-black">
+      {/* Carousel - Partner Logos Section */}
+      <div className="border-y border-[#e5e7eb] bg-[#f9fafb] py-8">
+        <div className="max-w-[1920px] mx-auto px-6 lg:px-10 xl:px-20">
+          <p className="text-center text-[#6b7280] text-[13px] font-semibold uppercase tracking-wide mb-6">
+            Trusted by Industry Leaders
+          </p>
+          <Carousel
+            items={carouselItems}
+            itemHeight={100}
+            speed={0.6}
+            showGradient={true}
+          />
+        </div>
+      </div>
+
+
+
+      {/* Marquee Section - Light Theme */}
+   
       {/* Main Footer Content */}
       <div className="max-w-[1920px] mx-auto px-6 lg:px-10 xl:px-20 py-16 lg:py-20">
-        <div className="grid grid-cols-1 lg:grid-cols-6 gap-12 lg:gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 lg:gap-8">
           {/* Brand & Newsletter Section */}
-          <div className="lg:col-span-2 space-y-8">
+          <div className="lg:col-span-2 space-y-8 ">
             {/* Logo */}
             <Link to="/" className="flex items-center gap-2 no-underline select-none">
-              <img src={Logo} alt="Lifton Elevators Logo" className="w-auto h-20" />
+              <img src={Logo} alt="Lifton Elevators Logo" className="w-auto mt-[-50px] mr-20" />
             </Link>
 
             {/* Description */}
-            <p className="text-[#525252] text-[15px] leading-relaxed max-w-sm">
+            {/* <p className="text-[#525252] text-[15px] leading-relaxed max-w-sm">
               Innovative elevator solutions for modern living. 
               From residential home lifts to commercial elevators, 
               we deliver excellence in every installation.
-            </p>
+            </p> */}
 
-            {/* Contact Info */}
+            {/* Contact Info as per brochure */}
             <div className="space-y-3">
               <div className="flex items-center gap-3 text-[#525252] text-[14px]">
                 <LocationOn style={{ fontSize: 18, color: '#155dfc' }} />
@@ -90,7 +119,7 @@ export default function Footer() {
               </div>
               <div className="flex items-center gap-3 text-[#525252] text-[14px]">
                 <Phone style={{ fontSize: 18, color: '#155dfc' }} />
-                <span>+91 123 456 7890</span>
+                <span>+91 123 456 7890</span> 
               </div>
               <div className="flex items-center gap-3 text-[#525252] text-[14px]">
                 <AccessTime style={{ fontSize: 18, color: '#155dfc' }} />
@@ -108,7 +137,7 @@ export default function Footer() {
                   <input
                     type="email"
                     placeholder="your@email.com"
-                    className="w-full bg-[#f5f5f5] border border-[#e5e7eb] rounded-[30px] pl-12 pr-4 py-3 text-[14px] text-[#171717] placeholder-[#9ca3af] focus:outline-none focus:border-[#155dfc] transition-colors"
+                    className="w-full bg-[#f5f5f5] border border-[#e5e7eb] rounded-[30px] pl-13 pr-4 py-3 text-[14px] text-[#171717] placeholder-[#9ca3af] focus:outline-none focus:border-[#155dfc] transition-colors"
                   />
                 </div>
                 <button className="bg-[#155dfc] hover:bg-[#003399] text-white px-3.5 py-3 rounded-full transition-colors">
@@ -119,108 +148,70 @@ export default function Footer() {
           </div>
 
           {/* Products Column */}
-{/* Products Column */}
-<div className="space-y-4">
-  <h4 className="text-[#171717] text-center md:text-left font-semibold text-[15px] uppercase tracking-wide">
-    Products
-  </h4>
-  <ul className="space-y-3 text-center md:text-left">
-    {footerLinks.products.map((link) => (
-      <li key={link.label}>
-        <Link
-          to={link.href}
-          className="text-[#525252] text-[14px] hover:text-[#155dfc] transition-colors no-underline"
-        >
-          {link.label}
-        </Link>
-      </li>
-    ))}
-  </ul>
-</div>
 
-{/* Services Column */}
-<div className="space-y-4">
-  <h4 className="text-[#171717] text-center md:text-left font-semibold text-[15px] uppercase tracking-wide">
-    Services
-  </h4>
-  <ul className="space-y-3 text-center md:text-left">
-    {footerLinks.services.map((link) => (
-      <li key={link.label}>
-        <Link
-          to={link.href}
-          className="text-[#525252] text-[14px] hover:text-[#155dfc] transition-colors no-underline"
-        >
-          {link.label}
-        </Link>
-      </li>
-    ))}
-  </ul>
-</div>
+                    
+          {/* Products Column */}
+          <div className="space-y-4">
+            <h4 className="text-[#171717] text-center md:text-left font-semibold text-[15px] uppercase tracking-wide">
+              Products
+            </h4>
+            <ul className="space-y-3 text-center md:text-left">
+              {footerLinks.products.map((link) => (
+                <li key={link.label}>
+                  <Link
+                    to={link.href}
+                    className="text-[#525252] text-[14px] hover:text-[#155dfc] transition-colors no-underline"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
 
-{/* Company Column */}
-<div className="space-y-4">
-  <h4 className="text-[#171717] text-center md:text-left font-semibold text-[15px] uppercase tracking-wide">
-    Company
-  </h4>
-  <ul className="space-y-3 text-center md:text-left">
-    {footerLinks.company.map((link) => (
-      <li key={link.label}>
-        <Link
-          to={link.href}
-          className="text-[#525252] text-[14px] hover:text-[#155dfc] transition-colors no-underline"
-        >
-          {link.label}
-        </Link>
-      </li>
-    ))}
-  </ul>
-</div>
+          {/* Services Column */}
+          <div className="space-y-4">
+            <h4 className="text-[#171717] text-center md:text-left font-semibold text-[15px] uppercase tracking-wide">
+              Services
+            </h4>
+            <ul className="space-y-3 text-center md:text-left">
+              {footerLinks.services.map((link) => (
+                <li key={link.label}>
+                  <Link
+                    to={link.href}
+                    className="text-[#525252] text-[14px] hover:text-[#155dfc] transition-colors no-underline"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
 
-{/* Resources Column */}
-<div className="space-y-4">
-  <h4 className="text-[#171717] text-center md:text-left font-semibold text-[15px] uppercase tracking-wide">
-    Resources
-  </h4>
-  <ul className="space-y-3 text-center md:text-left">
-    {footerLinks.resources.map((link) => (
-      <li key={link.label}>
-        <Link
-          to={link.href}
-          className="text-[#525252] text-[14px] hover:text-[#155dfc] transition-colors no-underline"
-        >
-          {link.label}
-        </Link>
-      </li>
-    ))}
-  </ul>
-</div>
+            {/* Company Column */}
+            <div className="space-y-4">
+              <h4 className="text-[#171717] text-center md:text-left font-semibold text-[15px] uppercase tracking-wide">
+                Company
+              </h4>
+              <ul className="space-y-3 text-center md:text-left">
+                {footerLinks.company.map((link) => (
+                  <li key={link.label}>
+                    <Link
+                      to={link.href}
+                      className="text-[#525252] text-[14px] hover:text-[#155dfc] transition-colors no-underline"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
         </div>
+
       </div>
 
-      {/* Marquee Section - Light Theme */}
-      <div className="border-y border-[#e5e7eb] bg-[#f9fafb] py-6 overflow-hidden">
-        <div className="relative">
-          <motion.div
-            className="flex whitespace-nowrap"
-            animate={{ x: [0, -1920] }}
-            transition={{
-              duration: 30,
-              repeat: Infinity,
-              ease: "linear",
-            }}
-          >
-            {[...marqueeItems, ...marqueeItems].map((item, index) => (
-              <span
-                key={index}
-                className="inline-flex items-center mx-8 text-[16px] font-medium text-[#374151]"
-              >
-                {item}
-                <span className="mx-8 text-[#155dfc]">•</span>
-              </span>
-            ))}
-          </motion.div>
-        </div>
-      </div>
+      
 
       {/* Bottom Bar - Light Theme */}
       <div className="max-w-[1920px] mx-auto px-6 lg:px-10 xl:px-20 py-8">

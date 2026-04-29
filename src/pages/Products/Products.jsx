@@ -33,7 +33,7 @@ const Products = () => {
       <section className="h-[250px] flex flex-col items-center justify-center text-center relative">
         <span className="text-[14px] font-semibold tracking-[.4em] uppercase text-[#202020] mb-4">The Lifton Collection</span>
         <h1 className="font-sans text-5xl md:text-7xl font-[#202020] tracking-tighter">
-          Vertical <span className="text-[#0040c1]">Intelligence</span>
+          Vertical <span className="text-[#155dfc]">Intelligence</span>
         </h1>
         <p className="text-gray-800 mt-4 max-w-md font-light text-sm md:text-base">
           Precision-engineered transport solutions for every building type.
@@ -47,14 +47,14 @@ const Products = () => {
             key={i}
             onClick={() => document.querySelectorAll('.product-row')[i]?.scrollIntoView({ behavior: 'smooth', block: 'center' })}
             className={`rounded-full transition-all duration-300 border-none cursor-pointer ${
-              i === activeIndex ? 'w-[6px] h-7 bg-[#0040c1]' : 'w-[6px] h-[6px] bg-gray-300'
+              i === activeIndex ? 'w-[6px] h-7 bg-[#155dfc]' : 'w-[6px] h-[6px] bg-gray-300'
             }`}
           />
         ))}
       </div> */}
 
       {/* PRODUCTS */}
-      <div className="max-w-5xl w-full mx-auto px-6  mb-20 flex flex-col gap-6">
+      <div className="max-w-7xl w-full mx-auto px-6  mb-20 flex flex-col gap-6">
         {productsData.map((p, i) => (
           <motion.div
             key={p.n}
@@ -70,14 +70,14 @@ const Products = () => {
               <img
                 src={p.img}
                 alt={p.name}
-                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                className="w-full h-[450px] object-cover transition-transform duration-500 group-hover:scale-105"
                 onError={(e) => { e.target.style.display = 'none'; }}
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
-              <span className="absolute top-4 left-4 text-[10px] font-bold tracking-widest uppercase text-white px-3 py-1.5 rounded-full" style={{ background: p.ac }}>
+              <span className="absolute top-4 left-4 text-[10px] font-bold tracking-widest uppercase text-white px-3 py-1.5 rounded-full bg-white/25">
                 {p.tag}
               </span>
-              <span className="absolute top-4 right-4 font-sans text-5xl font-black text-white/15">{p.n}</span>
+              <span className="absolute top-4 right-4 font-sans text-5xl font-black text-white/35">{p.n}</span>
               <div className="absolute bottom-5 left-5">
                 <h3 className="font-sans text-xl font-bold text-white">{p.name}</h3>
                 <p className="text-xs text-white/60 uppercase tracking-wider mt-1">{p.cat}</p>
@@ -107,10 +107,10 @@ const Products = () => {
               </div>
 
               <div className="flex gap-3">
-                <button className="px-5 py-2.5 rounded-full text-white text-xs font-bold tracking-wide" style={{ background: p.ac }}>
+                <button className="px-5 py-2.5 rounded-full text-white text-xs font-bold tracking-wide bg-[#155dfc] hover:bg-[#013db6] transition-colors cursor-pointer">
                   View Specs →
                 </button>
-                <button className="px-5 py-2.5 rounded-full border border-gray-200 text-xs font-bold hover:border-[#0040c1] transition-colors">
+                <button className="px-5 py-2.5 rounded-full border border-gray-200 text-xs font-bold hover:border-[#] transition-colors">
                   Brochure
                 </button>
               </div>
@@ -118,6 +118,7 @@ const Products = () => {
           </motion.div>
         ))}
       </div>
+
     </div>
   );
 };

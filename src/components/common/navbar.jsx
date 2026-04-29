@@ -36,12 +36,12 @@ export default function Navbar() {
     <>
       <header
         className={`fixed top-4 left-1/2 -translate-x-1/2 z-50 transition-all duration-500 rounded-full
-          w-full min-[328px]:w-[94%] max-w-480 
-          ${scrolled ? 'bg-white/70 backdrop-blur-md shadow-lg' : 'bg-transparent shadow-none'}`}
+          w-full min-[328px]:w-[94%] max-w-[480px] lg:max-w-none 
+          ${scrolled ? 'bg-white/50 backdrop-blur-md shadow-lg px-1' : 'bg-transparent shadow-none'}`}
       >
-        <div className="flex items-center justify-between px-4 md:px-10 lg:px-3 xl:px-3 max-w-480 mx-auto">
+        <div className="flex items-center justify-between px-4 md:px-10 lg:px-3 xl:px-3 max-w-[1440px] mx-auto">
           <Link to="/" className="flex items-center gap-2 no-underline select-none">
-            <img src={Logo} alt="Lifton Logo" className="w-auto h-20 ml-4 object-contain" />
+            <img src={Logo} alt="Lifton Logo" className={`w-auto h-20 ml-4 object-contain ${scrolled? 'h-20':'h-28 mt-[-10px]'}`}/>
           </Link>
 
           <nav className="hidden lg:flex items-center gap-1">
@@ -145,6 +145,7 @@ export default function Navbar() {
                   <a
                     href={BROCHURE_URL}
                     target="_blank"
+                    download
                     rel="noopener noreferrer"
                     className="w-full flex items-center justify-center gap-2 text-center bg-[#155dfc] text-white font-bold text-lg py-4 rounded-full no-underline"
                   >
@@ -158,7 +159,7 @@ export default function Navbar() {
         )}
       </AnimatePresence>
 
-      <div className="h-[86px] bg-white/70 backdrop-blur-md shadow-none" />
+      <div className="h-[130px] bg-white/70 backdrop-blur-md shadow-none" />
     </>
   )
 }
