@@ -13,6 +13,22 @@ import {
   AccessTime
 } from '@mui/icons-material'
 
+// --- 1. IMPORT PARTNER LOGOS ---
+// These names match your EXACT file names in the folder
+import IndianRailways from '../../assets/images/Partners/Indian_Railways.png'
+import NTPC from '../../assets/images/Partners/National_Thermal_Power_logo.svg'
+import MIDC from '../../assets/images/Partners/midcLogo.fe5ca28d.svg'
+import MOIL from '../../assets/images/Partners/MOIL_(company).svg'
+import Tribal from '../../assets/images/Partners/tribal-logo.jpg'
+import RTMNU from '../../assets/images/Partners/rtmnu-logo.png'
+import PowerGrid from '../../assets/images/Partners/Power_Grid_Corporation_of_India_Logo.svg'
+import DemoHosting from '../../assets/images/Partners/demo-hosting-logo-white.png'
+import GMR from '../../assets/images/Partners/GMR_Group_(logo).svg'
+import STPI from '../../assets/images/Partners/Software_Technology_Parks_of_India_logo.jpg'
+import ESIC from '../../assets/images/Partners/Employee_State_Insurance_Corporation_Logo.png'
+import PMGatiShakti from "../../assets/images/Partners/Prime_Minister_Gati_Shakti_(or_'PM_Gati_Shakti')_logo.png"
+import IMD from '../../assets/images/Partners/imd_logo_a.webp'
+
 const footerLinks = {
   products: [
     { label: 'Home Elevators', href: '/products/home-elevators' },
@@ -51,29 +67,24 @@ const socialLinks = [
   { name: 'LinkedIn', icon: LinkedIn, href: 'https://linkedin.com/company/lifton-elevators' },
 ]
 
-// Partner & Client logos for carousel
-// Note: Using URL-encoded paths for special characters in filenames
 const carouselItems = [
-  { type: 'image', src: '/assets/images/Partners/Indian_Railways.png', alt: 'Indian Railways', title: 'Indian Railways' },
-  { type: 'image', src: '/assets/images/Partners/National_Thermal_Power_logo.svg', alt: 'NTPC', title: 'NTPC' },
-  { type: 'image', src: '/assets/images/Partners/midcLogo.fe5ca28d.svg', alt: 'MIDC', title: 'MIDC' },
-  { type: 'image', src: '/assets/images/Partners/MOIL_%28company%29.svg', alt: 'MOIL', title: 'MOIL' },
-  { type: 'image', src: '/assets/images/Partners/tribal-logo.jpg', alt: 'Tribal', title: 'Tribal Development' },
-  { type: 'image', src: '/assets/images/Partners/rtmnu-logo.png', alt: 'RTMNU', title: 'RTMNU' },
-  { type: 'image', src: '/assets/images/Partners/Power_Grid_Corporation_of_India_Logo.svg', alt: 'Power Grid', title: 'Power Grid' },
-  { type: 'image', src: '/assets/images/Partners/demo-hosting-logo-white.png', alt: 'Demo Hosting', title: 'Demo Hosting' },
-  { type: 'image', src: '/assets/images/Partners/GMR_Group_%28logo%29.svg', alt: 'GMR Group', title: 'GMR Group' },
-  { type: 'image', src: '/assets/images/Partners/Software_Technology_Parks_of_India_logo.jpg', alt: 'STPI', title: 'STPI' },
-  { type: 'image', src: '/assets/images/Partners/Employee_State_Insurance_Corporation_Logo.png', alt: 'ESIC', title: 'ESIC' },
-  { type: 'image', src: '/assets/images/Partners/Prime_Minister_Gati_Shakti_%28or_%27PM_Gati_Shakti%27%29_logo.png', alt: 'PM Gati Shakti', title: 'PM Gati Shakti' },
-  { type: 'image', src: '/assets/images/Partners/imd_logo_a.webp', alt: 'IMD', title: 'IMD' },
+  { type: 'image', src: IndianRailways, alt: 'Indian Railways' },
+  { type: 'image', src: NTPC, alt: 'NTPC' },
+  { type: 'image', src: MIDC, alt: 'MIDC' },
+  { type: 'image', src: MOIL, alt: 'MOIL' },
+  { type: 'image', src: Tribal, alt: 'Tribal' },
+  { type: 'image', src: RTMNU, alt: 'RTMNU' },
+  { type: 'image', src: PowerGrid, alt: 'Power Grid' },
+  { type: 'image', src: DemoHosting, alt: 'Demo Hosting' },
+  { type: 'image', src: GMR, alt: 'GMR' },
+  { type: 'image', src: STPI, alt: 'STPI' },
+  { type: 'image', src: ESIC, alt: 'ESIC' },
+  { type: 'image', src: PMGatiShakti, alt: 'PM Gati Shakti' },
+  { type: 'image', src: IMD, alt: 'IMD' },
 ]
 
 export default function Footer() {
   return (
-
-    
-    
     <footer className="bg-white text-black">
       {/* Carousel - Partner Logos Section */}
       <div className="border-y border-[#e5e7eb] bg-[#f9fafb] py-8">
@@ -90,28 +101,14 @@ export default function Footer() {
         </div>
       </div>
 
-
-
-      {/* Marquee Section - Light Theme */}
-   
       {/* Main Footer Content */}
       <div className="max-w-[1920px] mx-auto px-6 lg:px-10 xl:px-20 py-16 lg:py-20">
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 lg:gap-8">
-          {/* Brand & Newsletter Section */}
           <div className="lg:col-span-2 space-y-8 ">
-            {/* Logo */}
             <Link to="/" className="flex items-center gap-2 no-underline select-none">
               <img src={Logo} alt="Lifton Elevators Logo" className="w-auto mt-[-50px] mr-20" />
             </Link>
 
-            {/* Description */}
-            {/* <p className="text-[#525252] text-[15px] leading-relaxed max-w-sm">
-              Innovative elevator solutions for modern living. 
-              From residential home lifts to commercial elevators, 
-              we deliver excellence in every installation.
-            </p> */}
-
-            {/* Contact Info as per brochure */}
             <div className="space-y-3">
               <div className="flex items-center gap-3 text-[#525252] text-[14px]">
                 <LocationOn style={{ fontSize: 18, color: '#155dfc' }} />
@@ -127,7 +124,6 @@ export default function Footer() {
               </div>
             </div>
 
-            {/* Newsletter */}
             <div className="space-y-3">
               <h4 className="text-[#171717] font-semibold text-[15px]">Subscribe to our newsletter</h4>
               <p className="text-[#525252] text-[13px]">Get the latest updates and offers</p>
@@ -147,10 +143,6 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Products Column */}
-
-                    
-          {/* Products Column */}
           <div className="space-y-4">
             <h4 className="text-[#171717] text-center md:text-left font-semibold text-[15px] uppercase tracking-wide">
               Products
@@ -169,7 +161,6 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Services Column */}
           <div className="space-y-4">
             <h4 className="text-[#171717] text-center md:text-left font-semibold text-[15px] uppercase tracking-wide">
               Services
@@ -188,40 +179,32 @@ export default function Footer() {
             </ul>
           </div>
 
-            {/* Company Column */}
-            <div className="space-y-4">
-              <h4 className="text-[#171717] text-center md:text-left font-semibold text-[15px] uppercase tracking-wide">
-                Company
-              </h4>
-              <ul className="space-y-3 text-center md:text-left">
-                {footerLinks.company.map((link) => (
-                  <li key={link.label}>
-                    <Link
-                      to={link.href}
-                      className="text-[#525252] text-[14px] hover:text-[#155dfc] transition-colors no-underline"
-                    >
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
+          <div className="space-y-4">
+            <h4 className="text-[#171717] text-center md:text-left font-semibold text-[15px] uppercase tracking-wide">
+              Company
+            </h4>
+            <ul className="space-y-3 text-center md:text-left">
+              {footerLinks.company.map((link) => (
+                <li key={link.label}>
+                  <Link
+                    to={link.href}
+                    className="text-[#525252] text-[14px] hover:text-[#155dfc] transition-colors no-underline"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
-
       </div>
 
-      
-
-      {/* Bottom Bar - Light Theme */}
       <div className="max-w-[1920px] mx-auto px-6 lg:px-10 xl:px-20 py-8">
         <div className="flex flex-col lg:flex-row items-center justify-between gap-6">
-          {/* Copyright */}
           <p className="text-[#6b7280] text-[14px]">
             © {new Date().getFullYear()} Lifton Elevators. All rights reserved.
           </p>
 
-          {/* Social Links - Light Theme */}
           <div className="flex items-center gap-4">
             {socialLinks.map((social) => (
               <a
@@ -237,34 +220,24 @@ export default function Footer() {
             ))}
           </div>
 
-          {/* Legal Links - Light Theme */}
           <div className="flex items-center gap-6">
-            <Link
-              to="/privacy"
-              className="text-[#6b7280] text-[14px] hover:text-[#155dfc] transition-colors no-underline"
-            >
+            <Link to="/privacy" className="text-[#6b7280] text-[14px] hover:text-[#155dfc] transition-colors no-underline">
               Privacy Policy
             </Link>
-            <Link
-              to="/terms"
-              className="text-[#6b7280] text-[14px] hover:text-[#155dfc] transition-colors no-underline"
-            >
+            <Link to="/terms" className="text-[#6b7280] text-[14px] hover:text-[#155dfc] transition-colors no-underline">
               Terms of Service
             </Link>
-            <Link
-              to="/cookies"
-              className="text-[#6b7280] text-[14px] hover:text-[#155dfc] transition-colors no-underline"
-            >
+            <Link to="/cookies" className="text-[#6b7280] text-[14px] hover:text-[#155dfc] transition-colors no-underline">
               Cookies
             </Link>
           </div>
         </div>
       </div>
-        <div className='w-full py-7  border-t border-gray-300 text-center'>
-          <p className="text-[#121212] text-[14px]">
-        Developed & Maintained by <span className="font-semibold text-[#f00800]">Team@ OneTagIT</span>
-    </p>
-        </div>
+      <div className='w-full py-7 border-t border-gray-300 text-center'>
+        <p className="text-[#121212] text-[14px]">
+          Developed & Maintained by <span className="font-semibold text-[#f00800]">Team@ OneTagIT</span>
+        </p>
+      </div>
     </footer>
   )
 }
