@@ -1,17 +1,40 @@
+/* ============================================================
+   Carousel.css
+   Infinite auto-scrolling marquee for partner logos.
+   
+   Structure:
+     .carousel-wrapper
+       .carousel-gradient-left / -right   (fade overlays)
+       .carousel-container
+         .carousel-track                  (animated flex row)
+           .carousel-set × 2             (original + duplicate)
+             .carousel-item              (one logo slot)
+               .carousel-item-inner      (fixed-size image container)
+                 img.carousel-image      (the logo)
+                 span.carousel-item-label (hover label)
+   ============================================================ */
+
+
+/* ── Wrapper ─────────────────────────────────────────────────────────────── */
+/* Clips the scrolling track and positions the gradient overlays.
+   Height is set via inline style from the component (itemHeight prop).     */
 .carousel-wrapper {
   position: relative;
   width: 100%;
-  overflow: hidden;
+  overflow: hidden;         /* hides the duplicate set when it's off-screen */
 }
 
-/* ── Gradient fades ── */
+
+/* ── Gradient fade overlays ──────────────────────────────────────────────── */
+/* Sit above the scrolling track (z-index: 2) and fade logos in/out at
+   the left and right edges, creating a smooth infinite-scroll illusion.    */
 .carousel-gradient {
   position: absolute;
   top: 0;
   bottom: 0;
   width: 160px;
   z-index: 2;
-  pointer-events: none;
+  pointer-events: none;     /* clicks pass through to logos beneath */
 }
 .carousel-gradient-left {
   left: 0;
@@ -22,33 +45,50 @@
   background: linear-gradient(to left, #f9fafb 0%, transparent 100%);
 }
 
-/* ── Scrolling container ── */
+
+/* ── Scrolling container ─────────────────────────────────────────────────── */
+/* A second overflow:hidden to clip within the wrapper.                      */
 .carousel-container {
   width: 100%;
   overflow: hidden;
   position: relative;
 }
 
-/* ── Track ── */
+
+/* ── Track ───────────────────────────────────────────────────────────────── */
+/* The element that actually moves. Holds [original set] + [duplicate set]
+   side by side. width: max-content means it won't wrap.
+   Animation is applied via inline style in the component (see Carousel.jsx) */
 .carousel-track {
   display: flex;
   flex-wrap: nowrap;
   align-items: center;
   width: max-content;
-  will-change: transform;
+  will-change: transform;   /* GPU-composited animation — no layout thrashing */
 }
 
-/* ── Keyframes: exact pixel translate via CSS variable ── */
+
+/* ── Keyframe animations ──────────────────────────────────────────────────── */
+/* --translate-px is set as a CSS custom property via inline style.
+   It equals the exact pixel width of the original set, so the duplicate
+   set seamlessly takes over the moment the original scrolls out of view.   */
+
+/* Forward (default): scrolls left */
 @keyframes marquee-forward {
   from { transform: translateX(0); }
   to   { transform: translateX(var(--translate-px)); }
 }
+
+/* Reverse: scrolls right (when reverse prop is true) */
 @keyframes marquee-reverse {
   from { transform: translateX(var(--translate-px)); }
   to   { transform: translateX(0); }
 }
 
-/* ── Each set (original + clone) ── */
+
+/* ── Logo set ────────────────────────────────────────────────────────────── */
+/* Both the original and duplicate set share this class.
+   flex-shrink: 0 prevents them from compressing to fit the viewport.       */
 .carousel-set {
   display: flex;
   flex-wrap: nowrap;
@@ -56,37 +96,46 @@
   flex-shrink: 0;
 }
 
-/* ── Individual item slot ── */
+
+/* ── Individual item slot ────────────────────────────────────────────────── */
+/* padding: 0 40px creates the visual gap between logos.
+   overflow: visible is CRITICAL — without it, the absolutely-positioned
+   .carousel-item-label (which sits 22px below the image) gets clipped.
+   padding-bottom: 20px creates the vertical space where the label appears.  */
 .carousel-item {
   display: flex;
   align-items: center;
   justify-content: center;
-  /* horizontal padding creates the gap between logos */
-  padding: 0 40px;
+  padding: 0 40px 20px 40px;  /* bottom padding gives room for hover label */
   flex-shrink: 0;
   box-sizing: border-box;
+  overflow: visible;           /* allow label to render below the item height */
 }
 
+
+/* ── Image container ─────────────────────────────────────────────────────── */
+/* Fixed 150×72px box so every logo slot is the same size regardless of
+   the logo's original aspect ratio. object-fit: contain on the <img>
+   scales the logo to fit without distortion.
+   position: relative + overflow: visible are required so the label
+   can be absolutely positioned below without being clipped.               */
 .carousel-item-inner {
-  /*
-    Fixed container for the image. This ensures every slot is the same size
-    so object-fit: contain works correctly for both tall and wide logos.
-  */
   width: 150px;
   height: 72px;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  position: relative;   /* establishes positioning context for the label */
+  overflow: visible;    /* label must not be clipped by this container    */
 }
 
-/* ── Logo image ── */
+
+/* ── Logo image ──────────────────────────────────────────────────────────── */
+/* width/height 100% fills the fixed .carousel-item-inner container.
+   object-fit: contain scales the image to fit without cropping.
+   opacity + grayscale give a subtle "unactivated" look that resolves on hover. */
 .carousel-image {
-  /*
-    FIX: use width/height 100% so the image fills its fixed container,
-    and object-fit: contain so it scales correctly without stretching.
-    This makes SVGs (which have no intrinsic size) render properly.
-  */
   width: 100%;
   height: 100%;
   object-fit: contain;
@@ -98,7 +147,69 @@
   display: block;
 }
 
+/* Full color + full opacity on hover */
 .carousel-item:hover .carousel-image {
   opacity: 1;
   filter: grayscale(0%);
+}
+
+
+/* ── Dark background variant for white logos ─────────────────────────────── */
+/* Some partner logos are white (e.g. MAHAGENCO) and would be completely
+   invisible against the light #f9fafb carousel background.
+   Adding imgClassName: 'carousel-image carousel-image--dark-bg' to that
+   item in carouselItems applies a dark rounded pill behind that logo only. */
+.carousel-image--dark-bg {
+  background: #1a1a2e;        /* dark navy — makes white logos pop           */
+  border-radius: 6px;
+  padding: 6px 10px;
+  box-sizing: border-box;
+}
+
+
+/* ── Hover label ─────────────────────────────────────────────────────────── */
+/* Shown below the logo on hover. Absolutely positioned 22px below the
+   bottom of .carousel-item-inner (the 72px image container).
+   
+   KEY FIX: The label text color is #155dfc (brand blue) — NOT white.
+   A semi-transparent white background (rgba 0.88) is added so the text
+   remains readable even if any logo has a colored bleed around it.
+   
+   overflow: visible on both .carousel-item and .carousel-item-inner
+   ensures this element is never clipped despite sitting outside their
+   height boundaries.                                                       */
+.carousel-item-label {
+  position: absolute;
+  bottom: -22px;              /* sits 22px below the 72px image container    */
+  left: 50%;
+  transform: translateX(-50%);/* horizontally centered under the logo        */
+
+  font-size: 11px;
+  font-weight: 600;
+  color: #155dfc;             /* brand blue — clearly visible on white bg    */
+  white-space: nowrap;        /* prevents the label from wrapping            */
+  letter-spacing: 0.02em;
+
+  /* Hidden by default; fades in on parent hover */
+  opacity: 0;
+  transition: opacity 0.25s ease;
+
+  /* Semi-transparent white pill — ensures text readability on any bg color  */
+  background: rgba(255, 255, 255, 0.88);
+  padding: 2px 8px;
+  border-radius: 4px;
+
+  pointer-events: none;       /* label itself should not trigger hover events */
+  z-index: 3;                 /* sits above the gradient overlays             */
+}
+
+/* Fade in the label when the parent .carousel-item is hovered */
+.carousel-item:hover .carousel-item-label {
+  opacity: 1;
+}
+/* Dark pill wrapper — for white logos like MAHAGENCO */
+.carousel-item-inner--dark {
+  background: #1a1a2e;
+  border-radius: 8px;
+  padding: 6px 12px;
 }

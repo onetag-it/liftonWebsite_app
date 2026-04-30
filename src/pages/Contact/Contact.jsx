@@ -152,8 +152,8 @@ const ContactPage = () => {
               <div>
                 <p className="font-semibold">Office Address</p>
                 <p className="text-sm text-gray-600">
-                  16, Gawande Layout, Baba Farid Nagar,<br />
-                  Koradi Road, Nagpur - 440030
+                 Plot no. 27 , Lifton Tower, <br />
+                  koradi road, mankapur , NAGPUR - 440030
                 </p>
               </div>
             </div>
