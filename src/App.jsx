@@ -10,6 +10,7 @@ import Footer from './components/common/Footer';
 import HomePage from './pages/Home/Home';
 import About from './pages/About/About'; 
 import ProjectGallery from './pages/ProjectGallery/ProjectGallery'; 
+import Gallery from './pages/Gallery/Gallery';
 import Services from './pages/Services/Services';
 import Contact from './pages/Contact/Contact';
 import Updates from './pages/Updates/Updates';
@@ -55,6 +56,7 @@ function App() {
           {/* Matches Link in About.jsx for your Portfolio/Gallery */}
           <Route path="/portfolio" element={<ProjectGallery />} />
           
+          <Route path="/gallery" element={<Gallery />} />
           <Route path="/services" element={<Services />} />
           <Route path="/products" element={<Products />} />
           <Route path="/updates" element={<Updates />} />
