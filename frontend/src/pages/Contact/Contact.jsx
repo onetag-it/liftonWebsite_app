@@ -70,21 +70,21 @@ const ContactPage = () => {
     {
       icon: <Phone className="w-5 h-5" />,
       label: '24/7 Emergency Support',
-      value: '1-800-LIFTON-911',
+      value: '+91 91300 73387',
       subtext: 'Immediate response for lift entrapment',
       highlight: true
     },
     {
       icon: <MapPin className="w-5 h-5" />,
-      label: 'Technical Headquarters',
-      value: 'Innovation Park, Chandrapur',
-      subtext: 'Maharashtra, India 442401',
+      label: 'Head Office',
+      value: 'Plot no. 27, Lifton Tower, Nagpur',
+      subtext: 'Maharashtra, India 440030',
       highlight: false
     },
     {
       icon: <Mail className="w-5 h-5" />,
       label: 'Direct to Engineer',
-      value: 'engineer@lifton.com',
+      value: 'liftonelevators@gmail.com',
       subtext: 'Technical consultations & specs',
       highlight: false
     },
@@ -97,14 +97,6 @@ const ContactPage = () => {
     }
   ];
 
-  const serviceOptions = [
-    { id: 'modernization', label: 'Interior Modernization', icon: <Sparkles className="w-4 h-4" /> },
-    { id: 'capacity', label: 'Weight Capacity Upgrade', icon: <Building2 className="w-4 h-4" /> },
-    { id: 'energy', label: 'Energy Audit', icon: <Leaf className="w-4 h-4" /> },
-    { id: 'safety', label: 'Safety System Update', icon: <Shield className="w-4 h-4" /> },
-    { id: 'smart', label: 'IoT Integration', icon: <Zap className="w-4 h-4" /> },
-    { id: 'maintenance', label: 'Predictive Maintenance', icon: <Sliders className="w-4 h-4" /> }
-  ];
 
   return (
     <div className="font-['Poppins'] text-[#202020] bg-white">
@@ -210,13 +202,10 @@ const ContactPage = () => {
                 </h3>
                 <div className="space-y-2 text-sm">
                   <div className="flex justify-between">
-                    <span className="text-gray-600">Monday - Friday</span>
-                    <span className="font-medium">8:00 AM - 8:00 PM</span>
+                    <span className="text-gray-600">Monday - Saturday</span>
+                    <span className="font-medium">10:00 AM - 7:00 PM</span>
                   </div>
-                  <div className="flex justify-between">
-                    <span className="text-gray-600">Saturday</span>
-                    <span className="font-medium">9:00 AM - 5:00 PM</span>
-                  </div>
+                  
                   <div className="flex justify-between">
                     <span className="text-gray-600">Emergency Support</span>
                     <span className="font-medium text-red-600">24/7 Available</span>
@@ -247,7 +236,7 @@ const ContactPage = () => {
                   {/* Name & Email Row */}
                   <div className="grid sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1.5">Full Name *</label>
+                      <label className="block text-sm font-medium text-gray-700 mb-1.5">Full Name <span className="text-red-500">*</span></label>
                       <input
                         type="text"
                         name="name"
@@ -255,11 +244,11 @@ const ContactPage = () => {
                         onChange={handleInputChange}
                         required
                         className="w-full px-4 py-3 rounded-xl border border-sky-200 bg-white/50 focus:outline-none focus:ring-2 focus:ring-sky-400 focus:border-transparent transition-all duration-300"
-                        placeholder="John Doe"
+                        placeholder="your name"
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1.5">Email Address *</label>
+                      <label className="block text-sm font-medium text-gray-700 mb-1.5">Email Address <span className="text-red-500">*</span></label>
                       <input
                         type="email"
                         name="email"
@@ -267,14 +256,14 @@ const ContactPage = () => {
                         onChange={handleInputChange}
                         required
                         className="w-full px-4 py-3 rounded-xl border border-sky-200 bg-white/50 focus:outline-none focus:ring-2 focus:ring-sky-400 focus:border-transparent transition-all duration-300"
-                        placeholder="john@building.com"
+                        placeholder="your@example.com"
                       />
                     </div>
                   </div>
 
                   {/* Building Type */}
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1.5">Building Type *</label>
+                    <label className="block text-sm font-medium text-gray-700 mb-1.5">Building Type <span className="text-red-500">*</span></label>
                     <div className="grid grid-cols-2 gap-3">
                       {['residential', 'commercial', 'hospital', 'industrial'].map((type) => (
                         <button

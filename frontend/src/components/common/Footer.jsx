@@ -2,14 +2,15 @@ import { Link } from 'react-router-dom'
 import Logo from '../../assets/logos/Logo.svg'
 import Carousel from './Carousel'
 import {
-  GitHub,
-  X as Twitter,
-  YouTube,
-  LinkedIn,
-  Email,
+  Facebook,
+  Instagram,
+  YouTube,          // ✅ Fixed: YouTube (not Youtube)
+  WhatsApp,         // ✅ Fixed: WhatsApp (not whatsapp)
+  MailOutline,      // ✅ Fixed: MailOutline (more consistent)
   ArrowForward,
   LocationOn,
   Phone,
+  Email,
   AccessTime
 } from '@mui/icons-material'
 
@@ -45,10 +46,10 @@ const footerLinks = {
 }
 
 const socialLinks = [
-  { name: 'GitHub', icon: GitHub, href: 'https://github.com/liftonelevators' },
-  { name: 'Twitter', icon: Twitter, href: 'https://twitter.com/liftonelevators' },
-  { name: 'YouTube', icon: YouTube, href: 'https://youtube.com/liftonelevators' },
-  { name: 'LinkedIn', icon: LinkedIn, href: 'https://linkedin.com/company/lifton-elevators' },
+  { name: 'Youtube', icon: YouTube, href: 'https://youtube.com/liftonelevators' },
+  { name: 'Instagram', icon: Instagram, href: 'https://instagram.com/liftonelevators' },
+  { name: 'Facebook', icon: Facebook, href: 'https://facebook.com/liftonelevators' },
+  { name: 'whatsapp', icon: WhatsApp, href: 'https://wa.me/919876543210' },
 ]
 
 // Partner & Client logos for carousel
@@ -115,15 +116,15 @@ export default function Footer() {
             <div className="space-y-3">
               <div className="flex items-center gap-3 text-[#525252] text-[14px]">
                 <LocationOn style={{ fontSize: 18, color: '#155dfc' }} />
-                <span>123 Elevator Street, Nagpur, India</span>
+                <span>Plot no. 27, Lifton Tower, Koradi<br/> Road,  Mankapur, Nagpur,<br /> 440030  India</span>
               </div>
               <div className="flex items-center gap-3 text-[#525252] text-[14px]">
                 <Phone style={{ fontSize: 18, color: '#155dfc' }} />
-                <span>+91 123 456 7890</span> 
+                <span>+91 91300 73387</span> 
               </div>
               <div className="flex items-center gap-3 text-[#525252] text-[14px]">
                 <AccessTime style={{ fontSize: 18, color: '#155dfc' }} />
-                <span>24/7 Support Available</span>
+                <span>24/7 Emergency Support Available</span>
               </div>
             </div>
 

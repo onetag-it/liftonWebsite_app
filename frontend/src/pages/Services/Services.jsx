@@ -47,7 +47,7 @@ const ServicesPage = () => {
     <div style={{ fontFamily: "'Poppins', sans-serif", color: '#202020', backgroundColor: '#fff' }} className=" mt-[-22px] overflow-x-hidden">
 
       {/* ===== SECTION 1: HERO ===== */}
-      <section className="min-h-screen w-full top-12 flex items-center justify-center relative overflow-hidden pb-20"
+      <section className="min-h-screen w-full top-6 flex items-center justify-center relative overflow-hidden pb-20"
         style={{ background: `linear-gradient(135deg, ${BRAND_LIGHT} 0%, #fff 50%, #dce8ff 100%)` }}>
         <div className="absolute inset-0 pointer-events-none opacity-30">
           <div className="absolute top-20 left-10 w-72 h-72 rounded-full blur-3xl opacity-50" style={{ background: BRAND_MID }} />
@@ -55,7 +55,7 @@ const ServicesPage = () => {
         </div>
 
         <div className="container mx-auto px-6 relative z-10">
-          <div className="max-w-5xl mx-auto mt-[-110px] text-center">
+          <div className="max-w-5xl mx-auto  text-center">
             <div className="inline-flex items-center gap-2 px-6 py-3 rounded-full mb-8 border"
               style={{ background: `${BRAND_LIGHT}cc`, borderColor: BRAND_MID }}>
               <Sparkles size={20} style={{ color: BRAND }} />
@@ -108,68 +108,7 @@ const ServicesPage = () => {
         </button>
       </section>
 
-      {/* ===== SECTION 2: SAFETY ===== */}
-      <section className="w-full py-20 bg-white">
-        <div className="container mx-auto px-6">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-6" style={{ background: '#fff0f0' }}>
-                <Shield size={18} style={{ color: '#e53e3e' }} />
-                <span className="text-sm font-semibold" style={{ color: '#e53e3e' }}>Safety First</span>
-              </div>
-
-              <h2 className="text-3xl md:text-5xl font-bold mb-6" style={{ color: '#202020' }}>
-                Advanced Safety Systems for{' '}
-                <span style={{ color: BRAND }}>Ultimate Protection</span>
-              </h2>
-
-              <p className="text-lg text-gray-600 mb-8 leading-relaxed">
-                Our elevators feature state-of-the-art seismic detection, emergency response systems,
-                and redundant safety mechanisms to ensure passenger safety in any situation.
-              </p>
-
-              <div className="space-y-4">
-                {[
-                  { Icon: AlertTriangle, title: 'Earthquake Auto-Stop Detection', desc: 'P-wave sensors detect seismic activity and automatically stop at the nearest safe floor' },
-                  { Icon: Phone, title: '24/7 Emergency Contact', desc: 'Direct emergency communication with instant response team activation' },
-                  { Icon: CheckCircle2, title: 'Multi-Layer Safety Protocols', desc: 'Redundant braking systems, overspeed governors, and door safety sensors' },
-                ].map(({ Icon, title, desc }) => (
-                  <div key={title} className="flex gap-4 p-4 rounded-2xl border transition-shadow hover:shadow-lg"
-                    style={{ background: `linear-gradient(90deg, ${BRAND_LIGHT}, #fff)`, borderColor: BRAND_MID }}>
-                    <div className="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: BRAND }}>
-                      <Icon className="text-white" size={22} />
-                    </div>
-                    <div>
-                      <h3 className="font-bold text-base mb-1">{title}</h3>
-                      <p className="text-gray-600 text-sm">{desc}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="relative mt-10 lg:mt-0">
-              <div className="absolute inset-0 rounded-3xl transform rotate-3 opacity-20"
-                style={{ background: `linear-gradient(135deg, ${BRAND}, ${BRAND_DARK})` }} />
-              <div className="relative bg-white p-6 sm:p-8 rounded-3xl shadow-2xl border" style={{ borderColor: BRAND_LIGHT }}>
-                <div className="grid grid-cols-2 gap-4">
-                  {[['0.3s', 'Emergency Response'], ['99.9%', 'Safety Rating'], ['ISO', 'Certified'], ['24/7', 'Monitoring']].map(([val, label]) => (
-                    <div key={label} className="text-center p-4 sm:p-6 rounded-2xl" style={{ background: BRAND_LIGHT }}>
-                      <div className="text-3xl font-bold mb-1" style={{ color: BRAND }}>{val}</div>
-                      <div className="text-xs sm:text-sm text-gray-600">{label}</div>
-                    </div>
-                  ))}
-                </div>
-                <div className="mt-4 p-5 rounded-2xl text-white text-center"
-                  style={{ background: `linear-gradient(90deg, ${BRAND}, ${BRAND_DARK})` }}>
-                  <div className="text-xl sm:text-2xl font-bold mb-1">Emergency Button</div>
-                  <div className="text-sm opacity-90">Direct line to rescue team</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      
 
       {/* ===== SECTION 3: PERFORMANCE ===== */}
       <section className="w-full py-20" style={{ background: `linear-gradient(180deg, ${BRAND_LIGHT} 0%, #fff 100%)` }}>
