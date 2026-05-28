@@ -45,26 +45,50 @@ const ContactPage = () => {
     }));
   };
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setIsSubmitting(true);
+ const handleSubmit = async (e) => {
+  e.preventDefault();
+  setIsSubmitting(true);
+  
+  try {
+    const response = await fetch('http://localhost:8000/api/contact', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(formData),
+      // ✅ Include credentials if using cookies in future
+      credentials: 'include',
+    });
     
-    // Simulate API call
-    await new Promise(resolve => setTimeout(resolve, 1500));
+    const data = await response.json();
     
+    if (!response.ok) {
+      throw new Error(data.message || 'Submission failed');
+    }
+    
+    // ✅ Show success
     setSubmitStatus('success');
-    setIsSubmitting(false);
     setFormData({
       name: '',
       email: '',
-      buildingType: 'residential',
-      floorCount: 5,
-      message: '',
-      serviceInterest: []
+      buildingType: '',
+      floorCount: 2,
+      serviceInterest: [],
+      message: ''
     });
     
+    // ✅ Optional: Auto-hide success message after 5s
     setTimeout(() => setSubmitStatus(null), 5000);
-  };
+    
+  } catch (error) {
+    console.error('Form submission error:', error);
+    setSubmitStatus('error');
+    // Optional: Show user-friendly error
+    alert('Failed to send request. Please check your connection or try again later.');
+  } finally {
+    setIsSubmitting(false);
+  }
+};
 
   const contactInfo = [
     {

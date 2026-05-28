@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { AnimatePresence, motion } from 'framer-motion' // ✅ Added 'motion' import
+import { AnimatePresence} from 'framer-motion' // ✅ Added 'motion' import
 import { Close, Menu as MenuIcon, Download } from '@mui/icons-material'
 import Logo from '../../assets/logos/Logo.svg'
 

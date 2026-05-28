@@ -195,7 +195,7 @@ export default function Updates() {
       </section>
 
       {/* Filter Tabs */}
-      <section className="sticky top-[72px] z-30 bg-white/95 backdrop-blur-xl border-b border-gray-100">
+      <section className="sticky top-[95px] z-30 bg-white/95 backdrop-blur-xl border-b border-gray-100">
         <div className="max-w-[1920px] mx-auto px-6 lg:px-10 xl:px-20 py-4">
           <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-hide">
             {categories.map((category) => (
