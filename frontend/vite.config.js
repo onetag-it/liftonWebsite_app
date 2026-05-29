@@ -4,7 +4,14 @@ import tailwindcss from '@tailwindcss/vite'
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+
   optimizeDeps: {
     include: ['swiper', 'swiper/react'],
   },
+
+  server: {
+    allowedHosts: [
+      'aluminum-ambush-aerosol.ngrok-free.dev'
+    ]
+  }
 })
