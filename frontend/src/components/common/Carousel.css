@@ -1,0 +1,230 @@
+/**
+ * Production-grade Carousel Styles
+ *
+ * Key Performance Optimizations:
+ * 1. CSS animations instead of JS for 60fps smoothness
+ * 2. will-change for GPU acceleration
+ * 3. contain for layout optimization
+ * 4. transform translateX instead of margin/left (GPU-accelerated)
+ */
+
+.carousel-wrapper {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: #fff;
+}
+
+.carousel-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.carousel-track {
+  display: flex;
+  width: 200%; /* 100% original + 100% duplicate = seamless loop */
+  height: 100%;
+  gap: 0;
+
+  /* Performance optimizations */
+  will-change: transform;
+  contain: layout style paint;
+
+  /* Animation will be injected via dynamic styles */
+}
+
+.carousel-item {
+  flex-shrink: 0;
+  width: auto;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 24px; /* Horizontal spacing between items */
+}
+
+.carousel-item-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease;
+}
+
+.carousel-item:hover .carousel-item-inner {
+  transform: scale(1.05);
+}
+
+/**
+ * Image Styling
+ *
+ * Both SVG and JPEG images:
+ * - Maintain aspect ratio with object-fit
+ * - Max height = container height - padding
+ * - Max width = prevents overflow
+ */
+.carousel-image {
+  max-height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+  transition: all 0.3s ease;
+  filter: brightness(0.95);
+}
+
+.carousel-image:hover {
+  filter: brightness(1);
+}
+
+.carousel-svg {
+  width: auto;
+  height: auto;
+  flex-shrink: 0;
+}
+
+.carousel-img {
+  width: auto;
+  height: auto;
+  flex-shrink: 0;
+}
+
+/**
+ * Tooltip for item titles
+ */
+.carousel-title {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.carousel-item:hover .carousel-title {
+  opacity: 1;
+}
+
+/**
+ * Gradient Fade Effect
+ *
+ * Creates smooth fade-out at left and right edges
+ * This prevents abrupt image cutoff at the edges
+ */
+.carousel-gradient {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  width: 80px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.carousel-gradient-left {
+  left: 0;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0) 100%);
+}
+
+.carousel-gradient-right {
+  right: 0;
+  background: linear-gradient(270deg, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0) 100%);
+}
+
+/* Optional: Dark background variant */
+.carousel-wrapper.carousel-dark {
+  background: #1f2937;
+}
+
+.carousel-wrapper.carousel-dark .carousel-gradient-left {
+  background: linear-gradient(90deg, rgba(31, 41, 55, 1) 0%, rgba(31, 41, 55, 0) 100%);
+}
+
+.carousel-wrapper.carousel-dark .carousel-gradient-right {
+  background: linear-gradient(270deg, rgba(31, 41, 55, 1) 0%, rgba(31, 41, 55, 0) 100%);
+}
+
+/**
+ * Responsive Design
+ *
+ * Mobile: Smaller item height and padding
+ * Tablet: Medium spacing
+ * Desktop: Larger spacing
+ */
+
+@media (max-width: 640px) {
+  /* Mobile devices */
+  .carousel-item {
+    padding: 0 12px;
+  }
+
+  .carousel-gradient {
+    width: 40px;
+  }
+
+  .carousel-image {
+    filter: brightness(0.92);
+  }
+}
+
+@media (min-width: 641px) and (max-width: 1024px) {
+  /* Tablets */
+  .carousel-item {
+    padding: 0 18px;
+  }
+
+  .carousel-gradient {
+    width: 60px;
+  }
+}
+
+@media (min-width: 1025px) {
+  /* Desktop */
+  .carousel-item {
+    padding: 0 24px;
+  }
+
+  .carousel-gradient {
+    width: 80px;
+  }
+}
+
+/**
+ * Accessibility
+ *
+ * Respect user preference for reduced motion
+ */
+@media (prefers-reduced-motion: reduce) {
+  .carousel-track {
+    animation-play-state: paused !important;
+  }
+
+  .carousel-item-inner {
+    transition: none;
+  }
+
+  .carousel-image {
+    transition: none;
+  }
+}
+
+/**
+ * Performance: Optimize for different screen densities
+ */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  /* High DPI screens - slightly sharper rendering */
+  .carousel-image {
+    image-rendering: crisp-edges;
+  }
+}
