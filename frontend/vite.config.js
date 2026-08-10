@@ -8,10 +8,18 @@ export default defineConfig({
   optimizeDeps: {
     include: ['swiper', 'swiper/react'],
   },
+<<<<<<< Updated upstream
 
   server: {
     allowedHosts: [
       'aluminum-ambush-aerosol.ngrok-free.dev'
     ]
   }
+=======
+  server: {
+    allowedHosts: [
+      'aluminum-ambush-aerosol.ngrok-free.dev',
+    ],
+  },
+>>>>>>> Stashed changes
 })
