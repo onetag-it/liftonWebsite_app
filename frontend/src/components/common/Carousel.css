@@ -12,7 +12,7 @@
   position: relative;
   width: 100%;
   overflow: hidden;
-  background: #fff;
+  background: transparent;
 }
 
 .carousel-container {
@@ -48,15 +48,22 @@
 .carousel-item-inner {
   position: relative;
   width: 100%;
+  max-width: 180px;
   height: 100%;
+  box-sizing: border-box;
   display: flex;
   align-items: center;
   justify-content: center;
   transition: transform 0.2s ease;
+  background: #0f172a;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  padding: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
 }
 
 .carousel-item:hover .carousel-item-inner {
-  transform: scale(1.05);
+  transform: scale(1.03);
 }
 
 /**
@@ -68,7 +75,7 @@
  * - Max width = prevents overflow
  */
 .carousel-image {
-  max-height: 100%;
+  max-height: 70%;
   max-width: 100%;
   object-fit: contain;
   object-position: center;
@@ -134,12 +141,12 @@
 
 .carousel-gradient-left {
   left: 0;
-  background: linear-gradient(90deg, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0) 100%);
+  background: linear-gradient(90deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0) 100%);
 }
 
 .carousel-gradient-right {
   right: 0;
-  background: linear-gradient(270deg, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0) 100%);
+  background: linear-gradient(270deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0) 100%);
 }
 
 /* Optional: Dark background variant */

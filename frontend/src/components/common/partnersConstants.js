@@ -15,7 +15,7 @@ const partners = [
   'Artboard 1.svg',
 ]
 
-export const partnersItems = partners.map(name =>
-  new URL(`../../assets/images/Partners/${name}`, import.meta.url).href
+export const partnersItems = partners.map(
+  (name) => `/assets/images/Partners/${encodeURI(name)}`
 )
 

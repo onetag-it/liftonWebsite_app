@@ -79,7 +79,7 @@ export default function Footer() {
       {/* Carousel - Partner Logos Section */}
       <div className="border-y border-[#e5e7eb] bg-[#f9fafb] py-8">
         <div className="max-w-[1920px] mx-auto px-6 lg:px-10 xl:px-20">
-          <p className="text-center text-[#6b7280] text-[13px] font-semibold uppercase tracking-wide mb-6">
+          <p className="text-center text-slate-700 text-[13px] font-semibold uppercase tracking-wide mb-6">
             Trusted by Industry Leaders
           </p>
           <Carousel

@@ -120,25 +120,21 @@ const Carousel = ({
 const CarouselItem = ({ item, itemHeight }) => {
   const { type = 'image', src, alt = 'carousel item', title } = item;
 
-  // Determine if SVG or JPEG
-  const isSvg = type === 'svg' || src?.endsWith('.svg');
+  // Determine if inline SVG
+  const isInlineSvg = type === 'inline-svg';
 
   return (
     <div className="carousel-item" style={{ height: itemHeight }}>
       <div className="carousel-item-inner">
-        {isSvg ? (
-          // SVG rendering - can be inline or URL
+        {isInlineSvg ? (
+          // Inline SVG rendering
           <svg
-            src={src}
-            alt={alt}
             className="carousel-image carousel-svg"
-            viewBox={type === 'inline-svg' ? '0 0 100 100' : undefined}
-            dangerouslySetInnerHTML={
-              type === 'inline-svg' ? { __html: src } : undefined
-            }
+            viewBox="0 0 100 100"
+            dangerouslySetInnerHTML={{ __html: src }}
           />
         ) : (
-          // JPEG/Image rendering
+          // Standard Image rendering (handles PNG, JPG, WEBP, and SVG URLs)
           <img
             src={src}
             alt={alt}
