@@ -275,7 +275,7 @@ const ContactPage = () => {
                         onChange={handleInputChange}
                         required
                         className="w-full px-4 py-3 rounded-xl border border-sky-200 bg-white/50 focus:outline-none focus:ring-2 focus:ring-sky-400 focus:border-transparent transition-all duration-300"
-                        placeholder="your@example.com"
+                        placeholder="your phone number"
                       />
                     </div>
                   </div>
