@@ -91,32 +91,27 @@ const ContactPage = () => {
 };
 
   const contactInfo = [
-    {
-      icon: <Phone className="w-5 h-5" />,
-      label: '24/7 Emergency Support',
-      value: '+91 91300 73387',
-      subtext: 'Immediate response for lift entrapment',
-      highlight: true
-    },
-    {
+     {
       icon: <MapPin className="w-5 h-5" />,
       label: 'Head Office',
-      value: 'Plot no. 27, Lifton Tower, Nagpur',
+      value: 'Plot no. 28, Lifton Tower, Koradi Road Mankapur Nagpur',
       subtext: 'Maharashtra, India 440030',
       highlight: false
     },
+    
+    {
+      icon: <Phone className="w-5 h-5" />,
+      label: 'On Call Emergency Support',
+      value: '+91 91300 73387',
+      // subtext: 'Immediate response for lift entrapment',
+      highlight: true
+    },
+  
     {
       icon: <Mail className="w-5 h-5" />,
       label: 'Direct to Engineer',
       value: 'liftonelevators@gmail.com',
       subtext: 'Technical consultations & specs',
-      highlight: false
-    },
-    {
-      icon: <Clock className="w-5 h-5" />,
-      label: 'Response Time',
-      value: '< 30 minutes',
-      subtext: 'Urban areas | 24/7 monitoring',
       highlight: false
     }
   ];
@@ -167,7 +162,7 @@ const ContactPage = () => {
               className="flex items-center gap-2 px-6 py-3 bg-red-500 text-white rounded-full font-semibold hover:bg-red-600 transition-all duration-300 hover:scale-105 shadow-lg shadow-red-200"
             >
               <Phone size={18} />
-              Call Emergency: 1-800-LIFTON-911
+              Call Emergency:9130073387
             </a>
           </div>
         </div>
@@ -272,11 +267,11 @@ const ContactPage = () => {
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1.5">Email Address <span className="text-red-500">*</span></label>
+                      <label className="block text-sm font-medium text-gray-700 mb-1.5">Contact Number <span className="text-red-500">*</span></label>
                       <input
-                        type="email"
-                        name="email"
-                        value={formData.email}
+                        type="tel"
+                        name="phone"
+                        value={formData.phone}
                         onChange={handleInputChange}
                         required
                         className="w-full px-4 py-3 rounded-xl border border-sky-200 bg-white/50 focus:outline-none focus:ring-2 focus:ring-sky-400 focus:border-transparent transition-all duration-300"
@@ -287,9 +282,9 @@ const ContactPage = () => {
 
                   {/* Building Type */}
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1.5">Building Type <span className="text-red-500">*</span></label>
+                    <label className="block text-sm font-medium text-gray-700 mb-1.5">Enquiry For <span className="text-red-500">*</span></label>
                     <div className="grid grid-cols-2 gap-3">
-                      {['residential', 'commercial', 'hospital', 'industrial'].map((type) => (
+                      {['New Lift Enquiry', 'Annual Maintenance Contract', 'Repairs & Modernization'].map((type) => (
                         <button
                           key={type}
                           type="button"
@@ -392,103 +387,8 @@ const ContactPage = () => {
         </div>
       </section>
 
-      {/* ===== TECHNICAL SPECS CONSULT BENTO ===== */}
-      <section className="py-16 bg-gradient-to-b from-white to-sky-50/30">
-        <div className="container mx-auto px-6">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold mb-3">Technical Specifications Consult</h2>
-            <p className="text-gray-600 max-w-2xl mx-auto">
-              Request detailed information about specific elevator features and upgrades
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
-            {/* Card 1: Interior Design */}
-            <div className="group p-6 bg-white rounded-2xl border border-sky-100 ring-1 ring-sky-100 hover:ring-sky-300 hover:shadow-xl transition-all duration-300">
-              <div className="w-12 h-12 bg-gradient-to-br from-purple-100 to-purple-200 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-                <Sparkles className="text-purple-600" size={24} />
-              </div>
-              <h3 className="font-bold mb-2">New Inqui</h3>
-              <p className="text-sm text-gray-600 mb-4">
-                Custom cabin designs, premium materials, LED ambient lighting, and touchless controls.
-              </p>
-              <ul className="space-y-1.5 text-xs text-gray-500">
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 className="text-sky-500" size={14} />
-                  Stainless steel & glass finishes
-                </li>
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 className="text-sky-500" size={14} />
-                  ADA-compliant accessibility
-                </li>
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 className="text-sky-500" size={14} />
-                  Digital display integration
-                </li>
-              </ul>
-              <button className="mt-4 text-sm font-medium text-sky-600 hover:text-sky-700 flex items-center gap-1 group-hover:gap-2 transition-all">
-                View Options <ArrowRight size={14} />
-              </button>
-            </div>
-
-            {/* Card 2: Capacity Upgrade */}
-            <div className="group p-6 bg-white rounded-2xl border border-sky-100 ring-1 ring-sky-100 hover:ring-sky-300 hover:shadow-xl transition-all duration-300">
-              <div className="w-12 h-12 bg-gradient-to-br from-sky-100 to-sky-200 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-                <Building2 className="text-sky-600" size={24} />
-              </div>
-              <h3 className="font-bold mb-2">repair & Mordern Upgrade</h3>
-              <p className="text-sm text-gray-600 mb-4">
-                Scale your elevator from 450kg to 5000kg+ with reinforced systems and smart load management.
-              </p>
-              <ul className="space-y-1.5 text-xs text-gray-500">
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 className="text-sky-500" size={14} />
-                  Structural assessment included
-                </li>
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 className="text-sky-500" size={14} />
-                  Variable frequency drives
-                </li>
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 className="text-sky-500" size={14} />
-                  Overload protection systems
-                </li>
-              </ul>
-              <button className="mt-4 text-sm font-medium text-sky-600 hover:text-sky-700 flex items-center gap-1 group-hover:gap-2 transition-all">
-                Calculate Upgrade <ArrowRight size={14} />
-              </button>
-            </div>
-
-            {/* Card 3: Energy Audit */}
-            <div className="group p-6 bg-white rounded-2xl border border-sky-100 ring-1 ring-sky-100 hover:ring-sky-300 hover:shadow-xl transition-all duration-300">
-              <div className="w-12 h-12 bg-gradient-to-br from-green-100 to-green-200 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-                <Leaf className="text-green-600" size={24} />
-              </div>
-              <h3 className="font-bold mb-2">amc</h3>
-              <p className="text-sm text-gray-600 mb-4">
-                Reduce energy costs by up to 40% with regenerative drives and AI-optimized operations.
-              </p>
-              <ul className="space-y-1.5 text-xs text-gray-500">
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 className="text-sky-500" size={14} />
-                  Free baseline assessment
-                </li>
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 className="text-sky-500" size={14} />
-                  ROI projection report
-                </li>
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 className="text-sky-500" size={14} />
-                  LEED certification support
-                </li>
-              </ul>
-              <button className="mt-4 text-sm font-medium text-sky-600 hover:text-sky-700 flex items-center gap-1 group-hover:gap-2 transition-all">
-                Start Audit <ArrowRight size={14} />
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
+     
+  
 
       {/* ===== TRUST FOOTER ===== */}
       <section className="py-12 bg-gradient-to-t from-sky-50 to-white border-t border-sky-100">
