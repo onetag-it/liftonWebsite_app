@@ -116,7 +116,7 @@ export default function Footer() {
             <div className="space-y-3">
               <div className="flex items-center gap-3 text-[#525252] text-[14px]">
                 <LocationOn style={{ fontSize: 18, color: '#155dfc' }} />
-                <span>Plot no. 27, Lifton Tower, Koradi<br/> Road,  Mankapur, Nagpur,<br /> 440030  India</span>
+                <span>Plot no. 28, Lifton Tower, Koradi<br/> Road,  Mankapur, Nagpur,<br /> 440030  India</span>
               </div>
               <div className="flex items-center gap-3 text-[#525252] text-[14px]">
                 <Phone style={{ fontSize: 18, color: '#155dfc' }} />

@@ -15,6 +15,7 @@ import Services from './pages/Services/Services';
 import Contact from './pages/Contact/Contact';
 import Updates from './pages/Updates/Updates';
 import Products from './pages/Products/Products';
+import Career from './components/Career/career';
 
 // Global Styles
 import './styles/app.css';
@@ -61,6 +62,7 @@ function App() {
           <Route path="/products" element={<Products />} />
           <Route path="/updates" element={<Updates />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/careers" element={<Career />} />
           
           {/* Fallback for 404 - Optional */}
           <Route path="*" element={<HomePage />} />

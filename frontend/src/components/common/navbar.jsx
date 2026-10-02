@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { AnimatePresence} from 'framer-motion' // ✅ Added 'motion' import
+import { AnimatePresence, motion } from 'framer-motion'
 import { Close, Menu as MenuIcon, Download } from '@mui/icons-material'
 import Logo from '../../assets/logos/Logo.svg'
 
@@ -11,6 +11,7 @@ const navLinks = [
   { label: 'Services', href: '/services' },
   { label: 'Updates', href: '/updates' },
   { label: 'Gallery', href: '/gallery' },
+  { label: 'Careers', href: '/careers' }, // ✅ Added Careers link to the navbar
   { label: 'Contact', href: '/contact' },
 ]
 
@@ -42,7 +43,7 @@ export default function Navbar() {
     <>
       <header
         className={`fixed top-4 left-1/2 -translate-x-1/2 z-50 transition-all duration-500 rounded-full
-          w-full min-[328px]:w-[94%] max-w-[480px] lg:max-w-none 
+          w-full min-[328px]:w-[94%] max-w-[520px] lg:max-w-none 
           ${scrolled ? 'bg-white/50 backdrop-blur-md shadow-lg px-1' : 'bg-transparent shadow-none'}`}
       >
         <div className="flex items-center justify-between px-4 md:px-10 lg:px-3 xl:px-3 max-w-[1440px] mx-auto">
@@ -57,7 +58,7 @@ export default function Navbar() {
                 <Link
                   key={link.label}
                   to={link.href}
-                  className={`inline-flex items-center px-2 py-3 xl:px-7 rounded-full text-[18px] font-medium transition-all no-underline
+                  className={`inline-flex items-center px-2 py-3 xl:px-6 rounded-full text-[17px] font-medium transition-all no-underline
                     ${active 
                       ? 'text-[#155dfc] bg-[#d1e0ff75] font-semibold' 
                       : 'text-[#121212] hover:text-[#155dfc] hover:bg-[#d1e0ff75]'
@@ -65,10 +66,7 @@ export default function Navbar() {
                   aria-current={active ? "page" : undefined}
                 >
                   {link.label}
-                  {/* ✅ Fixed: Added active indicator dot with proper styling */}
-                  {active && (
-                    <span />
-                  )}
+                  {active && <span />}
                 </Link>
               )
             })}
@@ -86,7 +84,7 @@ export default function Navbar() {
               <Download style={{ fontSize: 18 }} />
             </a>
 
-            {/* ✅ Mobile Menu Button - Added touch-friendly sizing */}
+            {/* Mobile Menu Button */}
             <button
               ref={btnRef}
               onClick={() => setMobileOpen(true)}
@@ -105,7 +103,7 @@ export default function Navbar() {
       <AnimatePresence>
         {mobileOpen && (
           <>
-            {/* ✅ Backdrop - Added proper z-index and click handling */}
+            {/* Backdrop */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -114,7 +112,7 @@ export default function Navbar() {
               className="fixed inset-0 bg-black/50 backdrop-blur-sm z-40"
             />
 
-            {/* ✅ Mobile Menu Panel */}
+            {/* Mobile Menu Panel */}
             <motion.div
               initial={{ clipPath: 'circle(0% at calc(100% - 44px) 36px)', opacity: 0 }}
               animate={{ clipPath: 'circle(150% at calc(100% - 44px) 36px)', opacity: 1 }}
@@ -137,7 +135,7 @@ export default function Navbar() {
               </div>
 
               {/* Navigation Links */}
-              <nav className="flex-1 flex flex-col items-center justify-center gap-2 py-6 overflow-y-auto">
+              <nav className="flex-1 flex flex-col items-center justify-center gap-1.5 py-4 overflow-y-auto">
                 {navLinks.map((link, i) => {
                   const active = isActive(link.href)
                   return (
@@ -145,13 +143,13 @@ export default function Navbar() {
                       key={link.label}
                       initial={{ opacity: 0, y: 15 }}
                       animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.1 + i * 0.05 }}
+                      transition={{ delay: 0.1 + i * 0.04 }}
                       className="w-full px-4"
                     >
                       <Link
                         to={link.href}
                         onClick={() => setMobileOpen(false)}
-                        className={`block py-3 px-4 text-[20px] font-semibold rounded-xl transition-all no-underline
+                        className={`block py-2.5 px-4 text-[19px] font-semibold rounded-xl transition-all no-underline
                           ${active 
                             ? 'text-[#155dfc] bg-[#e8effe] font-bold' 
                             : 'text-[#121212] hover:text-[#155dfc] hover:bg-[#f5f7ff]'
@@ -169,14 +167,14 @@ export default function Navbar() {
 
               {/* Footer: Social + Brochure */}
               <div className="px-6 pb-6 pt-2 border-t border-gray-100">
-                <div className="flex flex-col items-center gap-4">
+                <div className="flex flex-col items-center gap-3">
                   {/* Social Icons */}
                   <div className="flex items-center gap-3">
                     {['F', 'In', 'X', 'Li'].map((icon, i) => (
                       <a
                         key={i}
                         href="#"
-                        className="w-10 h-10 rounded-full border border-gray-300 flex items-center justify-center text-[#6b7280] hover:text-[#155dfc] hover:border-[#155dfc] transition-all"
+                        className="w-9 h-9 rounded-full border border-gray-300 flex items-center justify-center text-[#6b7280] hover:text-[#155dfc] hover:border-[#155dfc] transition-all"
                         aria-label={`Social link ${icon}`}
                       >
                         <span className="text-[11px] font-bold">{icon}</span>
@@ -190,7 +188,7 @@ export default function Navbar() {
                     target="_blank"
                     download
                     rel="noopener noreferrer"
-                    className="w-full flex items-center justify-center gap-2 text-center bg-[#155dfc] text-white font-bold text-[16px] py-3.5 rounded-full no-underline hover:bg-[#003399] transition-colors"
+                    className="w-full flex items-center justify-center gap-2 text-center bg-[#155dfc] text-white font-bold text-[16px] py-3 rounded-full no-underline hover:bg-[#003399] transition-colors"
                   >
                     Brochure
                     <Download style={{ fontSize: 18 }} />
