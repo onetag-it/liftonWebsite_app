@@ -1,5 +1,14 @@
 import { handleImageError, imageUrl, imagesIn } from "../../config/images";
 import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import {
+  Search, X, ArrowRight, CheckCircle2,
+  Download, MessageCircle, ShieldCheck,
+  LayoutGrid, DoorOpen, HandMetal,
+  Lightbulb, Cpu, Layers, Grid3x3, Palette,
+  ChevronLeft, ChevronRight, Lock
+} from 'lucide-react';
+
 const Hero = imageUrl("images/Cover_background/Cover_background1.jpg");
 const homeImg = imageUrl("Product/Home.jpeg");
 
@@ -11,7 +20,7 @@ const FireDoor3 = imageUrl("images/Doors/Fire Door 3.jpg");
 const FireDoor4 = imageUrl("images/Doors/Fire Door 4.jpg");
 const FireDoor5 = imageUrl("images/Doors/Fire Door 5.png");
 
-// 2. Small Vision Doors (exact case-sensitive extensions from directory tree)
+// 2. Small Vision Doors
 const SmallVisionDoor = imageUrl("images/Doors/Small Vision Door.png");
 const SmallVisionDoor1 = imageUrl("images/Doors/Small Vision Door 1.JPG");
 const SmallVisionDoor2 = imageUrl("images/Doors/Small Vision Door 2.jpg");
@@ -58,19 +67,6 @@ const getCabinImages = (keywords) => cabinPaths
 
 const glassCabinImages = getCabinImages(['glass']);
 const ssCabinImages = getCabinImages(['ss cabin', 'ss_cabin', 'stainless']);
-
-// Handrails
-const Handle1 = imageUrl("images/Handler/handler1.jpg");
-const Handle2 = imageUrl("images/Handler/handler2.webp");
-
-import { motion, AnimatePresence } from 'framer-motion';
-import {
-  Search, X, ArrowRight, CheckCircle2,
-  Download, MessageCircle, ShieldCheck,
-  LayoutGrid, DoorOpen, HandMetal,
-  Lightbulb, Cpu, Layers, Grid3x3, Palette,
-  ChevronLeft, ChevronRight
-} from 'lucide-react';
 
 // --- DOOR COLOR PALETTE DATA (14 SS & 14 MS DUMMY SHADES) ---
 export const doorColorPalettes = {
@@ -291,10 +287,10 @@ export const catalogData = {
         category: 'doors',
         title: 'Vertical Sliding Doors for Car Lifts & Industrial Lifts',
         desc: 'LIFTON ELEVATORS offers heavy-duty vertical sliding doors specially designed for car lifts and industrial lifts. Engineered for strength, durability and smooth operation, these doors provide reliable access, efficient space utilisation and enhanced safety for demanding applications.',
-        image: FireDoor1,
+        image: 'https://placehold.co/800x600/334155/ffffff?text=Vertical+Sliding+Door',
         images: [
-          FireDoor1,
-          FireDoor2,
+          'https://placehold.co/800x600/334155/ffffff?text=Vertical+Sliding+Door+1',
+          'https://placehold.co/800x600/475569/ffffff?text=Vertical+Sliding+Door+2',
         ],
         type: 'Heavy-Duty Industrial Door',
         specs: {
@@ -324,13 +320,12 @@ export const catalogData = {
         category: 'cabins',
         title: 'Full Glass Cabin',
         desc: 'Experience luxury and elegance with full glass elevator cabins, offering panoramic visibility, a spacious feel and a modern architectural appearance. Ideal for premium residential and commercial buildings.',
-        image: glassCabinImages[0] || 'https://image.qwenlm.ai/public_source/5f2939c6-2acf-49a1-a456-53b25bc5eba1/0626ee8c0-905a-469b-bcf6-59067b00ed209503.png',
+        image: glassCabinImages[0] || 'https://placehold.co/800x600/0f172a/38bdf8?text=Full+Glass+Cabin',
         images: glassCabinImages.length
           ? glassCabinImages
           : [
-              'https://image.qwenlm.ai/public_source/5f2939c6-2acf-49a1-a456-53b25bc5eba1/0626ee8c0-905a-469b-bcf6-59067b00ed209503.png',
-              BigVisionDoor,
-              CommercialLiftDoor,
+              'https://placehold.co/800x600/0f172a/38bdf8?text=Full+Glass+Cabin+1',
+              'https://placehold.co/800x600/1e293b/38bdf8?text=Full+Glass+Cabin+2',
             ],
         type: 'Panoramic Glass Cabin',
         specs: {
@@ -352,12 +347,12 @@ export const catalogData = {
         category: 'cabins',
         title: 'Two-Side Glass Cabin',
         desc: 'Designed with glass panels on two sides, these cabins provide enhanced visibility, natural light and a stylish contemporary look while maintaining a premium interior finish.',
-        image: glassCabinImages[1] || glassCabinImages[0] || 'https://image.qwenlm.ai/public_source/5f2939c6-2acf-49a1-a456-53b25bc5eba1/0626ee8c0-905a-469b-bcf6-59067b00ed209503.png',
+        image: glassCabinImages[1] || 'https://placehold.co/800x600/1e293b/7dd3fc?text=Two-Side+Glass+Cabin',
         images: glassCabinImages.length
           ? glassCabinImages
           : [
-              'https://image.qwenlm.ai/public_source/5f2939c6-2acf-49a1-a456-53b25bc5eba1/0626ee8c0-905a-469b-bcf6-59067b00ed209503.png',
-              BigVisionDoor1,
+              'https://placehold.co/800x600/1e293b/7dd3fc?text=Two-Side+Glass+Cabin+1',
+              'https://placehold.co/800x600/334155/7dd3fc?text=Two-Side+Glass+Cabin+2',
             ],
         type: 'Semi-Panoramic Cabin',
         specs: {
@@ -378,12 +373,12 @@ export const catalogData = {
         category: 'cabins',
         title: 'One-Side Glass Cabin',
         desc: "A perfect combination of elegance and functionality, featuring a glass panel on one side to create an open appearance and enhance the cabin's visual appeal.",
-        image: glassCabinImages[2] || glassCabinImages[0] || 'https://image.qwenlm.ai/public_source/5f2939c6-2acf-49a1-a456-53b25bc5eba1/0626ee8c0-905a-469b-bcf6-59067b00ed209503.png',
+        image: glassCabinImages[2] || 'https://placehold.co/800x600/334155/bae6fd?text=One-Side+Glass+Cabin',
         images: glassCabinImages.length
           ? glassCabinImages
           : [
-              'https://image.qwenlm.ai/public_source/5f2939c6-2acf-49a1-a456-53b25bc5eba1/0626ee8c0-905a-469b-bcf6-59067b00ed209503.png',
-              HydHomeLiftDoor,
+              'https://placehold.co/800x600/334155/bae6fd?text=One-Side+Glass+Cabin+1',
+              'https://placehold.co/800x600/475569/bae6fd?text=One-Side+Glass+Cabin+2',
             ],
         type: 'Observation Cabin',
         specs: {
@@ -404,12 +399,12 @@ export const catalogData = {
         category: 'cabins',
         title: 'SS Rose Gold Finish',
         desc: 'Add a touch of luxury with premium rose gold stainless steel cabins, featuring an elegant metallic finish that creates a sophisticated and stylish interior.',
-        image: ssCabinImages[0] || 'https://image.qwenlm.ai/public_source/5f2939c6-2acf-49a1-a456-53b25bc5eba1/0626ee8c0-905a-469b-bcf6-59067b00ed209503.png',
+        image: ssCabinImages[0] || 'https://placehold.co/800x600/96525c/ffffff?text=SS+Rose+Gold+Cabin',
         images: ssCabinImages.length
           ? ssCabinImages
           : [
-              'https://image.qwenlm.ai/public_source/5f2939c6-2acf-49a1-a456-53b25bc5eba1/0626ee8c0-905a-469b-bcf6-59067b00ed209503.png',
-              PassengerLiftDoor,
+              'https://placehold.co/800x600/96525c/ffffff?text=SS+Rose+Gold+Cabin+1',
+              'https://placehold.co/800x600/b76e79/ffffff?text=SS+Rose+Gold+Cabin+2',
             ],
         type: 'PVD Stainless Steel Cabin',
         specs: {
@@ -430,12 +425,12 @@ export const catalogData = {
         category: 'cabins',
         title: 'SS Black Finish',
         desc: 'Give your elevator a bold and modern appearance with premium black stainless steel cabins, designed for a sleek, luxurious and contemporary look.',
-        image: ssCabinImages[1] || ssCabinImages[0] || 'https://image.qwenlm.ai/public_source/5f2939c6-2acf-49a1-a456-53b25bc5eba1/0626ee8c0-905a-469b-bcf6-59067b00ed209503.png',
+        image: ssCabinImages[1] || 'https://placehold.co/800x600/18181b/e2e8f0?text=SS+Black+Finish+Cabin',
         images: ssCabinImages.length
           ? ssCabinImages
           : [
-              'https://image.qwenlm.ai/public_source/5f2939c6-2acf-49a1-a456-53b25bc5eba1/0626ee8c0-905a-469b-bcf6-59067b00ed209503.png',
-              CommercialLiftDoor,
+              'https://placehold.co/800x600/18181b/e2e8f0?text=SS+Black+Finish+Cabin+1',
+              'https://placehold.co/800x600/27272a/e2e8f0?text=SS+Black+Finish+Cabin+2',
             ],
         type: 'PVD Stainless Steel Cabin',
         specs: {
@@ -456,12 +451,12 @@ export const catalogData = {
         category: 'cabins',
         title: 'SS Bronze Finish',
         desc: 'Enhance your elevator interiors with a rich bronze stainless steel finish, offering timeless elegance and a distinctive premium appearance.',
-        image: ssCabinImages[2] || ssCabinImages[0] || 'https://image.qwenlm.ai/public_source/5f2939c6-2acf-49a1-a456-53b25bc5eba1/0626ee8c0-905a-469b-bcf6-59067b00ed209503.png',
+        image: ssCabinImages[2] || 'https://placehold.co/800x600/5c3a21/fef3c7?text=SS+Bronze+Finish+Cabin',
         images: ssCabinImages.length
           ? ssCabinImages
           : [
-              'https://image.qwenlm.ai/public_source/5f2939c6-2acf-49a1-a456-53b25bc5eba1/0626ee8c0-905a-469b-bcf6-59067b00ed209503.png',
-              HydHomeLiftDoor3,
+              'https://placehold.co/800x600/5c3a21/fef3c7?text=SS+Bronze+Finish+Cabin+1',
+              'https://placehold.co/800x600/78492a/fef3c7?text=SS+Bronze+Finish+Cabin+2',
             ],
         type: 'PVD Stainless Steel Cabin',
         specs: {
@@ -482,12 +477,12 @@ export const catalogData = {
         category: 'cabins',
         title: 'SS Silver Finish',
         desc: 'Enjoy a classic and sophisticated look with stainless steel silver finish cabins, combining durability, versatility and elegant aesthetics.',
-        image: ssCabinImages[3] || ssCabinImages[0] || 'https://image.qwenlm.ai/public_source/5f2939c6-2acf-49a1-a456-53b25bc5eba1/0626ee8c0-905a-469b-bcf6-59067b00ed209503.png',
+        image: ssCabinImages[3] || 'https://placehold.co/800x600/64748b/ffffff?text=SS+Silver+Finish+Cabin',
         images: ssCabinImages.length
           ? ssCabinImages
           : [
-              'https://image.qwenlm.ai/public_source/5f2939c6-2acf-49a1-a456-53b25bc5eba1/0626ee8c0-905a-469b-bcf6-59067b00ed209503.png',
-              PassengerLiftDoor,
+              'https://placehold.co/800x600/64748b/ffffff?text=SS+Silver+Finish+Cabin+1',
+              'https://placehold.co/800x600/94a3b8/ffffff?text=SS+Silver+Finish+Cabin+2',
             ],
         type: 'Stainless Steel Cabin',
         specs: {
@@ -540,128 +535,89 @@ export const catalogData = {
   control_panels: {
     id: 'control_panels',
     title: "LOP & COP Operating Panels",
-    subtitle: "Responsive Landing and Car Operating Panels featuring touchless buttons, high-resolution displays, and bespoke floor branding.",
+    subtitle: "Our LOP (Landing Operating Panel) and COP (Car Operating Panel) are designed to provide smooth, safe, and user-friendly elevator control operations. Manufactured with premium-quality materials and advanced technology, these panels ensure reliable performance, modern aesthetics, and easy accessibility for passengers. With elegant designs and durable construction, our LOP & COP panels are suitable for residential, commercial, hospital, and industrial elevator applications.",
     items: [
       {
         id: 'cp1',
         category: 'control_panels',
-        title: 'Car Operating Panel (COP)',
-        desc: 'Stylish and user-friendly cabin control panels designed for smooth elevator operation. Available in various designs, materials and customised layouts to suit customer requirements.',
-        image: 'https://images.unsplash.com/photo-1555637194-18c7a30e3b28?auto=format&fit=crop&q=80&w=800',
+        title: 'TFT Touch LOP & COP Panels',
+        desc: 'Sleek, full-glass capacitive touch operating panels featuring high-resolution color TFT displays, custom floor naming, builder logos, and responsive touch registration for luxury residential and corporate buildings.',
+        image: 'https://placehold.co/800x600/0f172a/60a5fa?text=TFT+Touch+LOP+%26+COP',
         images: [
-          'https://images.unsplash.com/photo-1555637194-18c7a30e3b28?auto=format&fit=crop&q=80&w=800',
-          'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&q=80&w=800',
+          'https://placehold.co/800x600/0f172a/60a5fa?text=TFT+Touch+COP+Panel',
+          'https://placehold.co/800x600/1e293b/60a5fa?text=TFT+Touch+LOP+Panel',
         ],
-        type: 'Cabin Control Panel',
+        type: 'TFT Touch Panel',
         specs: {
-          mounting: 'Full-Height / Flush / Surface Mount',
-          material: 'SS 304 Hairline, PVD Finishes & Toughened Glass',
-          integrations: 'Intercom, ARD Status, Key Switch & Access Reader',
+          interface: 'Capacitive Touch + Full-Color TFT Display',
+          surface: 'Toughened Anti-Scratch Glass & SS Frame',
+          customization: 'Custom Floor Names, Logos & Welcome Themes',
         },
         features: [
-          'Ergonomic layout with clear floor selection, door open/close, and emergency alarm buttons',
-          'Available in brushed stainless steel, PVD gold/black/rose gold, and full-glass faceplates',
-          'Integrated voice announcement system and overload audio-visual warning indicators',
-          'Supports floor-wise RFID, biometric, or PIN access control integration',
-          'Customisable dimensions and layouts to match residential, hospital, or commercial cabins',
+          'Elegant and modern panel designs',
+          'Smooth and responsive touch button operation',
+          'High-resolution TFT display with custom floor naming & branding',
+          'Scratch and corrosion-resistant toughened glass surface',
+          'Energy-efficient performance',
+          'User-friendly interface',
+          'Advanced safety and control features',
+          'Customizable layouts and finishes',
+          'Suitable for luxury residential, hotel, and corporate elevators',
         ]
       },
       {
         id: 'cp2',
         category: 'control_panels',
-        title: 'Landing Operating Panel (LOP)',
-        desc: 'Modern landing control panels featuring elegant designs, clear floor indicators and easy-to-use calling buttons, providing convenient elevator access on every floor.',
-        image: 'https://images.unsplash.com/photo-1555637194-18c7a30e3b28?auto=format&fit=crop&q=80&w=800',
+        title: 'Push Button LOP & COP Panels',
+        desc: 'Heavy-duty stainless steel landing and car operating panels equipped with tactile illuminated mechanical push buttons, Braille markings, and crisp LED/LCD floor indicators built for high-traffic durability.',
+        image: 'https://placehold.co/800x600/334155/f8fafc?text=Push+Button+LOP+%26+COP',
         images: [
-          'https://images.unsplash.com/photo-1555637194-18c7a30e3b28?auto=format&fit=crop&q=80&w=800',
-          'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&q=80&w=800',
+          'https://placehold.co/800x600/334155/f8fafc?text=Push+Button+COP+Panel',
+          'https://placehold.co/800x600/475569/f8fafc?text=Push+Button+LOP+Panel',
         ],
-        type: 'Hall Call Station',
+        type: 'Mechanical Push Panel',
         specs: {
-          mounting: 'Wall Flush / Architrave Frame Mount',
-          material: 'Stainless Steel / Scratch-Resistant Glass',
-          indicators: 'Up/Down Direction Arrows & Floor Position',
+          interface: 'Heavy-Duty Illuminated Push Buttons (Braille Ready)',
+          material: 'SS 304 Hairline / PVD Stainless Steel',
+          display: 'LED Dot Matrix / High-Contrast LCD Indicator',
         },
         features: [
-          'Slim, contemporary hall call stations that blend seamlessly with lobby walls and door frames',
-          'Bright, wide-angle floor position and directional arrow indicators',
-          'Available in Simplex (single lift) and Duplex/Group collective call configurations',
-          'Optional fireman switch and VIP priority keylock integration on ground landings',
-          'Durable, scratch- and corrosion-resistant finish engineered for high-traffic lobbies',
+          'Durable stainless steel construction',
+          'Smooth and responsive tactile button operation',
+          'LED display and directional indicator options',
+          'Scratch and corrosion-resistant surface',
+          'Energy-efficient performance',
+          'User-friendly interface with accessible Braille support',
+          'Advanced safety and control features',
+          'Customizable layouts and finishes',
+          'Suitable for residential, commercial, hospital, and industrial elevators',
         ]
       },
       {
         id: 'cp3',
         category: 'control_panels',
-        title: 'Button Options (Touchless, Touch & Push)',
-        desc: 'Choose from hygienic infrared touchless sensors, sleek capacitive touch buttons, or heavy-duty tactile mechanical push buttons tailored to your building traffic.',
-        image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&q=80&w=800',
+        title: 'Tablet COP & Smart Operating Panels',
+        desc: 'Next-generation wide-format smart tablet control panels combining interactive touch floor selection, multimedia building announcements, access control integration, and modern architectural styling.',
+        image: 'https://placehold.co/800x600/1e1b4b/a5b4fc?text=Smart+Tablet+COP+Panel',
         images: [
-          'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&q=80&w=800',
-          'https://images.unsplash.com/photo-1555637194-18c7a30e3b28?auto=format&fit=crop&q=80&w=800',
+          'https://placehold.co/800x600/1e1b4b/a5b4fc?text=Smart+Tablet+COP+1',
+          'https://placehold.co/800x600/312e81/a5b4fc?text=Smart+Tablet+COP+2',
         ],
-        type: 'Push & Sensor Fixtures',
+        type: 'Smart Tablet Panel',
         specs: {
-          variants: 'Touchless IR / Capacitive Touch / Mechanical Push',
-          illumination: 'LED Halo Backlighting (Blue / Red / White)',
-          accessibility: 'Braille Embossing Available',
+          interface: 'Interactive Wide-Screen Smart Tablet Display',
+          material: 'Flush Tempered Glass & Anodized / SS Bezel',
+          features: 'Floor Directory, Access Control & Custom Branding',
         },
         features: [
-          'Touchless Buttons: Advanced infrared sensor-based buttons that allow users to operate the elevator without physical contact.',
-          'Touch Buttons: Modern capacitive touch-sensitive buttons offering a sleek flush glass appearance and comfortable operation.',
-          'Heavy-Duty Push Buttons: Strong, durable, and reliable mechanical micro-switch buttons designed for frequent usage and long-lasting performance.',
-          'Crisp LED halo illumination for instant call registration feedback',
-          'Braille tactile markings available for inclusive, accessible passenger operation',
-        ]
-      },
-      {
-        id: 'cp4',
-        category: 'control_panels',
-        title: 'Display Options (TFT, LCD & Dot Matrix)',
-        desc: 'High-clarity elevator position and status displays engineered for effortless readability, real-time direction tracking, and modern cabin aesthetics.',
-        image: 'https://images.unsplash.com/photo-1555637194-18c7a30e3b28?auto=format&fit=crop&q=80&w=800',
-        images: [
-          'https://images.unsplash.com/photo-1555637194-18c7a30e3b28?auto=format&fit=crop&q=80&w=800',
-          'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&q=80&w=800',
-        ],
-        type: 'Digital Indicator Modules',
-        specs: {
-          displayTypes: 'Full-Color TFT / High-Contrast LCD / LED Dot Matrix',
-          orientation: 'Vertical & Horizontal Formats',
-          statusAlerts: 'Floor, Direction, Overload, ARD & Maintenance',
-        },
-        features: [
-          'TFT Display: High-resolution colour displays with attractive graphics, floor information, date/time, and modern visual indicators.',
-          'LCD Display: Clear and easy-to-read digital displays providing crisp floor numbers, direction arrows, and elevator status.',
-          'Dot Matrix Display: Reliable high-brightness LED dot matrix indicators for clear floor numbering and scrolling directional information.',
-          'Real-time status notifications for ARD rescue mode, fire emergency, and overload alerts',
-          'Wide viewing angles and energy-efficient low-power operation',
-        ]
-      },
-      {
-        id: 'cp5',
-        category: 'control_panels',
-        title: 'Customised Floor Naming & Branding Options',
-        desc: 'LIFTON ELEVATORS offers customised floor naming and display programming to give every elevator a unique identity. Personalise floor names with resident names, office names, company names, building names, builder logos and customised branding.',
-        image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&q=80&w=800',
-        images: [
-          'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&q=80&w=800',
-          'https://images.unsplash.com/photo-1555637194-18c7a30e3b28?auto=format&fit=crop&q=80&w=800',
-        ],
-        type: 'Custom TFT Programming',
-        specs: {
-          supportedDisplay: 'Programmable Color TFT Panels',
-          branding: 'Logos, Floor Labels, Themes & Welcome Screens',
-          application: 'Apartments, Corporate Offices, Showrooms & Hotels',
-        },
-        features: [
-          'Personalised Floor Names: Display customised names such as resident or family names on private floors.',
-          'Building Name Display: Showcase your building, apartment, commercial complex, or project name on the elevator display.',
-          'Builder & Developer Logo: Add your builder, developer, or company logo directly to the TFT display.',
-          'Company & Office Names: Display individual company, office, showroom, or corporate names floor-wise.',
-          'Customised Welcome Screen: Display personalised welcome messages with building names and logos.',
-          'Floor-Wise Branding: Assign unique names, labels, and identification to each floor.',
-          'Custom Graphics & Backgrounds: Select customised colours, wallpapers, themes, and visual designs.',
+          'Elegant and modern wide-screen tablet panel designs',
+          'Smooth and responsive touch interface with company/floor directory',
+          'Customisable welcome screens, building logos, and date/time widgets',
+          'Integrated RFID, PIN, and floor-wise access security support',
+          'Scratch and corrosion-resistant surface',
+          'Energy-efficient performance',
+          'Advanced safety and control features',
+          'Suitable for IT parks, commercial complexes, and premium residences',
         ]
       }
     ]
@@ -669,50 +625,75 @@ export const catalogData = {
   handrails: {
     id: 'handrails',
     title: "Cabin Handrails",
-    subtitle: "Ergonomic, corrosion-resistant support rails for passenger comfort.",
+    subtitle: "Ergonomic, corrosion-resistant stainless steel support rails engineered for passenger safety, comfort, and modern cabin aesthetics.",
     items: [
       {
-        id: 105,
+        id: 'hr1',
         category: 'handrails',
-        title: 'Round Tubular SS Handrail',
-        desc: 'Designed to provide enhanced safety, comfort, and support for passengers while adding a modern touch to elevator interiors.',
-        image: Handle1,
+        title: 'Curved-End Tubular SS Handrail (Safety Return)',
+        desc: 'Ergonomic round stainless steel handrail featuring smooth 90-degree wall-return curved ends that prevent clothing snags and enhance passenger safety in residential, hospital, and commercial elevators.',
+        image: 'https://placehold.co/800x600/334155/ffffff?text=Curved-End+Tubular+Handrail',
         images: [
-          Handle1,
-          Handle2,
+          'https://placehold.co/800x600/334155/ffffff?text=Curved-End+Tubular+Handrail',
         ],
-        type: 'Interior Accessory',
-        specs: { material: 'Stainless Steel', finish: 'Polished / Matte' },
+        type: 'Safety Return Handrail',
+        specs: {
+          profile: 'Round Tubular with 90° Curved Wall Returns',
+          material: 'SS 304 / 316 (Hairline, Mirror & PVD Finishes)',
+          mounting: 'Concealed Heavy-Duty Standoff Brackets',
+        },
         features: [
-          'Strong and durable construction',
-          'Premium stainless steel finishes',
-          'Comfortable and secure grip',
-          'Elegant and modern designs',
-          'Corrosion and rust-resistant',
-          'Easy installation and maintenance',
-          'Smooth and polished surface',
-          'Customizable sizes and styles',
-          'Enhances passenger safety and comfort'
+          'Anti-snag 90-degree curved return ends compliant with hospital & accessibility safety norms',
+          'Smooth, continuous ergonomic grip for elderly and differently-abled passengers',
+          'Available in brushed hairline, mirror silver, PVD black, gold, and rose gold finishes',
+          'Corrosion- and rust-resistant SS 304 construction',
+          'Custom lengths tailored to rear and side cabin walls',
         ]
       },
       {
-        id: 114,
+        id: 'hr2',
         category: 'handrails',
-        title: 'Flat SS Handrail',
-        desc: 'Modern sleek flat design providing a firm and secure grip for all passengers.',
-        image: Handle2,
+        title: 'Straight Round Tubular SS Handrail',
+        desc: 'Classic straight cylindrical stainless steel handrail mounted on precision cylindrical standoffs with sealed end caps, delivering timeless durability and a firm, comfortable grip.',
+        image: 'https://placehold.co/800x600/64748b/ffffff?text=Straight+Round+SS+Handrail',
         images: [
-          Handle2,
-          Handle1,
+          'https://placehold.co/800x600/64748b/ffffff?text=Straight+Round+SS+Handrail',
         ],
-        type: 'Interior Accessory',
-        specs: { material: 'Stainless Steel', finish: 'Brushed' },
+        type: 'Tubular Handrail',
+        specs: {
+          profile: 'Straight Cylindrical Tube with Flush End Caps',
+          material: 'SS 304 Brushed Hairline / Mirror Polish',
+          mounting: 'Dual / Triple Cylindrical Wall Standoffs',
+        },
         features: [
-          'Strong and durable construction',
-          'Comfortable and secure grip',
-          'Elegant and modern designs',
-          'Corrosion and rust-resistant',
-          'Enhances passenger safety and comfort'
+          'Strong and durable heavy-gauge tubular stainless steel construction',
+          'Precision-welded flush end caps for a clean, seamless finish',
+          'Comfortable and secure grip for daily passenger support',
+          'Scratch-, corrosion-, and rust-resistant surface',
+          'Easy installation and low maintenance across all cabin types',
+        ]
+      },
+      {
+        id: 'hr3',
+        category: 'handrails',
+        title: 'Flat Bar SS Handrail',
+        desc: 'Sleek, architectural rectangular flat-profile stainless steel handrail designed for contemporary luxury cabins, offering a bold minimalist aesthetic and sturdy passenger support.',
+        image: 'https://placehold.co/800x600/475569/ffffff?text=Flat+Bar+SS+Handrail',
+        images: [
+          'https://placehold.co/800x600/475569/ffffff?text=Flat+Bar+SS+Handrail',
+        ],
+        type: 'Architectural Flat Handrail',
+        specs: {
+          profile: 'Slim Rectangular Flat Bar Profile',
+          material: 'SS 304 Brushed Satin / PVD Coated',
+          mounting: 'Rear-Mounted Cylindrical Standoff Studs',
+        },
+        features: [
+          'Ultra-modern slim rectangular flat profile for contemporary cabins',
+          'Smooth bevelled edges ensure a comfortable, safe, and firm grip',
+          'Pairs seamlessly with glass cabins, mirror panels, and PVD finishes',
+          'Corrosion- and rust-resistant stainless steel construction',
+          'Customisable dimensions for single-wall or three-wall wrap-around layouts',
         ]
       }
     ]
@@ -720,30 +701,140 @@ export const catalogData = {
   ceilings: {
     id: 'ceilings',
     title: "Elevator Ceilings & Lighting",
-    subtitle: "Custom ceiling panels with energy-efficient integrated LED lighting.",
+    subtitle: "Custom stainless steel false ceiling panels with laser-cut patterns, acrylic diffusers, and energy-efficient integrated LED spotlights.",
     items: [
       {
-        id: 106,
+        id: 'ceil1',
         category: 'ceilings',
-        title: 'Elevator Ceiling System',
-        desc: 'Lifton Elevators offers a wide range of stylish and durable ceiling designs, carefully engineered to enhance cabin aesthetics while providing efficient illumination.',
-        image: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&q=80&w=800',
+        title: 'Floral Mandala Backlit Ceiling (Silver & Black)',
+        desc: 'Laser-cut circular floral mandala diffuser framed in dark mirror stainless steel with four corner warm-white LED spotlights.',
+        image: 'https://placehold.co/800x600/1e293b/ffffff?text=Floral+Mandala+Ceiling',
         images: [
-          'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&q=80&w=800',
-          MSCabin2,
+          'https://placehold.co/800x600/1e293b/ffffff?text=Floral+Mandala+Ceiling',
         ],
-        type: 'Interior Finish',
-        specs: { lighting: 'Integrated LED', finish: 'Mirror / Hairline SS' },
+        type: 'Designer LED Ceiling',
+        specs: {
+          lighting: 'Central Backlit Mandala + 4 Corner LED Spots',
+          finish: 'Black Mirror & Hairline SS with Acrylic Diffuser',
+          application: 'Luxury Residential & Commercial Cabins',
+        },
         features: [
-          'Modern & Premium Designs – Contemporary ceiling patterns',
-          'Customized Options – Multiple shapes, layouts, and finishes',
-          'LED Lighting – Energy-efficient illumination',
-          'Stainless Steel Finishes – Mirror, hairline, and decorative options',
-          'Durable Construction – Engineered for elevator environments',
-          'Easy Maintenance – Straightforward cleaning and bulb replacement',
-          'Ventilation Options – Integrated airflow vents'
+          'Precision laser-cut floral mandala center diffuser',
+          'Four high-lumen corner LED downlights for uniform cabin brightness',
+          'Anti-glare frosted acrylic light panel',
+          'Easy hinged access for hassle-free LED maintenance',
         ]
-      }
+      },
+      {
+        id: 'ceil2',
+        category: 'ceilings',
+        title: 'Geometric Clover Cutout Ceiling (Bronze PVD)',
+        desc: 'Contemporary four-petal geometric backlit panel finished in rich PVD bronze stainless steel with integrated side ventilation slots and corner spotlights.',
+        image: 'https://placehold.co/800x600/5c3a21/ffffff?text=Geometric+Clover+Bronze',
+        images: [
+          'https://placehold.co/800x600/5c3a21/ffffff?text=Geometric+Clover+Bronze',
+        ],
+        type: 'Designer LED Ceiling',
+        specs: {
+          lighting: 'Backlit Clover Diffuser + 4 Corner Spotlights',
+          finish: 'PVD Bronze Hairline Stainless Steel',
+          ventilation: 'Integrated Dual Side Airflow Louvers',
+        },
+        features: [
+          'Modern clover-leaf backlit acrylic centerpiece',
+          'Rich PVD bronze finish that pairs seamlessly with bronze/gold cabins',
+          'Built-in slotted air ventilation vents on both sides',
+          'Energy-efficient low-heat LED illumination',
+        ]
+      },
+      {
+        id: 'ceil3',
+        category: 'ceilings',
+        title: 'Concentric Ring Motif Ceiling (Satin Silver)',
+        desc: 'Sleek satin silver stainless steel ceiling featuring an intricate concentric circular laser-cut pattern and perimeter LED downlights.',
+        image: 'https://placehold.co/800x600/64748b/ffffff?text=Concentric+Ring+Silver',
+        images: [
+          'https://placehold.co/800x600/64748b/ffffff?text=Concentric+Ring+Silver',
+        ],
+        type: 'Designer LED Ceiling',
+        specs: {
+          lighting: 'Concentric Backlit Ring + 4 Corner LEDs',
+          finish: 'SS 304 Satin Hairline',
+          application: 'Corporate Offices, Apartments & Hotels',
+        },
+        features: [
+          'Elegant concentric ring motif with soft diffused glow',
+          'Brushed SS 304 satin finish resists smudges and corrosion',
+          'Balanced ambient and directional cabin illumination',
+          'Customizable dimensions for passenger and hospital lifts',
+        ]
+      },
+      {
+        id: 'ceil4',
+        category: 'ceilings',
+        title: 'Royal Chandelier Mandala Ceiling (Gold Mirror)',
+        desc: 'Opulent gold mirror stainless steel ceiling adorned with an intricate royal chandelier-style backlit motif and multi-point warm LED spotlights.',
+        image: 'https://placehold.co/800x600/b48a28/ffffff?text=Royal+Chandelier+Gold',
+        images: [
+          'https://placehold.co/800x600/b48a28/ffffff?text=Royal+Chandelier+Gold',
+        ],
+        type: 'Luxury Gold Ceiling',
+        specs: {
+          lighting: 'Ornate Backlit Mandala + 8 Perimeter LED Spots',
+          finish: 'PVD Gold Mirror Stainless Steel',
+          application: 'Hotels, Banquet Halls & Luxury Villas',
+        },
+        features: [
+          'Intricate chandelier-inspired laser-cut central motif',
+          'High-reflection PVD Gold Mirror finish enhances cabin height feel',
+          'Warm perimeter LED spotlights for a grand hospitality ambiance',
+          'Durable non-fading PVD coating',
+        ]
+      },
+      {
+        id: 'ceil5',
+        category: 'ceilings',
+        title: 'Four-Corner Floral Frame Ceiling (Hairline SS)',
+        desc: 'Minimalist brushed stainless steel false ceiling featuring symmetrical corner floral acrylic light cutouts and four recessed LED spotlights.',
+        image: 'https://placehold.co/800x600/475569/ffffff?text=Four-Corner+Floral+SS',
+        images: [
+          'https://placehold.co/800x600/475569/ffffff?text=Four-Corner+Floral+SS',
+        ],
+        type: 'Designer LED Ceiling',
+        specs: {
+          lighting: '4 Symmetrical Corner Motifs + 4 LED Downlights',
+          finish: 'SS 304 Hairline Finish',
+          application: 'Residential & Commercial Passenger Lifts',
+        },
+        features: [
+          'Clean architectural grid layout with corner floral light accents',
+          'Soft diffused illumination paired with bright recessed downlights',
+          'Corrosion-resistant SS 304 construction',
+          'Lightweight modular panel for quick installation and servicing',
+        ]
+      },
+      {
+        id: 'ceil6',
+        category: 'ceilings',
+        title: 'Spiral Sunburst Laser-Cut Ceiling (Gold Finish)',
+        desc: 'Dynamic spiral sunburst laser-cut ceiling finished in warm PVD gold with a central circular medallion and four corner LED spotlights.',
+        image: 'https://placehold.co/800x600/9a701e/ffffff?text=Spiral+Sunburst+Gold',
+        images: [
+          'https://placehold.co/800x600/9a701e/ffffff?text=Spiral+Sunburst+Gold',
+        ],
+        type: 'Luxury Gold Ceiling',
+        specs: {
+          lighting: 'Backlit Spiral Sunburst + 4 Corner Spotlights',
+          finish: 'PVD Gold Hairline & Mirror Accents',
+          application: 'Premium Residential, Showrooms & Hotels',
+        },
+        features: [
+          'Eye-catching spiral sunburst laser-cut light pattern',
+          'Warm PVD gold stainless steel finish for a striking cabin centerpiece',
+          'Energy-saving LED array with long operational lifespan',
+          'Integrated ventilation and easy top-access maintenance',
+        ]
+      },
     ]
   },
   mattings: {
@@ -756,10 +847,10 @@ export const catalogData = {
         category: 'mattings',
         title: 'Elevator Cabin Mattings',
         desc: 'Our Elevator Mattings enhance safety, comfort, and the overall appearance of elevator cabins. Made from high-quality, durable materials that protect flooring.',
-        image: 'https://images.unsplash.com/photo-1584622781564-1d987f7333c1?auto=format&fit=crop&q=80&w=800',
+        image: 'https://placehold.co/800x600/374151/f8fafc?text=Elevator+Cabin+Matting',
         images: [
-          'https://images.unsplash.com/photo-1584622781564-1d987f7333c1?auto=format&fit=crop&q=80&w=800',
-          MSCabin3,
+          'https://placehold.co/800x600/374151/f8fafc?text=Anti-Slip+PVC+Matting',
+          'https://placehold.co/800x600/1f2937/f8fafc?text=Granite+%26+Vinyl+Flooring',
         ],
         type: 'Cabin Flooring',
         specs: { material: 'Durable Rubber / PVC', finish: 'Multiple Colors & Patterns' },
@@ -785,10 +876,10 @@ export const catalogData = {
         category: 'controllers',
         title: 'Controllers & ARD Systems',
         desc: 'Our Elevator Controllers and ARD (Automatic Rescue Device) systems ensure smooth elevator operation, maximum safety, and reliable automatic floor rescue during power cuts.',
-        image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&q=80&w=800',
+        image: 'https://placehold.co/800x600/0f172a/34d399?text=Controller+%26+ARD+System',
         images: [
-          'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&q=80&w=800',
-          'https://images.unsplash.com/photo-1555637194-18c7a30e3b28?auto=format&fit=crop&q=80&w=800',
+          'https://placehold.co/800x600/0f172a/34d399?text=Microprocessor+Controller',
+          'https://placehold.co/800x600/064e3b/34d399?text=Automatic+Rescue+Device',
         ],
         type: 'Electronics',
         specs: { system: 'Microprocessor Based', backup: 'Automatic Rescue Device (ARD)' },
@@ -805,18 +896,18 @@ export const catalogData = {
   },
   security: {
     id: 'security',
-    title: "Safety, Security & Access Control",
-    subtitle: "Restricted floor access, biometric readers, surveillance, and mechanical brakes.",
+    title: "Access Control & Security Systems",
+    subtitle: "Restricted floor access, biometric readers, facial recognition, and smart card authentication.",
     items: [
       {
         id: 108,
         category: 'security',
         title: 'Biometric Access Control',
         desc: 'Keyless, secure floor access using rapid fingerprint identification.',
-        image: 'https://images.unsplash.com/photo-1633265486064-086b219458ec?auto=format&fit=crop&q=80&w=800',
+        image: 'https://placehold.co/800x600/1e293b/38bdf8?text=Biometric+Access+Control',
         images: [
-          'https://images.unsplash.com/photo-1633265486064-086b219458ec?auto=format&fit=crop&q=80&w=800',
-          'https://images.unsplash.com/photo-1614064641938-3bbee52942c7?auto=format&fit=crop&q=80&w=800',
+          'https://placehold.co/800x600/1e293b/38bdf8?text=Biometric+Reader+1',
+          'https://placehold.co/800x600/0f172a/38bdf8?text=Biometric+Reader+2',
         ],
         type: 'Access Control',
         specs: { authentication: 'Fingerprint', access: 'Floor-Wise' },
@@ -827,10 +918,10 @@ export const catalogData = {
         category: 'security',
         title: 'Password & PIN Access Control',
         desc: 'Restrict elevator access using customizable numerical keypad codes.',
-        image: 'https://images.unsplash.com/photo-1614064641938-3bbee52942c7?auto=format&fit=crop&q=80&w=800',
+        image: 'https://placehold.co/800x600/1e293b/60a5fa?text=Password+%26+PIN+Access',
         images: [
-          'https://images.unsplash.com/photo-1614064641938-3bbee52942c7?auto=format&fit=crop&q=80&w=800',
-          'https://images.unsplash.com/photo-1622037022824-0c71d511ef3c?auto=format&fit=crop&q=80&w=800',
+          'https://placehold.co/800x600/1e293b/60a5fa?text=PIN+Keypad+1',
+          'https://placehold.co/800x600/0f172a/60a5fa?text=PIN+Keypad+2',
         ],
         type: 'Access Control',
         specs: { authentication: 'PIN / Password', access: 'Floor-Wise' },
@@ -841,10 +932,10 @@ export const catalogData = {
         category: 'security',
         title: 'Face Recognition Security System',
         desc: 'Zero-touch facial identification for contactless, premium elevator access.',
-        image: 'https://images.unsplash.com/photo-1633265486064-086b219458ec?auto=format&fit=crop&q=80&w=800',
+        image: 'https://placehold.co/800x600/1e293b/818cf8?text=Face+Recognition+System',
         images: [
-          'https://images.unsplash.com/photo-1633265486064-086b219458ec?auto=format&fit=crop&q=80&w=800',
-          'https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&q=80&w=800',
+          'https://placehold.co/800x600/1e293b/818cf8?text=Face+Recognition+1',
+          'https://placehold.co/800x600/0f172a/818cf8?text=Face+Recognition+2',
         ],
         type: 'Access Control',
         specs: { authentication: 'Facial Recognition', access: 'Contactless' },
@@ -855,10 +946,10 @@ export const catalogData = {
         category: 'security',
         title: 'CCTV Camera Surveillance',
         desc: 'Continuous high-definition visual monitoring inside the elevator cabin.',
-        image: 'https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&q=80&w=800',
+        image: 'https://placehold.co/800x600/1e293b/f43f5e?text=CCTV+Camera+Surveillance',
         images: [
-          'https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&q=80&w=800',
-          'https://images.unsplash.com/photo-1584438784894-089d6a62b8fa?auto=format&fit=crop&q=80&w=800',
+          'https://placehold.co/800x600/1e293b/f43f5e?text=HD+Dome+CCTV+1',
+          'https://placehold.co/800x600/0f172a/f43f5e?text=HD+Dome+CCTV+2',
         ],
         type: 'Security',
         specs: { monitoring: '24/7 HD', recording: 'Supported' },
@@ -869,36 +960,155 @@ export const catalogData = {
         category: 'security',
         title: 'RFID & Smart Card Access',
         desc: 'Tap-and-go contactless card access for residential societies and offices.',
-        image: 'https://images.unsplash.com/photo-1622037022824-0c71d511ef3c?auto=format&fit=crop&q=80&w=800',
+        image: 'https://placehold.co/800x600/1e293b/2dd4bf?text=RFID+%26+Smart+Card+Access',
         images: [
-          'https://images.unsplash.com/photo-1622037022824-0c71d511ef3c?auto=format&fit=crop&q=80&w=800',
-          'https://images.unsplash.com/photo-1614064641938-3bbee52942c7?auto=format&fit=crop&q=80&w=800',
+          'https://placehold.co/800x600/1e293b/2dd4bf?text=RFID+Card+Reader+1',
+          'https://placehold.co/800x600/0f172a/2dd4bf?text=RFID+Card+Reader+2',
         ],
         type: 'Access Control',
         specs: { authentication: 'RFID / Smart Card', access: 'Floor-Wise' },
         features: ['RFID & Smart Card Support', 'Contactless Tap Operation', 'Multi-Floor Permissions', 'Scalable System']
       },
+    ]
+  },
+  security1: {
+    id: 'security1',
+    title: "Elevator Safety & Mechanical Protection",
+    subtitle: "Emergency communication, overspeed governors, progressive safety brakes, and mechanical shaft protection.",
+    items: [
       {
-        id: 113,
-        category: 'security',
-        title: 'Elevator Mechanical Safety Hardware',
-        desc: 'Engineered safety gears, overspeed governors, and impact buffer springs.',
-        image: 'https://images.unsplash.com/photo-1584438784894-089d6a62b8fa?auto=format&fit=crop&q=80&w=800',
+        id: 208,
+        category: 'security1',
+        title: 'Emergency Alarm',
+        desc: 'High-decibel battery-backed cabin alarm system allowing trapped passengers to immediately alert building security and maintenance staff.',
+        image: 'https://placehold.co/800x600/7f1d1d/fca5a5?text=Emergency+Cabin+Alarm',
         images: [
-          'https://images.unsplash.com/photo-1584438784894-089d6a62b8fa?auto=format&fit=crop&q=80&w=800',
-          'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&q=80&w=800',
+          'https://placehold.co/800x600/7f1d1d/fca5a5?text=Emergency+Alarm+1',
+          'https://placehold.co/800x600/991b1b/fca5a5?text=Emergency+Alarm+2',
+        ],
+        type: 'Emergency Alert',
+        specs: { power: 'Battery-Backed 12V/24V DC', trigger: 'COP Dedicated Alarm Button' },
+        features: [
+          'Instant audible alert during power outages or elevator stoppages',
+          'Dedicated rechargeable battery backup for uninterrupted operation',
+          'Integrated directly into the Car Operating Panel (COP)',
+          'Compliant with IS 17900 safety regulations',
+        ]
+      },
+      {
+        id: 209,
+        category: 'security1',
+        title: 'Emergency / Fireman Switch',
+        desc: 'Dedicated key-operated fireman and emergency override switch that recalls the elevator immediately to the ground floor during fire emergencies.',
+        image: 'https://placehold.co/800x600/991b1b/fde047?text=Fireman+Emergency+Switch',
+        images: [
+          'https://placehold.co/800x600/991b1b/fde047?text=Fireman+Switch+1',
+          'https://placehold.co/800x600/7f1d1d/fde047?text=Fireman+Switch+2',
+        ],
+        type: 'Emergency Override',
+        specs: { operation: 'Key-Operated Break-Glass / Flush Box', priority: 'Immediate Ground Recall' },
+        features: [
+          'Cancels all hall and car calls to bring the cabin directly to the main exit floor',
+          'Enables authorized fire personnel to operate the lift manually during emergencies',
+          'Tamper-resistant stainless steel enclosure',
+          'Essential safety fixture for commercial and high-rise buildings',
+        ]
+      },
+      {
+        id: 210,
+        category: 'security1',
+        title: 'Intercom & Emergency Communication',
+        desc: 'Two-way hands-free voice communication connecting the elevator cabin directly with the machine room, security desk, and lobby.',
+        image: 'https://placehold.co/800x600/1e3a8a/93c5fd?text=Elevator+Intercom+System',
+        images: [
+          'https://placehold.co/800x600/1e3a8a/93c5fd?text=Intercom+System+1',
+          'https://placehold.co/800x600/172554/93c5fd?text=Intercom+System+2',
+        ],
+        type: 'Voice Communication',
+        specs: { channels: '3-Way (Cabin, Security Desk & Machine Room)', audio: 'Noise-Canceling Hands-Free' },
+        features: [
+          'One-touch hands-free call connection from inside the cabin',
+          'Clear noise-filtered two-way audio for passenger reassurance',
+          'Battery-backed communication during main power cuts',
+          'Seamless flush integration inside COP panels',
+        ]
+      },
+      {
+        id: 211,
+        category: 'security1',
+        title: 'Wireless GSM System',
+        desc: 'SIM-based wireless emergency auto-dialer that calls pre-programmed rescue numbers and maintenance engineers automatically when triggered.',
+        image: 'https://placehold.co/800x600/065f46/6ee7b7?text=Wireless+GSM+Auto-Dialer',
+        images: [
+          'https://placehold.co/800x600/065f46/6ee7b7?text=Wireless+GSM+1',
+          'https://placehold.co/800x600/064e3b/6ee7b7?text=Wireless+GSM+2',
+        ],
+        type: 'Remote Rescue Dialer',
+        specs: { network: '4G / GSM SIM Auto-Dialer', contacts: 'Up to 5 Sequential Rescue Numbers' },
+        features: [
+          'Eliminates the need for physical landline wiring in the hoistway',
+          'Automatically dials sequential emergency contacts until answered',
+          'Enables instant two-way voice support from remote service teams',
+          'Includes internal rechargeable backup battery',
+        ]
+      },
+      {
+        id: 213,
+        category: 'security1',
+        title: 'OSG (Over Speed Governor) & Safety Brakes',
+        desc: 'Precision centrifugal overspeed governor and electromechanical safety brakes engineered to detect excessive speed and halt the elevator safely.',
+        image: 'https://placehold.co/800x600/334155/fbbf24?text=Overspeed+Governor+(OSG)',
+        images: [
+          'https://placehold.co/800x600/334155/fbbf24?text=OSG+%26+Safety+Brakes+1',
+          'https://placehold.co/800x600/1e293b/fbbf24?text=OSG+%26+Safety+Brakes+2',
         ],
         type: 'Mechanical Safety',
-        specs: { communication: 'Alarm, Intercom, GSM', mechanical: 'OSG, Buffer Springs, Safety Gear' },
+        specs: { trigger: 'Bidirectional Centrifugal Tripping', compliance: 'IS 17900 / EN 81 Certified' },
         features: [
-          'Emergency Cabin Alarm & Intercom',
-          'Wireless GSM System for remote rescue',
-          'Buffer Springs to absorb impact at pit level',
-          'OSG (Overspeed Governor) automated triggers',
-          'Progressive Safety Braking Gear',
-          'Rope Guards to prevent derailment'
+          'Continuously monitors cabin travel speed in both upward and downward directions',
+          'Cuts power to the traction motor and trips mechanical safety gears on overspeed',
+          'High-precision calibrated springs for reliable, repeatable tripping',
+          'Maintenance-friendly sealed bearings for long service life',
         ]
-      }
+      },
+      {
+        id: 214,
+        category: 'security1',
+        title: 'Progressive Safety Gears',
+        desc: 'Heavy-duty wedge-clamping progressive safety gears mounted beneath the car frame to bring the cabin to a smooth, controlled stop on the guide rails.',
+        image: 'https://placehold.co/800x600/3f3f46/fde047?text=Progressive+Safety+Gears',
+        images: [
+          'https://placehold.co/800x600/3f3f46/fde047?text=Progressive+Safety+Gear+1',
+          'https://placehold.co/800x600/27272a/fde047?text=Progressive+Safety+Gear+2',
+        ],
+        type: 'Car Braking Assembly',
+        specs: { action: 'Progressive Friction Clamping', compatibility: 'T-Section Machined Guide Rails' },
+        features: [
+          'Gradual, shock-free deceleration protecting passengers from sudden jolts',
+          'Hardened alloy steel braking wedges engineered for high-load capacities',
+          'Synchronized dual-rail clamping for balanced car leveling during arrest',
+          'Built-in electrical safety switch to isolate drive power upon engagement',
+        ]
+      },
+      {
+        id: 215,
+        category: 'security1',
+        title: 'Rope Guard',
+        desc: 'Protective steel rope retainers installed around traction sheaves and diverter pulleys to prevent hoisting cables from jumping or derailing.',
+        image: 'https://placehold.co/800x600/475569/e2e8f0?text=Traction+Sheave+Rope+Guard',
+        images: [
+          'https://placehold.co/800x600/475569/e2e8f0?text=Rope+Guard+1',
+          'https://placehold.co/800x600/334155/e2e8f0?text=Rope+Guard+2',
+        ],
+        type: 'Hoistway Protection',
+        specs: { material: 'Powder-Coated / Galvanized Heavy Steel', placement: 'Traction Sheave & Diverter Pulleys' },
+        features: [
+          'Prevents wire ropes from slipping out of sheave grooves during slack-rope conditions',
+          'Protects technicians during routine machine room and car-top inspections',
+          'Precision-fitted brackets for zero friction during normal travel',
+          'Corrosion-resistant finish for long-term shaft reliability',
+        ]
+      },
     ]
   },
   stainless_steel_shades: {
@@ -946,7 +1156,8 @@ const filterTabs = [
   { id: 'ceilings', label: 'Ceilings', icon: Lightbulb },
   { id: 'mattings', label: 'Mattings', icon: Grid3x3 },
   { id: 'controllers', label: 'Controllers & ARD', icon: Cpu },
-  { id: 'security', label: 'Safety & Security', icon: ShieldCheck },
+  { id: 'security', label: 'Access Control', icon: Lock },
+  { id: 'security1', label: 'Safety & Protection', icon: ShieldCheck },
   { id: 'stainless_steel_shades', label: 'SS Shades', icon: Palette },
   { id: 'powder_coated_shades', label: 'Powder Coat Shades', icon: Palette },
 ];
@@ -1141,7 +1352,11 @@ export default function LiftGallery() {
           <img
             onError={handleImageError}
             loading="eager"
-            fetchPriority="high" src={Hero} alt="Luxury Elevator Interior" className="w-full h-full object-cover" />
+            fetchPriority="high"
+            src={Hero}
+            alt="Luxury Elevator Interior"
+            className="w-full h-full object-cover"
+          />
           <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/60 to-transparent" />
         </div>
         <div className="relative z-10 container mx-auto px-6 lg:px-20 text-white">
