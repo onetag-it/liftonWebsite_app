@@ -1,3 +1,4 @@
+import { handleImageError } from "../../config/images";
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowLeft, Maximize2, X } from 'lucide-react';
@@ -71,6 +72,8 @@ const ProjectGallery = () => {
                 onClick={() => setSelectedImg(project)}
               >
                 <img
+                  onError={handleImageError}
+                  loading="lazy"
                   src={project.img}
                   alt={project.title}
                   className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
@@ -119,6 +122,8 @@ const ProjectGallery = () => {
             {/* Image Container */}
             <div className="relative w-full max-w-5xl h-full flex flex-col items-center justify-center">
                 <motion.img
+                  onError={handleImageError}
+                  loading="eager"
                   initial={{ scale: 0.9, opacity: 0, y: 20 }}
                   animate={{ scale: 1, opacity: 1, y: 0 }}
                   exit={{ scale: 0.9, opacity: 0, y: 20 }}

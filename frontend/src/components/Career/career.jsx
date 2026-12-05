@@ -1,10 +1,11 @@
+import { handleImageError, imageUrl } from "../../config/images";
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   Briefcase, TrendingUp, Cpu, Users, ShieldCheck, Award, 
   ArrowRight, CheckCircle2, X, Send, MapPin, Phone, User, FileText 
 } from 'lucide-react';
-import Hero from '../../assets/hero.png'; // Update path if needed
+const Hero = imageUrl("images/Cover_background/Cover_background1.jpg");
 
 const BRAND = '#0040c1';
 
@@ -95,7 +96,10 @@ export default function Careers() {
       {/* 1. HERO SECTION */}
       <section className="relative h-[550px] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0">
-          <img src={Hero} alt="Lifton Elevators Team" className="w-full h-full object-cover" />
+          <img
+            onError={handleImageError}
+            loading="eager"
+            fetchPriority="high" src={Hero} alt="Lifton Elevators Team" className="w-full h-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-transparent" />
         </div>
         <div className="relative z-10 container mx-auto px-6 lg:px-20 text-white text-center md:text-left">

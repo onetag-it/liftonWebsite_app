@@ -1,3 +1,4 @@
+import { handleImageError, imageUrl } from "../../config/images";
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { Link } from 'react-router-dom';
@@ -17,7 +18,7 @@ import 'swiper/css/bundle';
 
 // Import Testimonial Data
 import { testimonials } from '../../components/Data/AboutPageTestimonials';
-import homeImg from '../../assets/images/home_image.jpeg';
+const homeImg = imageUrl("images/home_image.jpeg");
 
 // ============================================
 // 3D ICON COMPONENT (Modern Isometric Badge)
@@ -254,6 +255,9 @@ const About = () => {
             className="w-full lg:w-1/2 rounded-[2.5rem] overflow-hidden shadow-2xl relative"
           >
             <img
+              onError={handleImageError}
+              loading="eager"
+              fetchPriority="high"
               src={homeImg}
               alt="Modern Architecture"
               className="w-full h-[450px] lg:h-[620px] object-cover"
@@ -529,7 +533,7 @@ const About = () => {
       <section className="py-20 md:py-32 bg-white overflow-hidden">
         <style dangerouslySetInnerHTML={{ __html: `
           .testimonial-swiper {
-            padding-bottom: 50px !important; 
+            padding-bottom: 50px !important;
           }
           .testimonial-swiper .swiper-pagination-bullets {
             bottom: 0px !important;
@@ -584,7 +588,9 @@ const About = () => {
                     </div>
 
                     <div className="flex flex-col items-center gap-3 md:gap-4 mt-4 shrink-0 border-t border-slate-200/60 pt-6 w-full">
-                      <img 
+                      <img
+                        onError={handleImageError}
+                        loading="lazy"
                         src={item.image} 
                         className="w-14 h-14 md:w-16 md:h-16 rounded-full border-4 border-blue-100 shadow-sm object-cover" 
                         alt={item.author} 

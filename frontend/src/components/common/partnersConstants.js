@@ -1,4 +1,4 @@
-// Map file names into Vite-safe dynamic URLs with encoded special characters
+import { imageUrl } from "../../config/images";
 const partners = [
   'Indian_Railways.png',
   'National_Thermal_Power_logo.svg',
@@ -16,9 +16,4 @@ const partners = [
   'Artboard 1.svg',
 ];
 
-export const partnersItems = partners.map((name) => {
-  return new URL(
-    `../../assets/images/Partners/${encodeURIComponent(name)}`,
-    import.meta.url
-  ).href;
-});
+export const partnersItems = partners.map((name) => imageUrl('images/Partners/' + name));

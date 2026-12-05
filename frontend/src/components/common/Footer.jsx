@@ -1,5 +1,6 @@
+import { handleImageError, imageUrl, brandFallback } from "../../config/images";
 import { Link } from 'react-router-dom'
-import Logo from '../../assets/logos/Logo.svg'
+const Logo = imageUrl("logos/Logo.svg");
 import Carousel from './carousel'
 import {
   Facebook,
@@ -13,20 +14,20 @@ import {
 } from '@mui/icons-material'
 
 // ─── Partner Logo Imports ───────────────────────────────────────────────────
-// Each import matches the EXACT file name in your /assets/images/Partners/ folder
-import IndianRailways from '../../assets/images/Partners/Indian_Railways.png'
-import NTPC from '../../assets/images/Partners/National_Thermal_Power_logo.svg'
-import MIDC from '../../assets/images/Partners/midcLogo.fe5ca28d.svg'
-import MOIL from '../../assets/images/Partners/MOIL_(company).svg'
-import Tribal from '../../assets/images/Partners/tribal-logo.jpg'
-import RTMNU from '../../assets/images/Partners/rtmnu-logo.png'
-import PowerGrid from '../../assets/images/Partners/Power_Grid_Corporation_of_India_Logo.svg'
-import DemoHosting from '../../assets/images/Partners/demo-hosting-logo-white.png'
-import GMR from '../../assets/images/Partners/GMR_Group_(logo).svg'
-import STPI from '../../assets/images/Partners/Software_Technology_Parks_of_India_logo.jpg'
-import ESIC from '../../assets/images/Partners/Employee_State_Insurance_Corporation_Logo.png'
-import PMGatiShakti from "../../assets/images/Partners/Prime_Minister_Gati_Shakti_(or_'PM_Gati_Shakti')_logo.png"
-import IMD from '../../assets/images/Partners/imd_logo_a.webp'
+// Use the original partner filenames from the published image manifest.
+const IndianRailways = imageUrl("images/Partners/Indian_Railways.png");
+const NTPC = imageUrl("images/Partners/National_Thermal_Power_logo.svg");
+const MIDC = imageUrl("images/Partners/midcLogo.fe5ca28d.svg");
+const MOIL = imageUrl("images/Partners/MOIL_(company).svg");
+const Tribal = imageUrl("images/Partners/tribal-logo.jpg");
+const RTMNU = imageUrl("images/Partners/rtmnu-logo.png");
+const PowerGrid = imageUrl("images/Partners/Power_Grid_Corporation_of_India_Logo.svg");
+const DemoHosting = imageUrl("images/Partners/demo-hosting-logo-white.png");
+const GMR = imageUrl("images/Partners/GMR_Group_(logo).svg");
+const STPI = imageUrl("images/Partners/Software_Technology_Parks_of_India_logo.jpg");
+const ESIC = imageUrl("images/Partners/Employee_State_Insurance_Corporation_Logo.png");
+const PMGatiShakti = imageUrl("images/Partners/Prime_Minister_Gati_Shakti_(or_'PM_Gati_Shakti')_logo.png");
+const IMD = imageUrl("images/Partners/imd_logo_a.webp");
 
 // ─── Footer Navigation Links ────────────────────────────────────────────────
 const footerLinks = {
@@ -193,7 +194,14 @@ export default function Footer() {
           {/* ── Brand Column ── */}
           <div className="lg:col-span-2 space-y-8">
             <Link to="/" className="flex items-center gap-2 no-underline select-none">
-              <img src={Logo} alt="Lifton Elevators Logo" className="w-auto mt-[-50px] mr-20" />
+              <img
+                src={Logo}
+                alt="Lifton Elevators Logo"
+                loading="lazy"
+                onError={handleImageError}
+                data-image-fallback={brandFallback}
+                className="w-auto mt-[-50px] mr-20"
+              />
             </Link>
 
             {/* Contact Info */}

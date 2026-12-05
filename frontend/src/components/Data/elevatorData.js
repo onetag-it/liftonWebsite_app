@@ -1,11 +1,12 @@
+import { imageUrl } from "../../config/images";
 // src/components/Data/elevatorData.js
 import { ShieldCheck, Palette, HandMetal } from 'lucide-react';
-import door1 from '../../assets/images/Doors/door1.jpg';
-import door2 from '../../assets/images/Doors/door2.png';
-import door3 from '../../assets/images/Doors/door3.png';
-import door4 from '../../assets/images/Doors/door4.png';
-import handrail1 from '../../assets/images/Handler/handler1.jpg';
-import handrail2 from '../../assets/images/Handler/handler2.webp';
+const door1 = imageUrl("images/Doors/SS  Large vision Door.jpg");
+const door2 = imageUrl("images/Doors/Small Vision Door 1.JPG");
+const door3 = imageUrl("images/Doors/Small Vision Door 2.jpg");
+const door4 = imageUrl("images/Doors/Fire Door 2.png");
+const handrail1 = imageUrl("images/Handler/handler1.jpg");
+const handrail2 = imageUrl("images/Handler/handler2.webp");
 
 export const BRAND_COLORS = {
   primary: '#155dfc',

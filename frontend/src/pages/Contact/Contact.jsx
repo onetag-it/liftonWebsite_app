@@ -4,6 +4,7 @@ import {
   Mail,
   MapPin,
   Clock,
+  Globe,
   AlertTriangle,
   Sparkles,
   CheckCircle2,

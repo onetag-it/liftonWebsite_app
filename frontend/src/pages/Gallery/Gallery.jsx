@@ -1,75 +1,67 @@
+import { handleImageError, imageUrl, imagesIn } from "../../config/images";
 import React, { useState, useEffect } from 'react';
-import Hero from '../../assets/hero.png';
-import homeImg from '../../assets/Product/Home.jpeg';
+const Hero = imageUrl("images/Cover_background/Cover_background1.jpg");
+const homeImg = imageUrl("Product/Home.jpeg");
 
 // 1. Fire Rated Doors
-import FireDoor from '../../assets/images/Doors/Fire Door.png';
-import FireDoor1 from '../../assets/images/Doors/Fire Door 1.png';
-import FireDoor2 from '../../assets/images/Doors/Fire Door 2.png';
-import FireDoor3 from '../../assets/images/Doors/Fire Door 3.jpg';
-import FireDoor4 from '../../assets/images/Doors/Fire Door 4.jpg';
-import FireDoor5 from '../../assets/images/Doors/Fire Door 5.png';
+const FireDoor = imageUrl("images/Doors/Fire Door.png");
+const FireDoor1 = imageUrl("images/Doors/Fire Door 1.png");
+const FireDoor2 = imageUrl("images/Doors/Fire Door 2.png");
+const FireDoor3 = imageUrl("images/Doors/Fire Door 3.jpg");
+const FireDoor4 = imageUrl("images/Doors/Fire Door 4.jpg");
+const FireDoor5 = imageUrl("images/Doors/Fire Door 5.png");
 
 // 2. Small Vision Doors (exact case-sensitive extensions from directory tree)
-import SmallVisionDoor from '../../assets/images/Doors/Small Vision Door.png';
-import SmallVisionDoor1 from '../../assets/images/Doors/Small Vision Door 1.JPG';
-import SmallVisionDoor2 from '../../assets/images/Doors/Small Vision Door 2.jpg';
-import SmallVisionDoor4 from '../../assets/images/Doors/Small Vision Door 4.jpg';
-import SmallVisionDoor6 from '../../assets/images/Doors/Small Vision Door 6.jpg';
-import SmallVisionDoor7 from '../../assets/images/Doors/Small Vision Door 7.png';
-import SmallVisionDoor8 from '../../assets/images/Doors/Small Vision Door 8.png';
-import SmallVisionDoor9 from '../../assets/images/Doors/Small Vision Door 9.JPG';
+const SmallVisionDoor = imageUrl("images/Doors/Small Vision Door.png");
+const SmallVisionDoor1 = imageUrl("images/Doors/Small Vision Door 1.JPG");
+const SmallVisionDoor2 = imageUrl("images/Doors/Small Vision Door 2.jpg");
+const SmallVisionDoor4 = imageUrl("images/Doors/Small Vision Door 4.jpg");
+const SmallVisionDoor6 = imageUrl("images/Doors/Small Vision Door 6.jpg");
+const SmallVisionDoor7 = imageUrl("images/Doors/Small Vision Door 7.png");
+const SmallVisionDoor8 = imageUrl("images/Doors/Small Vision Door 8.png");
+const SmallVisionDoor9 = imageUrl("images/Doors/Small Vision Door 9.JPG");
 
 // 3. Large Vision Doors
-import LargeVisionDoor from '../../assets/images/Doors/SS  Large vision Door.jpg';
-import LargeVisionDoor2 from '../../assets/images/Doors/SS  Large vision Door (2).jpg';
-import LargeVisionDoor3 from '../../assets/images/Doors/SS  Large vision Door (3).jpg';
-import LargeVisionDoor4 from '../../assets/images/Doors/SS  Large vision Door (4).JPG';
+const LargeVisionDoor = imageUrl("images/Doors/SS  Large vision Door.jpg");
+const LargeVisionDoor2 = imageUrl("images/Doors/SS  Large vision Door (2).jpg");
+const LargeVisionDoor3 = imageUrl("images/Doors/SS  Large vision Door (3).jpg");
+const LargeVisionDoor4 = imageUrl("images/Doors/SS  Large vision Door (4).JPG");
 
 // 4. Half Vision Glass Door
-import HalfVisionDoor from '../../assets/images/Doors/SS. Half Vision Glass Door.png';
+const HalfVisionDoor = imageUrl("images/Doors/SS. Half Vision Glass Door.png");
 
 // 5. Big Vision Glass Doors
-import BigVisionDoor from '../../assets/images/Doors/SS Framed Big Vision Glass Door.png';
-import BigVisionDoor1 from '../../assets/images/Doors/SS Framed Big Vision glass Door 1.png';
-import BigVisionDoor2 from '../../assets/images/Doors/SS Framed Big vIsion Glass Doors 2.png';
-import BigVisionDoorDot from '../../assets/images/Doors/SS. Framed Big Vision Glass Door.png';
-import CommercialLiftDoor from '../../assets/images/Doors/COMMERCIAL LIFT.png';
-import HydHomeLiftDoor from '../../assets/images/Doors/HYD HOME LIFT.png';
-import HydHomeLiftDoor3 from '../../assets/images/Doors/HYD HOME LIFT 3.png';
-import PassengerLiftDoor from '../../assets/images/Doors/PASSENGER LIFT.png';
+const BigVisionDoor = imageUrl("images/Doors/SS Framed Big Vision Glass Door.png");
+const BigVisionDoor1 = imageUrl("images/Doors/SS Framed Big Vision glass Door 1.png");
+const BigVisionDoor2 = imageUrl("images/Doors/SS Framed Big vIsion Glass Doors 2.png");
+const BigVisionDoorDot = imageUrl("images/Doors/SS. Framed Big Vision Glass Door.png");
+const CommercialLiftDoor = imageUrl("images/Doors/COMMERCIAL LIFT.png");
+const HydHomeLiftDoor = imageUrl("images/Doors/HYD HOME LIFT.png");
+const HydHomeLiftDoor3 = imageUrl("images/Doors/HYD HOME LIFT 3.png");
+const PassengerLiftDoor = imageUrl("images/Doors/PASSENGER LIFT.png");
 
 // MS Cabins
-import MSCabin1 from '../../assets/images/cabin/Ms cabin 1.png';
-import MSCabin2 from '../../assets/images/cabin/Ms cabin 2.png';
-import MSCabin3 from '../../assets/images/cabin/Ms cabin 3.png';
-import MSCabin4 from '../../assets/images/cabin/Ms cabin 4.png';
-import MSCabin5 from '../../assets/images/cabin/Ms cabin 5.png';
-import MSCabin6 from '../../assets/images/cabin/Ms cabin 6.png';
-import MSCabin7 from '../../assets/images/cabin/Ms cabin 7.png';
-import MSCabin8 from '../../assets/images/cabin/Ms cabin 8.png';
-import MSCabin9 from '../../assets/images/cabin/Ms cabin 9.png';
+const MSCabin1 = imageUrl("images/cabin/Ms cabin 1.png");
+const MSCabin2 = imageUrl("images/cabin/Ms cabin 2.png");
+const MSCabin3 = imageUrl("images/cabin/Ms cabin 3.png");
+const MSCabin4 = imageUrl("images/cabin/Ms cabin 4.png");
+const MSCabin5 = imageUrl("images/cabin/Ms cabin 5.png");
+const MSCabin6 = imageUrl("images/cabin/Ms cabin 6.png");
+const MSCabin7 = imageUrl("images/cabin/Ms cabin 7.png");
+const MSCabin8 = imageUrl("images/cabin/Ms cabin 8.png");
+const MSCabin9 = imageUrl("images/cabin/Ms cabin 9.png");
 
-// Auto-load any Glass or SS Cabin images added to src/assets/images/cabin/
-const cabinModules = import.meta.glob('../../assets/images/cabin/*.{png,jpg,jpeg,webp,PNG,JPG,JPEG}', {
-  eager: true,
-  import: 'default',
-});
-
-const getCabinImages = (keywords) =>
-  Object.entries(cabinModules)
-    .filter(([path]) => {
-      const fileName = path.split('/').pop().toLowerCase();
-      return keywords.some((kw) => fileName.includes(kw.toLowerCase()));
-    })
-    .map(([, src]) => src);
+const cabinPaths = imagesIn('images/cabin');
+const getCabinImages = (keywords) => cabinPaths
+  .filter((path) => keywords.some((keyword) => path.split('/').at(-1).toLowerCase().includes(keyword)))
+  .map(imageUrl);
 
 const glassCabinImages = getCabinImages(['glass']);
 const ssCabinImages = getCabinImages(['ss cabin', 'ss_cabin', 'stainless']);
 
 // Handrails
-import Handle1 from '../../assets/images/Handler/handler1.jpg';
-import Handle2 from '../../assets/images/Handler/handler2.webp';
+const Handle1 = imageUrl("images/Handler/handler1.jpg");
+const Handle2 = imageUrl("images/Handler/handler2.webp");
 
 import { motion, AnimatePresence } from 'framer-motion';
 import {
@@ -1017,6 +1009,8 @@ const ProductCard = ({ product, onOpen }) => {
             </div>
           ) : (
             <img
+              onError={handleImageError}
+              loading="lazy"
               src={cardImages[cardImageIndex]}
               alt={product.title}
               className="w-full h-full object-cover transition-all duration-500 group-hover:scale-105"
@@ -1144,7 +1138,10 @@ export default function LiftGallery() {
       {/* 1. HERO SECTION */}
       <section className="relative h-[520px] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0">
-          <img src={Hero} alt="Luxury Elevator Interior" className="w-full h-full object-cover" />
+          <img
+            onError={handleImageError}
+            loading="eager"
+            fetchPriority="high" src={Hero} alt="Luxury Elevator Interior" className="w-full h-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/60 to-transparent" />
         </div>
         <div className="relative z-10 container mx-auto px-6 lg:px-20 text-white">
@@ -1315,6 +1312,8 @@ export default function LiftGallery() {
                     <div className="relative h-[300px] sm:h-[360px] md:h-[420px] w-full flex items-center justify-center p-4 bg-gradient-to-b from-slate-100 to-slate-200/70 overflow-hidden">
                       <AnimatePresence mode="wait">
                         <motion.img
+                          onError={handleImageError}
+                          loading="eager"
                           key={activeImageIndex}
                           src={modalImages[activeImageIndex]}
                           alt={`${selectedProduct.title} ${activeImageIndex + 1}`}
@@ -1371,6 +1370,8 @@ export default function LiftGallery() {
                             }`}
                           >
                             <img
+                              onError={handleImageError}
+                              loading="lazy"
                               src={imgSrc}
                               alt={`Thumbnail ${idx + 1}`}
                               className="w-full h-full object-cover"

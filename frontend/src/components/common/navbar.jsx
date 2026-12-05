@@ -1,8 +1,9 @@
+import { handleImageError, imageUrl, brandFallback } from "../../config/images";
 import { useState, useEffect, useRef } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Close, Menu as MenuIcon, Download } from '@mui/icons-material'
-import Logo from '../../assets/logos/Logo.svg'
+const Logo = imageUrl("logos/Logo.svg");
 
 const navLinks = [
   { label: 'Home', href: '/' },
@@ -43,12 +44,19 @@ export default function Navbar() {
     <>
       <header
         className={`fixed top-4 left-1/2 -translate-x-1/2 z-50 transition-all duration-500 rounded-full
-          w-full min-[328px]:w-[94%] max-w-[520px] lg:max-w-none 
+          w-full min-[328px]:w-[94%] max-w-[520px] lg:max-w-none
           ${scrolled ? 'bg-white/50 backdrop-blur-md shadow-lg px-1' : 'bg-transparent shadow-none'}`}
       >
         <div className="flex items-center justify-between px-4 md:px-10 lg:px-3 xl:px-3 max-w-[1440px] mx-auto">
           <Link to="/" className="flex items-center gap-2 no-underline select-none">
-            <img src={Logo} alt="Lifton Logo" className={`w-auto h-20 ml-4 object-contain ${scrolled? 'h-20':'h-28 -mt-2.5'}`}/>
+            <img
+              src={Logo}
+              alt="Lifton Logo"
+              loading="eager"
+              onError={handleImageError}
+              data-image-fallback={brandFallback}
+              className={`w-auto h-20 ml-4 object-contain ${scrolled? 'h-20':'h-28 -mt-2.5'}`}
+            />
           </Link>
 
           <nav className="hidden lg:flex items-center gap-1">
@@ -123,7 +131,14 @@ export default function Navbar() {
               {/* Header */}
               <div className="flex items-center justify-between p-4 border-b border-gray-100">
                 <div className="flex items-center gap-2">
-                  <img src={Logo} alt="Lifton Logo" className="w-auto h-16 object-contain ml-2" />
+                  <img
+                    src={Logo}
+                    alt="Lifton Logo"
+                    loading="lazy"
+                    onError={handleImageError}
+                    data-image-fallback={brandFallback}
+                    className="w-auto h-16 object-contain ml-2"
+                  />
                 </div>
                 <button
                   onClick={() => setMobileOpen(false)}

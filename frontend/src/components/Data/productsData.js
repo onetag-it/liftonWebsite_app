@@ -1,12 +1,13 @@
-import HomeElevator from '../../assets/Product/Home Lift.png';
-import MRL from '../../assets/Product/MRL_LIFT.png';
-import MR from '../../assets/Product/machine_room.png';
-import Panoramic from '../../assets/Product/PANOROMIC.png';
-import Hospital from '../../assets/Product/hospital lift 1.png';
-import Car from '../../assets/Product/Car Lift 2.png';
-import Escalator from '../../assets/Product/Escalator.png';
-import homeImg from '../../assets/Product/Home.jpeg';
-import passengerImg from '../../assets/Product/passenger.jpeg';
+import { imageUrl } from "../../config/images";
+const HomeElevator = imageUrl("Product/Home Lift.png");
+const MRL = imageUrl("Product/MRL_LIFT.png");
+const MR = imageUrl("Product/machine_room.png");
+const Panoramic = imageUrl("Product/PANOROMIC.png");
+const Hospital = imageUrl("Product/hospital lift 1.png");
+const Car = imageUrl("Product/Car Lift 2.png");
+const Escalator = imageUrl("Product/Escalator.png");
+const homeImg = imageUrl("Product/Home.jpeg");
+const passengerImg = imageUrl("Product/passenger.jpeg");
 
 const productsData = [
   {

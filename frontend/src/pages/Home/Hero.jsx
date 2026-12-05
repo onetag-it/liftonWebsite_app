@@ -1,7 +1,8 @@
+import { handleImageError, imageUrl } from "../../config/images";
 
 import React from 'react';
 import PrimaryButton from '../../components/ui/PrimaryButton';
-import heroImage from '../../assets/hero.png';
+const heroImage = imageUrl("images/Cover_background/Cover_background1.jpg");
 
 const Hero = () => {
   return (
@@ -41,7 +42,10 @@ const Hero = () => {
           </div>
           <div className="relative">
             <div className="absolute inset-0 bg-gradient-to-r from-blue-600 to-blue-800 rounded-3xl transform rotate-3"></div>
-            <img 
+            <img
+              onError={handleImageError}
+              loading="eager"
+              fetchPriority="high"
               src={heroImage || 'https://placehold.co/600x800/3b82f6/ffffff?text=Finance+App'} 
               alt="Finance App" 
               className="relative rounded-3xl shadow-2xl w-full"

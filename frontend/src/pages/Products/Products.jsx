@@ -1,7 +1,8 @@
+import { handleImageError, imageUrl, brandFallback } from "../../config/images";
 import React, { useState, useEffect } from 'react';
 import productsData from '../../components/Data/productsData';
 import { motion, AnimatePresence } from 'framer-motion';
-import Logo from '../../assets/logos/Logo.svg';
+const Logo = imageUrl("logos/Logo.svg");
 import { 
   X, 
   CheckCircle2, 
@@ -126,6 +127,8 @@ const ProductCard = ({ product, index, onOpenSpecs }) => {
         <div className="relative rounded-3xl overflow-hidden bg-[#e8e6df] group shadow-inner min-h-[380px] lg:h-[430px]">
           <AnimatePresence mode="wait">
             <motion.img
+              onError={handleImageError}
+              loading={index === 0 ? "eager" : "lazy"}
               key={`${activeSubCatIndex}-${activeImgIndex}`}
               src={imageList[activeImgIndex]}
               alt={`${product.name} preview ${activeImgIndex + 1}`}
@@ -134,9 +137,6 @@ const ProductCard = ({ product, index, onOpenSpecs }) => {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0.3 }}
               transition={{ duration: 0.3 }}
-              onError={(e) => {
-                e.target.style.display = 'none';
-              }}
             />
           </AnimatePresence>
 
@@ -204,6 +204,8 @@ const ProductCard = ({ product, index, onOpenSpecs }) => {
                 }`}
               >
                 <img
+                  onError={handleImageError}
+                  loading="lazy"
                   src={imgSrc}
                   alt={`Thumbnail ${idx + 1}`}
                   className="w-full h-full object-cover"
@@ -383,6 +385,9 @@ const Products = () => {
     <div className="bg-[#fcfbf9] text-[#0d0d0d] font-sans relative min-h-screen">
       {/* Background Watermark */}
       <img
+        onError={handleImageError}
+        loading="eager"
+        data-image-fallback={brandFallback}
         src={Logo}
         alt="Lifton Logo"
         className="fixed inset-0 w-[95vw] mx-auto top-1/2 bottom-1/2 transform -translate-y-1/2 h-auto object-cover opacity-[0.06] select-none pointer-events-none -z-10"
@@ -507,6 +512,8 @@ const Products = () => {
                     {modalImages.map((imgUrl, idx) => (
                       <div key={idx} className="h-28 rounded-2xl overflow-hidden border border-gray-200 bg-gray-50">
                         <img
+                          onError={handleImageError}
+                          loading="lazy"
                           src={imgUrl}
                           alt={`View ${idx + 1}`}
                           className="w-full h-full object-cover"

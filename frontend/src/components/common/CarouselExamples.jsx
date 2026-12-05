@@ -1,3 +1,4 @@
+import { imageUrl, imagesIn } from "../../config/images";
 import React from 'react';
 import Carousel from './carousel';
 
@@ -6,16 +7,8 @@ import Carousel from './carousel';
  * PARTNER ASSET RESOLVER (Auto-detects all files)
  * ============================================
  */
-// 1. Eagerly scan and load every image in the Partners directory
-const partnerFiles = import.meta.glob(
-  '../../assets/images/Partners/*.*',
-  { eager: true, import: 'default' }
-);
-
-// Diagnostic: see all detected paths in Browser Console (F12)
-if (process.env.NODE_ENV !== 'production') {
-  console.log('Lifton Partners Loaded:', Object.keys(partnerFiles));
-}
+// 1. Read the published partner image paths
+const partnerFiles = imagesIn('images/Partners');
 
 // 2. Helper to format filenames into clean display titles
 const formatTitle = (filepath) => {
@@ -28,15 +21,13 @@ const formatTitle = (filepath) => {
 };
 
 // 3. Map all detected image assets directly into carousel items
-export const dynamicPartnerItems = Object.entries(partnerFiles)
-  .filter(([path]) => !path.endsWith('.gitkeep')) // ignore .gitkeep
-  .map(([path, src]) => {
+export const dynamicPartnerItems = partnerFiles.map((path) => {
     const isSvg = path.toLowerCase().endsWith('.svg');
     const label = formatTitle(path);
 
     return {
       type: isSvg ? 'svg' : 'image',
-      src,
+      src: imageUrl(path),
       alt: label,
       title: label,
     };
@@ -70,7 +61,7 @@ export const PartnerLogosCarousel = () => {
         />
       ) : (
         <div className="text-center py-6 text-sm text-amber-700 bg-amber-50 rounded-xl border border-amber-200 max-w-md mx-auto">
-          No partner images found. Verify files exist in <code>assets/images/Partners/</code>.
+          No partner images found. Verify that the image manifest includes the partner files.
         </div>
       )}
     </div>

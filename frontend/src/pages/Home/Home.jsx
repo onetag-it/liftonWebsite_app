@@ -1,3 +1,4 @@
+import { imageUrl } from "../../config/images";
 import React, { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import {
@@ -23,7 +24,7 @@ import {
 } from "lucide-react";
 import { motion, useScroll, useTransform, useInView } from "framer-motion";
 import WhyChooseUsSectionData from "../../components/Data/WhyChooseUsSection";
-import Cover_Image from "../../assets/images/Cover_background/Cover_background1.jpg";
+const Cover_Image = imageUrl("images/Cover_background/Cover_background1.jpg");
 
 // ============================================
 // CONSTANTS
@@ -253,7 +254,8 @@ export const HeroSection = () => (
     <div
       className="absolute inset-0 z-0"
       style={{
-        backgroundImage: `url(${Cover_Image})`,
+        backgroundImage: `url("${Cover_Image}")`,
+        backgroundColor: "#0A1D56",
         backgroundSize: "cover",
         backgroundPosition: "center",
       }}

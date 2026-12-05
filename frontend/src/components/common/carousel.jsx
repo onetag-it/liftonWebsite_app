@@ -1,3 +1,4 @@
+import { handleImageError } from "../../config/images";
 import React, { useRef, useEffect, useState } from 'react';
 import './Carousel.css';
 
@@ -165,22 +166,19 @@ const CarouselItem = ({ item, itemHeight }) => {
     darkBg = false,   // ADD THIS — true for white logos
   } = item;
 
-  const [failed, setFailed] = useState(false);
-  if (failed) return null;
-
   return (
     <div className="carousel-item" style={{ height: itemHeight }}>
       {/* ADD darkBg class on the INNER container, not the image */}
       <div className={`carousel-item-inner ${darkBg ? 'carousel-item-inner--dark' : ''}`}>
         <img
+          onError={handleImageError}
+          loading="lazy"
           src={src}
           alt={alt}
           className="carousel-image"   // always use base class only
           width={150}
           height={72}
-          loading="eager"
           draggable={false}
-          onError={() => setFailed(true)}
         />
         {label && <span className="carousel-item-label">{label}</span>}
       </div>

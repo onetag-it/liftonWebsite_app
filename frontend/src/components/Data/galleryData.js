@@ -1,38 +1,27 @@
-import Hero from '../../assets/hero.png';
-import homeImg from '../../assets/Product/Home.jpeg';
-import Handle1 from '../../assets/images/Handler/handler1.jpg';
-import Handle2 from '../../assets/images/Handler/handler2.webp';
+import { imageUrl, imagesIn } from "../../config/images";
+const Hero = imageUrl("images/Cover_background/Cover_background1.jpg");
+const homeImg = imageUrl("Product/Home.jpeg");
+const Handle1 = imageUrl("images/Handler/handler1.jpg");
+const Handle2 = imageUrl("images/Handler/handler2.webp");
 
-// Dynamically load all images from Doors & cabin folders (handles .jpg, .JPG, .png, .webp safely)
-const doorModules = import.meta.glob('../../assets/images/Doors/*.{png,jpg,jpeg,webp,PNG,JPG,JPEG}', {
-  eager: true,
-  import: 'default',
-});
+const doorPaths = imagesIn('images/Doors');
+const cabinPaths = imagesIn('images/cabin');
 
-const cabinModules = import.meta.glob('../../assets/images/cabin/*.{png,jpg,jpeg,webp,PNG,JPG,JPEG}', {
-  eager: true,
-  import: 'default',
-});
-
-const getImages = (modules, keywords) =>
-  Object.entries(modules)
-    .filter(([path]) => {
-      const fileName = path.split('/').pop().toLowerCase();
-      return keywords.some((kw) => fileName.includes(kw.toLowerCase()));
-    })
-    .map(([, src]) => src);
+const getImages = (paths, keywords) => paths
+  .filter((path) => keywords.some((keyword) => path.split('/').at(-1).toLowerCase().includes(keyword)))
+  .map(imageUrl);
 
 // Grouped Door Images
-const fireRatedImages = getImages(doorModules, ['fire door']);
-const smallVisionImages = getImages(doorModules, ['small vision']);
-const largeVisionImages = getImages(doorModules, ['large vision']);
-const halfVisionImages = getImages(doorModules, ['half vision']);
-const bigVisionImages = getImages(doorModules, ['big vision', 'commercial lift', 'hyd home lift', 'passenger lift']);
+const fireRatedImages = getImages(doorPaths, ['fire door']);
+const smallVisionImages = getImages(doorPaths, ['small vision']);
+const largeVisionImages = getImages(doorPaths, ['large vision']);
+const halfVisionImages = getImages(doorPaths, ['half vision']);
+const bigVisionImages = getImages(doorPaths, ['big vision', 'commercial lift', 'hyd home lift', 'passenger lift']);
 
 // Grouped Cabin Images
-const glassCabinImages = getImages(cabinModules, ['glass']);
-const ssCabinImages = getImages(cabinModules, ['ss cabin', 'stainless']);
-const msCabinImages = getImages(cabinModules, ['ms cabin']);
+const glassCabinImages = getImages(cabinPaths, ['glass']);
+const ssCabinImages = getImages(cabinPaths, ['ss cabin', 'stainless']);
+const msCabinImages = getImages(cabinPaths, ['ms cabin']);
 
 export { Hero };
 

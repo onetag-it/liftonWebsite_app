@@ -1,3 +1,4 @@
+import { handleImageError } from "../../config/images";
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
@@ -236,6 +237,8 @@ export default function Updates() {
                 {/* Image */}
                 <div className="relative h-56 overflow-hidden">
                   <img
+                    onError={handleImageError}
+                    loading="lazy"
                     src={update.image}
                     alt={update.title}
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
