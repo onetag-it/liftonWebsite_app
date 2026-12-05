@@ -26,7 +26,7 @@ import WhyChooseUsSectionData from "../../components/Data/WhyChooseUsSection";
 import Cover_Image from "../../assets/images/Cover_background/Cover_background1.jpg";
 
 // ============================================
-// ✅ CONSTANTS - Defined FIRST for hoisting
+// CONSTANTS
 // ============================================
 const BRAND = "#155dfc";
 const BRAND_DARK = "#0f46c7";
@@ -34,14 +34,53 @@ const BRAND_LIGHT = "#e8effe";
 const BRAND_MID = "#c7d8fd";
 const TEXT = "#121212";
 
-// ✅ MotionLink at module level for reuse
 const MotionLink = motion(Link);
 
 // ============================================
-// ✅ HELPER COMPONENTS
+// 3D ICON COMPONENT (Modern Isometric Visual)
 // ============================================
+const ThreeDIconBadge = ({ icon: Icon, gradient, glowColor, borderHighlight }) => (
+  <div className="relative group/icon perspective-1000">
+    {/* Ambient Glow */}
+    <div
+      className="absolute inset-0 rounded-2xl blur-xl opacity-40 transition-opacity duration-500 group-hover:opacity-75"
+      style={{ backgroundColor: glowColor }}
+    />
 
-// Scroll velocity utilities
+    {/* 3D Base Tile */}
+    <motion.div
+      whileHover={{
+        rotateX: 12,
+        rotateY: -12,
+        y: -4,
+        boxShadow: `0 24px 38px -10px ${glowColor}50, inset 0 2px 2px rgba(255, 255, 255, 0.6)`,
+      }}
+      transition={{ type: "spring", stiffness: 300, damping: 20 }}
+      className="relative w-20 h-20 rounded-2xl flex items-center justify-center p-4 transition-all duration-300"
+      style={{
+        background: gradient,
+        border: `1.5px solid ${borderHighlight}`,
+        boxShadow: `0 14px 28px -6px ${glowColor}40, 0 6px 12px -4px ${glowColor}25, inset 0 1px 1px rgba(255,255,255,0.7), inset 0 -4px 8px rgba(0,0,0,0.25)`,
+        transformStyle: "preserve-3d",
+      }}
+    >
+      {/* Light Reflection Curve */}
+      <div className="absolute top-0 left-0 right-0 h-1/2 rounded-t-2xl bg-gradient-to-b from-white/30 to-transparent pointer-events-none" />
+
+      {/* Floating 3D Foreground Icon */}
+      <div
+        className="relative z-10 transition-transform duration-300 group-hover/icon:scale-110 drop-shadow-[0_6px_6px_rgba(0,0,0,0.35)]"
+        style={{ transform: "translateZ(20px)" }}
+      >
+        <Icon className="w-9 h-9 text-white stroke-[2.2]" />
+      </div>
+    </motion.div>
+  </div>
+);
+
+// ============================================
+// HELPER COMPONENTS
+// ============================================
 export const ScrollVelocityContainer = ({ children, className = "" }) => (
   <div className={`relative w-full overflow-hidden ${className}`}>
     {children}
@@ -66,29 +105,28 @@ export const ScrollVelocityRow = ({
     }}
   >
     {children}
-    {children} {/* Duplicate for seamless loop */}
+    {children}
   </motion.div>
 );
 
-// ✅ Counter with proper cleanup + useInView
 const Counter = ({ value }) => {
   const [count, setCount] = useState(0);
   const counterRef = useRef(null);
   const isInView = useInView(counterRef, { once: true, amount: 0.5 });
-  
+
   const numericValue = parseInt(value.replace(/[^0-9]/g, "")) || 0;
   const suffix = value.replace(/[0-9]/g, "");
 
   useEffect(() => {
     if (!isInView) return;
-    
+
     let start = 0;
     const end = numericValue;
     if (end === 0) {
       setCount(0);
       return;
     }
-    
+
     const duration = 1500;
     const startTime = performance.now();
     let animationFrame;
@@ -96,10 +134,10 @@ const Counter = ({ value }) => {
     const animate = (currentTime) => {
       const progress = Math.min((currentTime - startTime) / duration, 1);
       const easeOut = 1 - Math.pow(1 - progress, 3);
-      
+
       start = easeOut * end;
       setCount(Math.floor(start));
-      
+
       if (progress < 1) {
         animationFrame = requestAnimationFrame(animate);
       } else {
@@ -108,7 +146,7 @@ const Counter = ({ value }) => {
     };
 
     animationFrame = requestAnimationFrame(animate);
-    
+
     return () => {
       if (animationFrame) cancelAnimationFrame(animationFrame);
     };
@@ -116,19 +154,18 @@ const Counter = ({ value }) => {
 
   return (
     <span ref={counterRef} style={{ color: BRAND }}>
-      {count}{suffix}
+      {count}
+      {suffix}
     </span>
   );
 };
 
-// ✅ AnimatedStats - handles BOTH numeric counters AND text values
 const AnimatedStats = ({ data }) => {
   const itemVariants = {
     hidden: { opacity: 0, y: 20 },
     visible: { opacity: 1, y: 0 },
   };
 
-  // ✅ FIXED: Properly detect numeric vs text values
   const isNumeric = (str) => {
     const textValues = ["24/7", "24x7", "N/A", "TBD"];
     if (textValues.includes(str)) return false;
@@ -147,7 +184,7 @@ const AnimatedStats = ({ data }) => {
     >
       {data.map(([val, label]) => {
         const isNumber = isNumeric(val);
-        
+
         return (
           <motion.div
             key={label}
@@ -182,66 +219,43 @@ const AnimatedStats = ({ data }) => {
   );
 };
 
-// ✅ Icon mapper utility
 const getIcon = (iconName, props) => {
-  const IconMap = { 
-    Shield, Leaf, Award, Users, Palette, TrendingUp,
-    Clock, CheckCircle, Sparkles, Building, HomeIcon,
-    Package, Car, Hospital, ArrowUp, Target, Rocket, Handshake
+  const IconMap = {
+    Shield,
+    Leaf,
+    Award,
+    Users,
+    Palette,
+    TrendingUp,
+    Clock,
+    CheckCircle,
+    Sparkles,
+    Building,
+    HomeIcon,
+    Package,
+    Car,
+    Hospital,
+    ArrowUp,
+    Target,
+    Rocket,
+    Handshake,
   };
   const IconComponent = IconMap[iconName];
   return IconComponent ? <IconComponent {...props} /> : null;
 };
 
 // ============================================
-// ✅ DATA
-// ============================================
-const productCategories = [
-  { name: "Passenger Lift", icon: <Building className="w-8 h-8" /> },
-  { name: "Hospital Lift", icon: <Hospital className="w-8 h-8" /> },
-  { name: "Panoramic Lift", icon: <Building className="w-8 h-8" /> },
-  { name: "Car Lift", icon: <Car className="w-8 h-8" /> },
-  { name: "MRL & Home Lift", icon: <HomeIcon className="w-8 h-8" /> },
-  { name: "Goods Lift", icon: <Package className="w-8 h-8" /> },
-  { name: "Escalator", icon: <ArrowUp className="w-8 h-8" /> },
-];
-
-// ============================================
-// ✅ UI COMPONENTS
-// ============================================
-
-const ProductCard = ({ product }) => (
-  <div
-    className="mx-4 inline-flex items-center gap-3 px-8 py-6 rounded-2xl border bg-white shadow-sm transition-all duration-300 cursor-pointer hover:shadow-xl hover:-translate-y-1 hover:border-[#155dfc] group"
-    style={{ borderColor: BRAND_MID }}
-  >
-    <div
-      className="flex items-center justify-center w-14 h-14 rounded-xl transition-all duration-300 group-hover:bg-[#155dfc] group-hover:text-white"
-      style={{ background: BRAND_LIGHT, color: BRAND }}
-    >
-      {product.icon}
-    </div>
-    <span
-      className="text-lg font-semibold whitespace-nowrap transition-colors duration-300 group-hover:text-[#155dfc]"
-      style={{ color: TEXT }}
-    >
-      {product.name}
-    </span>
-  </div>
-);
-
-// ============================================
-// ✅ SECTIONS
+// DATA & SECTIONS
 // ============================================
 
 export const HeroSection = () => (
   <div className="relative min-h-screen h-full w-full overflow-hidden flex items-center">
-    <div 
+    <div
       className="absolute inset-0 z-0"
       style={{
         backgroundImage: `url(${Cover_Image})`,
-        backgroundSize: 'cover',
-        backgroundPosition: 'center'
+        backgroundSize: "cover",
+        backgroundPosition: "center",
       }}
     />
     <div className="absolute inset-0 bg-black/40 z-1" />
@@ -268,7 +282,7 @@ export const HeroSection = () => (
             Learn More
             <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
           </Link>
-          
+
           <Link
             to="/contact"
             className="flex items-center gap-2 px-8 py-4 rounded-full font-semibold border-2 transition-all bg-[#155dfc] text-white border-[#c7d8fd] hover:bg-white hover:text-[#155dfc] hover:border-[#155dfc]"
@@ -281,28 +295,41 @@ export const HeroSection = () => (
   </div>
 );
 
+// ✅ Updated Mission, Vision & Commitment Section with 3D Icons and Custom Colors
 export const MissionVisionCommitment = () => {
   const data = [
     {
       title: "Our Vision",
-      description: "To redefine vertical mobility with safe, reliable, and future-ready elevator solutions that enhance the lifestyle and efficiency of our customers.",
-      icon: <Target className="w-8 h-8" />,
-      accent: "#155dfc",
-      bg: "rgba(21, 93, 252, 0.05)",
+      description:
+        "To provide safe, reliable and technologically advanced elevator solutions that make vertical mobility smarter, smoother and more comfortable.",
+      icon: Target,
+      gradient: "linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%)",
+      glowColor: "#2563eb",
+      borderHighlight: "rgba(147, 197, 253, 0.6)",
+      accentText: "#2563eb",
+      cardAccentBg: "rgba(37, 99, 235, 0.04)",
     },
     {
       title: "Our Mission",
-      description: "To deliver elevators that combine cutting-edge technology with elegant design, ensuring safety, durability, and 24/7 emergency support.",
-      icon: <Rocket className="w-8 h-8" />,
-      accent: "#16a34a",
-      bg: "rgba(22, 163, 74, 0.05)",
+      description:
+        "To deliver elevators that combine cutting-edge technology with elegant design, ensuring safety, durability, and 24/7 emergency support.",
+      icon: Rocket,
+      gradient: "linear-gradient(135deg, #10b981 0%, #047857 100%)",
+      glowColor: "#059669",
+      borderHighlight: "rgba(110, 231, 183, 0.6)",
+      accentText: "#059669",
+      cardAccentBg: "rgba(5, 150, 105, 0.04)",
     },
     {
       title: "Our Commitment",
-      description: "At LIFTON ELEVATORS, Customer satisfaction is our priority. From consultation to after-sales, we ensure a smooth, reliable experience for the future of mobility.",
-      icon: <Handshake className="w-8 h-8" />,
-      accent: "#8b5cf6",
-      bg: "rgba(139, 92, 246, 0.05)",
+      description:
+        "To become a trusted and innovative elevator brand, recognized for engineering excellence, premium design, advanced technology and exceptional customer service.",
+      icon: Handshake,
+      gradient: "linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%)",
+      glowColor: "#7c3aed",
+      borderHighlight: "rgba(196, 181, 253, 0.6)",
+      accentText: "#7c3aed",
+      cardAccentBg: "rgba(124, 58, 237, 0.04)",
     },
   ];
 
@@ -345,8 +372,9 @@ export const MissionVisionCommitment = () => {
               Core Philosophy
             </span>
             <h2 className="text-4xl md:text-6xl font-extrabold tracking-tight" style={{ color: TEXT }}>
-              Excellence in <br />
-              <span style={{ color: BRAND }}>Vertical Mobility</span>
+              Elevating Standards.
+              <br />
+              <span style={{ color: BRAND }}>Building Trust.</span>
             </h2>
           </motion.div>
 
@@ -355,7 +383,9 @@ export const MissionVisionCommitment = () => {
             whileInView={{ opacity: 1 }}
             className="text-gray-500 max-w-sm text-lg border-l-2 pl-6 border-[#155dfc]/70"
           >
-            We don't just build elevators; we create seamless connections between floors and people.
+            Lifton Elevators delivers end-to-end, customized vertical mobility solutions for residential,
+            commercial, and industrial spaces. We integrate advanced technology, safety, and quality
+            engineering from initial design to dedicated after-sales care.
           </motion.p>
         </div>
 
@@ -377,11 +407,14 @@ export const MissionVisionCommitment = () => {
                 border: "1px solid #f0f0f0",
               }}
             >
-              <div
-                className="w-20 h-20 rounded-2xl flex items-center justify-center mb-8 transform -rotate-6 group-hover:rotate-0 transition-transform duration-500"
-                style={{ background: item.bg, color: item.accent }}
-              >
-                {item.icon}
+              {/* 3D Icon Component */}
+              <div className="mb-8">
+                <ThreeDIconBadge
+                  icon={item.icon}
+                  gradient={item.gradient}
+                  glowColor={item.glowColor}
+                  borderHighlight={item.borderHighlight}
+                />
               </div>
 
               <h3 className="text-2xl font-bold mb-5 tracking-tight" style={{ color: TEXT }}>
@@ -390,13 +423,16 @@ export const MissionVisionCommitment = () => {
 
               <p className="text-gray-500 leading-relaxed text-md mb-6">{item.description}</p>
 
-              <span className="absolute bottom-8 right-10 text-6xl font-black opacity-[0.03] select-none" style={{ color: item.accent }}>
+              <span
+                className="absolute bottom-8 right-10 text-6xl font-black opacity-[0.05] select-none"
+                style={{ color: item.accentText }}
+              >
                 0{index + 1}
               </span>
 
               <div
                 className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-1 group-hover:w-full transition-all duration-500 rounded-full"
-                style={{ background: item.accent }}
+                style={{ background: item.accentText }}
               />
             </motion.div>
           ))}
@@ -554,7 +590,8 @@ export const Services = () => {
             variants={itemVariants}
             className="text-lg md:text-xl mb-12 max-w-3xl mx-auto leading-relaxed text-gray-600"
           >
-            Experience the future of vertical transportation with cutting-edge safety, unmatched performance, and sustainable design that adapts to your every need.
+            Experience the future of vertical transportation with cutting-edge safety, unmatched
+            performance, and sustainable design that adapts to your every need.
           </motion.p>
 
           <motion.div variants={itemVariants} className="flex flex-col sm:flex-row gap-4 justify-center mb-16">
@@ -588,7 +625,7 @@ export const Services = () => {
 };
 
 // ============================================
-// ✅ MAIN COMPONENT
+// MAIN COMPONENT
 // ============================================
 const Home = () => (
   <>

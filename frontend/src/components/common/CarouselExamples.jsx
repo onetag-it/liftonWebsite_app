@@ -3,43 +3,76 @@ import Carousel from './Carousel';
 
 /**
  * ============================================
- * CAROUSEL EXAMPLES - Production Usage Patterns
+ * PARTNER ASSET RESOLVER (Auto-detects all files)
+ * ============================================
+ */
+// 1. Eagerly scan and load every image in the Partners directory
+const partnerFiles = import.meta.glob(
+  '../../assets/images/Partners/*.*',
+  { eager: true, import: 'default' }
+);
+
+// Diagnostic: see all detected paths in Browser Console (F12)
+if (process.env.NODE_ENV !== 'production') {
+  console.log('Lifton Partners Loaded:', Object.keys(partnerFiles));
+}
+
+// 2. Helper to format filenames into clean display titles
+const formatTitle = (filepath) => {
+  const filename = filepath.split('/').pop() || '';
+  return filename
+    .replace(/\.[^/.]+$/, '')
+    .replace(/[._-]+/g, ' ')
+    .replace(/\b(svg|png|jpg|jpeg|logo)\b/gi, '')
+    .trim();
+};
+
+// 3. Map all detected image assets directly into carousel items
+export const dynamicPartnerItems = Object.entries(partnerFiles)
+  .filter(([path]) => !path.endsWith('.gitkeep')) // ignore .gitkeep
+  .map(([path, src]) => {
+    const isSvg = path.toLowerCase().endsWith('.svg');
+    const label = formatTitle(path);
+
+    return {
+      type: isSvg ? 'svg' : 'image',
+      src,
+      alt: label,
+      title: label,
+    };
+  });
+
+/**
+ * ============================================
+ * CAROUSEL USAGE PATTERNS
  * ============================================
  */
 
-// ===== EXAMPLE 1: Partner Logos (Mix SVG + JPEG) =====
+// ===== EXAMPLE 1: Real Partner Logos =====
 export const PartnerLogosCarousel = () => {
-  const partnerItems = [
-    {
-      type: 'svg',
-      src: '/assets/logos/partner-1.svg',
-      alt: 'Partner 1',
-      title: 'Partner One',
-    },
-    {
-      type: 'image',
-      src: 'https://via.placeholder.com/200x80?text=Partner+2',
-      alt: 'Partner 2',
-      title: 'Partner Two',
-    },
-    {
-      type: 'svg',
-      src: '/assets/logos/partner-3.svg',
-      alt: 'Partner 3',
-      title: 'Partner Three',
-    },
-    {
-      type: 'image',
-      src: 'https://via.placeholder.com/200x80?text=Partner+4',
-      alt: 'Partner 4',
-      title: 'Partner Four',
-    },
-  ];
-
   return (
-    <div className="w-full">
-      <h2 className="text-2xl font-bold mb-8 text-center">Our Partners</h2>
-      <Carousel items={partnerItems} itemHeight={100} speed={1} showGradient={true} />
+    <div className="w-full py-8">
+      <div className="text-center mb-8">
+        <span className="inline-block px-4 py-1.5 rounded-full text-xs font-black tracking-widest uppercase mb-2 bg-blue-100 text-blue-900 border border-blue-200 shadow-sm">
+          Trusted Relationships
+        </span>
+        <h2 className="text-3xl md:text-4xl font-black text-slate-900">
+          Our Valued Partners & Clients
+        </h2>
+      </div>
+
+      {dynamicPartnerItems.length > 0 ? (
+        <Carousel
+          items={dynamicPartnerItems}
+          itemHeight={90}
+          speed={1}
+          showGradient={true}
+        />
+      ) : (
+        <div className="text-center py-6 text-sm text-amber-700 bg-amber-50 rounded-xl border border-amber-200 max-w-md mx-auto">
+          No partner images found. Verify files exist in <code>assets/images/Partners/</code>.
+        </div>
+      )}
     </div>
   );
 };
@@ -51,35 +84,37 @@ export const ProductShowcaseCarousel = () => {
       type: 'image',
       src: 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=400&h=300&fit=crop',
       alt: 'Product 1',
-      title: 'Elegant Design',
+      title: 'Passenger Elevators',
     },
     {
       type: 'image',
       src: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=300&fit=crop',
       alt: 'Product 2',
-      title: 'Premium Quality',
+      title: 'Glass Observation Lifts',
     },
     {
       type: 'image',
       src: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=300&fit=crop',
       alt: 'Product 3',
-      title: 'Modern Features',
+      title: 'Hospital Stretcher Lifts',
     },
     {
       type: 'image',
       src: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=400&h=300&fit=crop',
       alt: 'Product 4',
-      title: 'Innovation',
+      title: 'Industrial Freight Elevators',
     },
   ];
 
   return (
-    <div className="w-full bg-gray-50 py-12">
-      <h2 className="text-2xl font-bold mb-8 text-center">Featured Products</h2>
+    <div className="w-full bg-gradient-to-r from-blue-50/60 via-purple-50/40 to-amber-50/50 py-12 rounded-3xl border border-slate-200/60">
+      <h2 className="text-2xl font-bold mb-8 text-center text-slate-900">
+        Featured Configurations
+      </h2>
       <Carousel
         items={productItems}
-        itemHeight={200}
-        speed={1.5}
+        itemHeight={180}
+        speed={1.2}
         showGradient={true}
         className="carousel-dark"
       />
@@ -124,7 +159,9 @@ export const TechStackCarousel = () => {
 
   return (
     <div className="w-full">
-      <h2 className="text-2xl font-bold mb-8 text-center">Tech Stack</h2>
+      <h2 className="text-2xl font-bold mb-8 text-center text-slate-900">
+        Monitoring & Telemetry Architecture
+      </h2>
       <Carousel items={techItems} itemHeight={80} speed={0.8} reverse={false} />
     </div>
   );
@@ -141,7 +178,9 @@ export const ReverseCarousel = () => {
 
   return (
     <div className="w-full">
-      <h2 className="text-2xl font-bold mb-8 text-center">Right-to-Left Carousel</h2>
+      <h2 className="text-2xl font-bold mb-8 text-center text-slate-900">
+        Right-to-Left Continuous Flow
+      </h2>
       <Carousel items={items} itemHeight={150} speed={1} reverse={true} />
     </div>
   );
@@ -159,7 +198,9 @@ export const FastCarousel = () => {
 
   return (
     <div className="w-full">
-      <h2 className="text-2xl font-bold mb-8 text-center">Fast Speed (2x)</h2>
+      <h2 className="text-2xl font-bold mb-8 text-center text-slate-900">
+        High Velocity Display (2x)
+      </h2>
       <Carousel items={items} itemHeight={120} speed={2} />
     </div>
   );
@@ -175,91 +216,95 @@ export const NoGradientCarousel = () => {
 
   return (
     <div className="w-full">
-      <h2 className="text-2xl font-bold mb-8 text-center">Without Gradient Overlay</h2>
+      <h2 className="text-2xl font-bold mb-8 text-center text-slate-900">
+        Direct Marquee (No Edge Fade)
+      </h2>
       <Carousel items={items} itemHeight={100} showGradient={false} />
     </div>
   );
 };
 
 /**
- * ===== COMPLETE APP INTEGRATION EXAMPLE =====
- *
- * Use this as a template for your app:
+ * ============================================
+ * COMPLETE APP INTEGRATION DEMO
+ * ============================================
  */
 export const CarouselDemo = () => {
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-[#FDFBF7]">
       {/* Header */}
-      <header className="bg-gradient-to-r from-blue-600 to-indigo-600 text-white py-12">
-        <div className="max-w-7xl mx-auto px-4">
-          <h1 className="text-4xl font-bold mb-2">Carousel Component Demo</h1>
-          <p className="text-lg opacity-90">
-            Production-ready marquee carousel with infinite scrolling
+      <header className="bg-gradient-to-r from-blue-700 via-indigo-700 to-amber-600 text-white py-14 shadow-lg">
+        <div className="max-w-7xl mx-auto px-6">
+          <span className="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-white/20 mb-3 border border-white/30">
+            UI Showcase
+          </span>
+          <h1 className="text-4xl md:text-5xl font-black mb-3">
+            Infinite Marquee Showcase
+          </h1>
+          <p className="text-lg text-blue-100 max-w-2xl leading-relaxed">
+            Hardware-accelerated continuous loops featuring real partner assets, auto-paused hover states, and adaptive responsive heights.
           </p>
         </div>
       </header>
 
       {/* Main Content */}
-      <main className="max-w-7xl mx-auto px-4 py-20">
-        {/* Example 1 */}
-        <section className="mb-20">
+      <main className="max-w-7xl mx-auto px-6 py-16 space-y-20">
+        <section>
           <PartnerLogosCarousel />
         </section>
 
-        {/* Example 2 */}
-        <section className="mb-20">
+        <section>
           <ProductShowcaseCarousel />
         </section>
 
-        {/* Example 3 */}
-        <section className="mb-20">
+        <section>
           <TechStackCarousel />
         </section>
 
-        {/* Example 4 */}
-        <section className="mb-20">
-          <ReverseCarousel />
+        <section className="grid md:grid-cols-2 gap-8">
+          <div className="p-6 bg-white rounded-3xl border border-slate-200/80 shadow-md">
+            <ReverseCarousel />
+          </div>
+          <div className="p-6 bg-white rounded-3xl border border-slate-200/80 shadow-md">
+            <FastCarousel />
+          </div>
         </section>
 
-        {/* Example 5 */}
-        <section className="mb-20">
-          <FastCarousel />
-        </section>
-
-        {/* Example 6 */}
-        <section className="mb-20">
+        <section className="p-6 bg-white rounded-3xl border border-slate-200/80 shadow-md">
           <NoGradientCarousel />
         </section>
       </main>
 
       {/* Features Section */}
-      <section className="bg-gray-50 py-16">
-        <div className="max-w-7xl mx-auto px-4">
-          <h2 className="text-3xl font-bold mb-12 text-center">Key Features</h2>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <section className="bg-white/80 border-t border-slate-200/60 py-16">
+        <div className="max-w-7xl mx-auto px-6">
+          <h2 className="text-3xl font-black mb-10 text-center text-slate-900">
+            Key Architecture Points
+          </h2>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             <FeatureCard
-              title="Infinite Scrolling"
-              description="Seamless loop without visible jumps. Duplicated content ensures smooth transitions."
+              title="Vite Glob Asset Bundling"
+              description="Directly resolves local SVG and PNG logos through Vite's eager bundler, avoiding 404s in production builds."
             />
             <FeatureCard
-              title="Pause on Hover"
-              description="Animation pauses when user hovers, creating an interactive experience."
+              title="Seamless Endless Loop"
+              description="Duplicated node tracks prevent visual snapbacks and provide continuous smooth horizontal translation."
             />
             <FeatureCard
-              title="Mixed Media Support"
-              description="Handle both SVG and JPEG assets in the same carousel."
+              title="Interactive Hover Freeze"
+              description="CSS animation-play-state toggles to paused on pointer enter to let users examine logos or click details."
             />
             <FeatureCard
-              title="Performance Optimized"
-              description="CSS animations + GPU acceleration for smooth 60fps experience."
+              title="Mixed Aspect Formats"
+              description="Handles SVG vectors, PNG transparency, and photographic JPG assets with consistent vertical centering."
             />
             <FeatureCard
-              title="Responsive Design"
-              description="Adapts seamlessly to mobile, tablet, and desktop screens."
+              title="GPU Smooth Rendering"
+              description="Operates purely on transform3d and will-change: transform to guarantee a steady 60fps render cycle."
             />
             <FeatureCard
-              title="Customizable"
-              description="Control speed, direction, height, and gradient visibility."
+              title="Configurable Velocity"
+              description="Easily customize speed multipliers, marquee direction, edge fade gradients, and item track heights."
             />
           </div>
         </div>
@@ -268,13 +313,10 @@ export const CarouselDemo = () => {
   );
 };
 
-/**
- * ===== HELPER COMPONENT =====
- */
 const FeatureCard = ({ title, description }) => (
-  <div className="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition">
-    <h3 className="text-lg font-semibold mb-3 text-gray-900">{title}</h3>
-    <p className="text-gray-600 text-sm leading-relaxed">{description}</p>
+  <div className="bg-[#FAF8F5] rounded-2xl border border-amber-900/10 p-6 shadow-sm hover:shadow-md transition">
+    <h3 className="text-base font-bold mb-2 text-slate-900">{title}</h3>
+    <p className="text-slate-600 text-sm leading-relaxed">{description}</p>
   </div>
 );
 

@@ -27,7 +27,7 @@ const footerLinks = {
     { label: 'Maintenance', href: '/services/maintenance' },
     { label: 'Repairs', href: '/services/repairs' },
     { label: 'Modernization', href: '/services/modernization' },
-    { label: '24/7 Support', href: '/services/support' },
+    { label: '24/7 Call Support', href: '/services/support' },
   ],
   company: [
     { label: 'About Us', href: '/about' },
@@ -124,12 +124,12 @@ export default function Footer() {
               </div>
               <div className="flex items-center gap-3 text-[#525252] text-[14px]">
                 <AccessTime style={{ fontSize: 18, color: '#155dfc' }} />
-                <span>24/7 Emergency Support Available</span>
+                <span>24/7 Emergency Call Support Available</span>
               </div>
             </div>
 
             {/* Newsletter */}
-            <div className="space-y-3">
+            {/* <div className="space-y-3">
               <h4 className="text-[#171717] font-semibold text-[15px]">Subscribe to our newsletter</h4>
               <p className="text-[#525252] text-[13px]">Get the latest updates and offers</p>
               <div className="flex gap-2">
@@ -145,7 +145,7 @@ export default function Footer() {
                   <ArrowForward style={{ fontSize: 20 }} />
                 </button>
               </div>
-            </div>
+            </div> */}
           </div>
 
           {/* Products Column */}

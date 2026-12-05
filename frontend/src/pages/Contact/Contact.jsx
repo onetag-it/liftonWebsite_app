@@ -226,7 +226,7 @@ const ContactPage = () => {
                   </div>
                   
                   <div className="flex justify-between">
-                    <span className="text-gray-600">Emergency Support</span>
+                    <span className="text-gray-600">Emergency Call Support</span>
                     <span className="font-medium text-red-600">24/7 Available</span>
                   </div>
                 </div>
