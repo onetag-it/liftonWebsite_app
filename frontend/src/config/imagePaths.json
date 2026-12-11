@@ -107,6 +107,24 @@
       ]
     },
     {
+      "tag": "images-98976709a1aa-4",
+      "revision": "064ae0e0ee694ceffde3382f841129fc58ec9a5f",
+      "paths": [
+        "ceiling/floralmandalaceiling2.png",
+        "ceiling/floralmandalaceiling4.png",
+        "ceiling/floralmandalaceiling6.png"
+      ]
+    },
+    {
+      "tag": "images-98976709a1aa-5",
+      "revision": "7aefb554f581f97ee74679a04cad3d96c988d6e8",
+      "paths": [
+        "ceiling/floralmandalaceiling.png",
+        "ceiling/floralmandalaceiling3.png",
+        "ceiling/floralmandalaceiling5.png"
+      ]
+    },
+    {
       "tag": "images-b42f19700504-1",
       "revision": "74ac836048bdffed59553539638413a94b30fa73",
       "paths": [

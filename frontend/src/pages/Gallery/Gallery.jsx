@@ -109,6 +109,14 @@ export const doorColorPalettes = {
   },
 };
 
+// Ceiling product photos
+const FloralMandalaCeiling = imageUrl("ceiling/floralmandalaceiling.png");
+const GeometricCloverCeiling = imageUrl("ceiling/floralmandalaceiling2.png");
+const ConcentricRingCeiling = imageUrl("ceiling/floralmandalaceiling3.png");
+const RoyalChandelierCeiling = imageUrl("ceiling/floralmandalaceiling4.png");
+const FourCornerFloralCeiling = imageUrl("ceiling/floralmandalaceiling5.png");
+const SpiralSunburstCeiling = imageUrl("ceiling/floralmandalaceiling6.png");
+
 const fullGlassCabinPhotos = [
   imageUrl("images/cabin/full-glass-1.webp"),
   imageUrl("images/cabin/full-glass-2.webp"),
@@ -705,12 +713,10 @@ export const catalogData = {
       {
         id: 'ceil1',
         category: 'ceilings',
-        title: 'Floral Mandala Backlit Ceiling (Silver & Black)',
+        title: 'Floral Mandala Backlit Ceiling',
         desc: 'Laser-cut circular floral mandala diffuser framed in dark mirror stainless steel with four corner warm-white LED spotlights.',
-        image: 'https://placehold.co/800x600/1e293b/ffffff?text=Floral+Mandala+Ceiling',
-        images: [
-          'https://placehold.co/800x600/1e293b/ffffff?text=Floral+Mandala+Ceiling',
-        ],
+        image: FloralMandalaCeiling,
+        images: [FloralMandalaCeiling],
         type: 'Designer LED Ceiling',
         specs: {
           lighting: 'Central Backlit Mandala + 4 Corner LED Spots',
@@ -727,12 +733,10 @@ export const catalogData = {
       {
         id: 'ceil2',
         category: 'ceilings',
-        title: 'Geometric Clover Cutout Ceiling (Bronze PVD)',
+        title: 'Geometric Clover Cutout Ceiling',
         desc: 'Contemporary four-petal geometric backlit panel finished in rich PVD bronze stainless steel with integrated side ventilation slots and corner spotlights.',
-        image: 'https://placehold.co/800x600/5c3a21/ffffff?text=Geometric+Clover+Bronze',
-        images: [
-          'https://placehold.co/800x600/5c3a21/ffffff?text=Geometric+Clover+Bronze',
-        ],
+        image: GeometricCloverCeiling,
+        images: [GeometricCloverCeiling],
         type: 'Designer LED Ceiling',
         specs: {
           lighting: 'Backlit Clover Diffuser + 4 Corner Spotlights',
@@ -749,12 +753,10 @@ export const catalogData = {
       {
         id: 'ceil3',
         category: 'ceilings',
-        title: 'Concentric Ring Motif Ceiling (Satin Silver)',
+        title: 'Concentric Ring Motif Ceiling',
         desc: 'Sleek satin silver stainless steel ceiling featuring an intricate concentric circular laser-cut pattern and perimeter LED downlights.',
-        image: 'https://placehold.co/800x600/64748b/ffffff?text=Concentric+Ring+Silver',
-        images: [
-          'https://placehold.co/800x600/64748b/ffffff?text=Concentric+Ring+Silver',
-        ],
+        image: ConcentricRingCeiling,
+        images: [ConcentricRingCeiling],
         type: 'Designer LED Ceiling',
         specs: {
           lighting: 'Concentric Backlit Ring + 4 Corner LEDs',
@@ -771,12 +773,10 @@ export const catalogData = {
       {
         id: 'ceil4',
         category: 'ceilings',
-        title: 'Royal Chandelier Mandala Ceiling (Gold Mirror)',
+        title: 'Royal Chandelier Mandala Ceiling',
         desc: 'Opulent gold mirror stainless steel ceiling adorned with an intricate royal chandelier-style backlit motif and multi-point warm LED spotlights.',
-        image: 'https://placehold.co/800x600/b48a28/ffffff?text=Royal+Chandelier+Gold',
-        images: [
-          'https://placehold.co/800x600/b48a28/ffffff?text=Royal+Chandelier+Gold',
-        ],
+        image: RoyalChandelierCeiling,
+        images: [RoyalChandelierCeiling],
         type: 'Luxury Gold Ceiling',
         specs: {
           lighting: 'Ornate Backlit Mandala + 8 Perimeter LED Spots',
@@ -793,12 +793,10 @@ export const catalogData = {
       {
         id: 'ceil5',
         category: 'ceilings',
-        title: 'Four-Corner Floral Frame Ceiling (Hairline SS)',
+        title: 'Four-Corner Floral Frame Ceiling',
         desc: 'Minimalist brushed stainless steel false ceiling featuring symmetrical corner floral acrylic light cutouts and four recessed LED spotlights.',
-        image: 'https://placehold.co/800x600/475569/ffffff?text=Four-Corner+Floral+SS',
-        images: [
-          'https://placehold.co/800x600/475569/ffffff?text=Four-Corner+Floral+SS',
-        ],
+        image: FourCornerFloralCeiling,
+        images: [FourCornerFloralCeiling],
         type: 'Designer LED Ceiling',
         specs: {
           lighting: '4 Symmetrical Corner Motifs + 4 LED Downlights',
@@ -815,12 +813,10 @@ export const catalogData = {
       {
         id: 'ceil6',
         category: 'ceilings',
-        title: 'Spiral Sunburst Laser-Cut Ceiling (Gold Finish)',
+        title: 'Spiral Sunburst Laser-Cut Ceiling',
         desc: 'Dynamic spiral sunburst laser-cut ceiling finished in warm PVD gold with a central circular medallion and four corner LED spotlights.',
-        image: 'https://placehold.co/800x600/9a701e/ffffff?text=Spiral+Sunburst+Gold',
-        images: [
-          'https://placehold.co/800x600/9a701e/ffffff?text=Spiral+Sunburst+Gold',
-        ],
+        image: SpiralSunburstCeiling,
+        images: [SpiralSunburstCeiling],
         type: 'Luxury Gold Ceiling',
         specs: {
           lighting: 'Backlit Spiral Sunburst + 4 Corner Spotlights',
@@ -1223,7 +1219,7 @@ const ProductCard = ({ product, onOpen }) => {
               loading="lazy"
               src={cardImages[cardImageIndex]}
               alt={product.title}
-              className={product.containImages
+              className={product.containImages || product.category === "ceilings"
                 ? "h-full w-full object-contain p-2 motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.03]"
                 : "w-full h-full object-cover transition-all duration-500 group-hover:scale-105"}
             />
