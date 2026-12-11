@@ -57,7 +57,11 @@ const ContactPage = () => {
     setSubmitStatus(null);
 
     try {
-      const apiBase = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000';
+      const apiBase = import.meta.env.VITE_API_BASE_URL ||
+        (import.meta.env.DEV ? 'http://localhost:8000' : '');
+      if (!apiBase) {
+        throw new Error('Online inquiries are currently unavailable. Please contact us by phone or email.');
+      }
       const response = await fetch(apiBase.replace(/\/$/, '') + '/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },

@@ -2,7 +2,8 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
+  base: mode === 'production' ? '/liftonWebsite_app/' : '/',
   plugins: [react(), tailwindcss()],
 
   optimizeDeps: {
@@ -16,4 +17,4 @@ export default defineConfig({
       'coliseum-uranium-oat.ngrok-free.dev',
     ],
   },
-})
+}))

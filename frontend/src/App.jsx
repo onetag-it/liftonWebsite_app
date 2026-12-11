@@ -1,6 +1,7 @@
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import { useEffect } from 'react';
+import { pagePaths } from './routes.js';
 
 // Components
 import Navbar from './components/common/navbar';
@@ -41,7 +42,7 @@ const ScrollToTop = () => {
 
 function App() {
   return (
-    <Router>
+    <Router basename={import.meta.env.BASE_URL}>
       <ScrollToTop /> 
       
       <Navbar />
@@ -50,15 +51,15 @@ function App() {
 
       <main className="app-content">
         <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/portfolio" element={<ProjectGallery />} />
-          <Route path="/gallery" element={<Gallery />} />
-          <Route path="/services" element={<Services />} />
-          <Route path="/products" element={<Products />} />
-          <Route path="/updates" element={<Updates />} />
-          <Route path="/contact" element={<Contact />} />
-          <Route path="/careers" element={<Career />} />
+          <Route path={pagePaths.home} element={<HomePage />} />
+          <Route path={pagePaths.about} element={<About />} />
+          <Route path={pagePaths.portfolio} element={<ProjectGallery />} />
+          <Route path={pagePaths.gallery} element={<Gallery />} />
+          <Route path={pagePaths.services} element={<Services />} />
+          <Route path={pagePaths.products} element={<Products />} />
+          <Route path={pagePaths.updates} element={<Updates />} />
+          <Route path={pagePaths.contact} element={<Contact />} />
+          <Route path={pagePaths.careers} element={<Career />} />
           
           {/* Fallback for 404 - Optional */}
           <Route path="*" element={<HomePage />} />
