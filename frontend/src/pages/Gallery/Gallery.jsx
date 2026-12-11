@@ -65,7 +65,6 @@ const getCabinImages = (keywords) => cabinPaths
   .filter((path) => keywords.some((keyword) => path.split('/').at(-1).toLowerCase().includes(keyword)))
   .map(imageUrl);
 
-const glassCabinImages = getCabinImages(['glass']);
 const ssCabinImages = getCabinImages(['ss cabin', 'ss_cabin', 'stainless']);
 
 // --- DOOR COLOR PALETTE DATA (14 SS & 14 MS DUMMY SHADES) ---
@@ -109,6 +108,32 @@ export const doorColorPalettes = {
     ],
   },
 };
+
+const fullGlassCabinPhotos = [
+  imageUrl("images/cabin/full-glass-1.webp"),
+  imageUrl("images/cabin/full-glass-2.webp"),
+];
+const twoSideCabinPhotos = [
+  imageUrl("images/cabin/two-side-cabin-1.webp"),
+  imageUrl("images/cabin/two-side-cabin-2.webp"),
+];
+const oneSideCabinPhotos = [
+  imageUrl("images/cabin/one-side-glass-1.webp"),
+];
+const roseGoldCabinPhotos = [
+  imageUrl("images/cabin/ss-rose-gold-1.webp"),
+];
+const blackCabinPhotos = [
+  imageUrl("images/cabin/ss-black-finish-1.webp"),
+  imageUrl("images/cabin/ss-black-finish-2.webp"),
+];
+const bronzeCabinPhotos = [
+  imageUrl("images/cabin/ss-bronze-finish-1.webp"),
+];
+const tftPanelPhotos = [
+  imageUrl("images/controls/tft-touch-1.webp"),
+  imageUrl("images/controls/tft-touch-2.webp"),
+];
 
 // --- COMPREHENSIVE CATALOG & PRODUCT DATA ---
 export const catalogData = {
@@ -320,13 +345,9 @@ export const catalogData = {
         category: 'cabins',
         title: 'Full Glass Cabin',
         desc: 'Experience luxury and elegance with full glass elevator cabins, offering panoramic visibility, a spacious feel and a modern architectural appearance. Ideal for premium residential and commercial buildings.',
-        image: glassCabinImages[0] || 'https://placehold.co/800x600/0f172a/38bdf8?text=Full+Glass+Cabin',
-        images: glassCabinImages.length
-          ? glassCabinImages
-          : [
-              'https://placehold.co/800x600/0f172a/38bdf8?text=Full+Glass+Cabin+1',
-              'https://placehold.co/800x600/1e293b/38bdf8?text=Full+Glass+Cabin+2',
-            ],
+        image: fullGlassCabinPhotos[0],
+        images: fullGlassCabinPhotos,
+        containImages: true,
         type: 'Panoramic Glass Cabin',
         specs: {
           glass: 'Multi-Layer Toughened / Laminated Safety Glass',
@@ -347,13 +368,9 @@ export const catalogData = {
         category: 'cabins',
         title: 'Two-Side Glass Cabin',
         desc: 'Designed with glass panels on two sides, these cabins provide enhanced visibility, natural light and a stylish contemporary look while maintaining a premium interior finish.',
-        image: glassCabinImages[1] || 'https://placehold.co/800x600/1e293b/7dd3fc?text=Two-Side+Glass+Cabin',
-        images: glassCabinImages.length
-          ? glassCabinImages
-          : [
-              'https://placehold.co/800x600/1e293b/7dd3fc?text=Two-Side+Glass+Cabin+1',
-              'https://placehold.co/800x600/334155/7dd3fc?text=Two-Side+Glass+Cabin+2',
-            ],
+        image: twoSideCabinPhotos[0],
+        images: twoSideCabinPhotos,
+        containImages: true,
         type: 'Semi-Panoramic Cabin',
         specs: {
           configuration: '2-Side Toughened Glass + 2-Side SS / Designer Panels',
@@ -373,13 +390,9 @@ export const catalogData = {
         category: 'cabins',
         title: 'One-Side Glass Cabin',
         desc: "A perfect combination of elegance and functionality, featuring a glass panel on one side to create an open appearance and enhance the cabin's visual appeal.",
-        image: glassCabinImages[2] || 'https://placehold.co/800x600/334155/bae6fd?text=One-Side+Glass+Cabin',
-        images: glassCabinImages.length
-          ? glassCabinImages
-          : [
-              'https://placehold.co/800x600/334155/bae6fd?text=One-Side+Glass+Cabin+1',
-              'https://placehold.co/800x600/475569/bae6fd?text=One-Side+Glass+Cabin+2',
-            ],
+        image: oneSideCabinPhotos[0],
+        images: oneSideCabinPhotos,
+        containImages: true,
         type: 'Observation Cabin',
         specs: {
           configuration: '1-Side Full/Half Glass + 3-Side SS / MS Panels',
@@ -399,13 +412,9 @@ export const catalogData = {
         category: 'cabins',
         title: 'SS Rose Gold Finish',
         desc: 'Add a touch of luxury with premium rose gold stainless steel cabins, featuring an elegant metallic finish that creates a sophisticated and stylish interior.',
-        image: ssCabinImages[0] || 'https://placehold.co/800x600/96525c/ffffff?text=SS+Rose+Gold+Cabin',
-        images: ssCabinImages.length
-          ? ssCabinImages
-          : [
-              'https://placehold.co/800x600/96525c/ffffff?text=SS+Rose+Gold+Cabin+1',
-              'https://placehold.co/800x600/b76e79/ffffff?text=SS+Rose+Gold+Cabin+2',
-            ],
+        image: roseGoldCabinPhotos[0],
+        images: roseGoldCabinPhotos,
+        containImages: true,
         type: 'PVD Stainless Steel Cabin',
         specs: {
           finish: 'PVD Rose Gold (Hairline / Mirror / Etched)',
@@ -425,13 +434,9 @@ export const catalogData = {
         category: 'cabins',
         title: 'SS Black Finish',
         desc: 'Give your elevator a bold and modern appearance with premium black stainless steel cabins, designed for a sleek, luxurious and contemporary look.',
-        image: ssCabinImages[1] || 'https://placehold.co/800x600/18181b/e2e8f0?text=SS+Black+Finish+Cabin',
-        images: ssCabinImages.length
-          ? ssCabinImages
-          : [
-              'https://placehold.co/800x600/18181b/e2e8f0?text=SS+Black+Finish+Cabin+1',
-              'https://placehold.co/800x600/27272a/e2e8f0?text=SS+Black+Finish+Cabin+2',
-            ],
+        image: blackCabinPhotos[0],
+        images: blackCabinPhotos,
+        containImages: true,
         type: 'PVD Stainless Steel Cabin',
         specs: {
           finish: 'PVD Black Titanium (Hairline / Mirror)',
@@ -451,13 +456,9 @@ export const catalogData = {
         category: 'cabins',
         title: 'SS Bronze Finish',
         desc: 'Enhance your elevator interiors with a rich bronze stainless steel finish, offering timeless elegance and a distinctive premium appearance.',
-        image: ssCabinImages[2] || 'https://placehold.co/800x600/5c3a21/fef3c7?text=SS+Bronze+Finish+Cabin',
-        images: ssCabinImages.length
-          ? ssCabinImages
-          : [
-              'https://placehold.co/800x600/5c3a21/fef3c7?text=SS+Bronze+Finish+Cabin+1',
-              'https://placehold.co/800x600/78492a/fef3c7?text=SS+Bronze+Finish+Cabin+2',
-            ],
+        image: bronzeCabinPhotos[0],
+        images: bronzeCabinPhotos,
+        containImages: true,
         type: 'PVD Stainless Steel Cabin',
         specs: {
           finish: 'PVD Antique / Hairline / Mirror Bronze',
@@ -542,11 +543,9 @@ export const catalogData = {
         category: 'control_panels',
         title: 'TFT Touch LOP & COP Panels',
         desc: 'Sleek, full-glass capacitive touch operating panels featuring high-resolution color TFT displays, custom floor naming, builder logos, and responsive touch registration for luxury residential and corporate buildings.',
-        image: 'https://placehold.co/800x600/0f172a/60a5fa?text=TFT+Touch+LOP+%26+COP',
-        images: [
-          'https://placehold.co/800x600/0f172a/60a5fa?text=TFT+Touch+COP+Panel',
-          'https://placehold.co/800x600/1e293b/60a5fa?text=TFT+Touch+LOP+Panel',
-        ],
+        image: tftPanelPhotos[0],
+        images: tftPanelPhotos,
+        containImages: true,
         type: 'TFT Touch Panel',
         specs: {
           interface: 'Capacitive Touch + Full-Color TFT Display',
@@ -1224,7 +1223,9 @@ const ProductCard = ({ product, onOpen }) => {
               loading="lazy"
               src={cardImages[cardImageIndex]}
               alt={product.title}
-              className="w-full h-full object-cover transition-all duration-500 group-hover:scale-105"
+              className={product.containImages
+                ? "h-full w-full object-contain p-2 motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.03]"
+                : "w-full h-full object-cover transition-all duration-500 group-hover:scale-105"}
             />
           )}
 

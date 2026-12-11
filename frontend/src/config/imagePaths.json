@@ -1,5 +1,5 @@
 {
-  "sourceRevision": "be97dd5c9c069fc1da5157867ba74fee7d88f177",
+  "sourceRevision": "b42f197005041522a099dc31582768c3d71b27f0",
   "snapshots": [
     {
       "tag": "images-be97dd5c9c06-1",
@@ -104,6 +104,35 @@
         "images/home_image.jpeg",
         "logos/Deserve the trust .svg",
         "logos/Logo.svg"
+      ]
+    },
+    {
+      "tag": "images-b42f19700504-1",
+      "revision": "74ac836048bdffed59553539638413a94b30fa73",
+      "paths": [
+        "images/cabin/two-side-cabin-1.webp"
+      ]
+    },
+    {
+      "tag": "images-b42f19700504-2",
+      "revision": "549248c9672155ceafb5a5477fc9bbcc60640edd",
+      "paths": [
+        "images/cabin/full-glass-1.webp"
+      ]
+    },
+    {
+      "tag": "images-b42f19700504-5",
+      "revision": "7ae72f0e0a220b7787c7594047d48f574e74de25",
+      "paths": [
+        "images/cabin/full-glass-2.webp",
+        "images/cabin/one-side-glass-1.webp",
+        "images/cabin/ss-black-finish-1.webp",
+        "images/cabin/ss-black-finish-2.webp",
+        "images/cabin/ss-bronze-finish-1.webp",
+        "images/cabin/ss-rose-gold-1.webp",
+        "images/cabin/two-side-cabin-2.webp",
+        "images/controls/tft-touch-1.webp",
+        "images/controls/tft-touch-2.webp"
       ]
     }
   ]
