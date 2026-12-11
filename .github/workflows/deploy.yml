@@ -2,7 +2,7 @@ name: Deploy Lifton to GitHub Pages
 
 on:
   push:
-    branches: [gajju]
+    branches: [main]
 
 permissions:
   contents: read
