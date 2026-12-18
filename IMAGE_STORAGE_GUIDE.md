@@ -1,6 +1,6 @@
 # Website image storage
 
-Lifton?s Vite frontend loads its images over HTTPS from `onetag-it/liftonWebsite_data`. The data repository?s `main` branch contains the complete image library and the existing brochure. The frontend uses four smaller Git snapshots from the same repository to stay within jsDelivr?s package size limit.
+Lifton?s Vite frontend loads its images over HTTPS from `onetag-it/liftonWebsite_data`. The data repository?s `main` branch contains the complete image library and the existing brochure. The frontend uses versioned Git snapshots from the same repository to stay within jsDelivr?s package size limit.
 
 ## Add or replace an image
 
@@ -24,7 +24,7 @@ Pass a path relative to the data repository?s `images/` folder. Use the original
 import { handleImageError, imageUrl } from '../config/images';
 
 <img
-  src={imageUrl('Product/Car Lift 2.png')}
+  src={imageUrl('Product/Car Lift 2.webp')}
   alt="Lifton car lift"
   loading="lazy"
   onError={handleImageError}
@@ -35,7 +35,7 @@ Use eager loading for important banners and above-the-fold images. Keep the exis
 
 ## CDN URLs and caching
 
-The URL pattern is `https://cdn.jsdelivr.net/gh/onetag-it/liftonWebsite_data@<snapshot-commit>/images/<encoded-path>`. Find the snapshot for a file in `frontend/src/config/imagePaths.json` or let `imageUrl()` resolve it. For example, the path `Product/Car Lift 2.png` becomes `images/Product/Car%20Lift%202.png` after the repository and commit.
+The URL pattern is `https://cdn.jsdelivr.net/gh/onetag-it/liftonWebsite_data@<snapshot-commit>/images/<encoded-path>`. Find the snapshot for a file in `frontend/src/config/imagePaths.json` or let `imageUrl()` resolve it. For example, the path `Product/Car Lift 2.webp` becomes `images/Product/Car%20Lift%202.webp` after the repository and commit.
 
 When a file changes, publish snapshots from the updated `main` commit and redeploy with the new manifest. A new snapshot commit gives the updated bytes a fresh URL. Earlier deployments can keep using their original snapshots. Keep published tags in the data repository while deployments reference them.
 

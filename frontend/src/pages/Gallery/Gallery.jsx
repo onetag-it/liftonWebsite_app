@@ -13,21 +13,21 @@ const Hero = imageUrl("images/Cover_background/Cover_background1.jpg");
 const homeImg = imageUrl("Product/Home.jpeg");
 
 // 1. Fire Rated Doors
-const FireDoor = imageUrl("images/Doors/Fire Door.png");
-const FireDoor1 = imageUrl("images/Doors/Fire Door 1.png");
-const FireDoor2 = imageUrl("images/Doors/Fire Door 2.png");
+const FireDoor = imageUrl("images/Doors/Fire Door.webp");
+const FireDoor1 = imageUrl("images/Doors/Fire Door 1.webp");
+const FireDoor2 = imageUrl("images/Doors/Fire Door 2.webp");
 const FireDoor3 = imageUrl("images/Doors/Fire Door 3.jpg");
 const FireDoor4 = imageUrl("images/Doors/Fire Door 4.jpg");
-const FireDoor5 = imageUrl("images/Doors/Fire Door 5.png");
+const FireDoor5 = imageUrl("images/Doors/Fire Door 5.webp");
 
 // 2. Small Vision Doors
-const SmallVisionDoor = imageUrl("images/Doors/Small Vision Door.png");
+const SmallVisionDoor = imageUrl("images/Doors/Small Vision Door.webp");
 const SmallVisionDoor1 = imageUrl("images/Doors/Small Vision Door 1.JPG");
 const SmallVisionDoor2 = imageUrl("images/Doors/Small Vision Door 2.jpg");
 const SmallVisionDoor4 = imageUrl("images/Doors/Small Vision Door 4.jpg");
 const SmallVisionDoor6 = imageUrl("images/Doors/Small Vision Door 6.jpg");
-const SmallVisionDoor7 = imageUrl("images/Doors/Small Vision Door 7.png");
-const SmallVisionDoor8 = imageUrl("images/Doors/Small Vision Door 8.png");
+const SmallVisionDoor7 = imageUrl("images/Doors/Small Vision Door 7.webp");
+const SmallVisionDoor8 = imageUrl("images/Doors/Small Vision Door 8.webp");
 const SmallVisionDoor9 = imageUrl("images/Doors/Small Vision Door 9.JPG");
 
 // 3. Large Vision Doors
@@ -37,28 +37,28 @@ const LargeVisionDoor3 = imageUrl("images/Doors/SS  Large vision Door (3).jpg");
 const LargeVisionDoor4 = imageUrl("images/Doors/SS  Large vision Door (4).JPG");
 
 // 4. Half Vision Glass Door
-const HalfVisionDoor = imageUrl("images/Doors/SS. Half Vision Glass Door.png");
+const HalfVisionDoor = imageUrl("images/Doors/SS. Half Vision Glass Door.webp");
 
 // 5. Big Vision Glass Doors
-const BigVisionDoor = imageUrl("images/Doors/SS Framed Big Vision Glass Door.png");
-const BigVisionDoor1 = imageUrl("images/Doors/SS Framed Big Vision glass Door 1.png");
-const BigVisionDoor2 = imageUrl("images/Doors/SS Framed Big vIsion Glass Doors 2.png");
-const BigVisionDoorDot = imageUrl("images/Doors/SS. Framed Big Vision Glass Door.png");
-const CommercialLiftDoor = imageUrl("images/Doors/COMMERCIAL LIFT.png");
-const HydHomeLiftDoor = imageUrl("images/Doors/HYD HOME LIFT.png");
-const HydHomeLiftDoor3 = imageUrl("images/Doors/HYD HOME LIFT 3.png");
-const PassengerLiftDoor = imageUrl("images/Doors/PASSENGER LIFT.png");
+const BigVisionDoor = imageUrl("images/Doors/SS Framed Big Vision Glass Door.webp");
+const BigVisionDoor1 = imageUrl("images/Doors/SS Framed Big Vision glass Door 1.webp");
+const BigVisionDoor2 = imageUrl("images/Doors/SS Framed Big vIsion Glass Doors 2.webp");
+const BigVisionDoorDot = imageUrl("images/Doors/SS. Framed Big Vision Glass Door.webp");
+const CommercialLiftDoor = imageUrl("images/Doors/COMMERCIAL LIFT.webp");
+const HydHomeLiftDoor = imageUrl("images/Doors/HYD HOME LIFT.webp");
+const HydHomeLiftDoor3 = imageUrl("images/Doors/HYD HOME LIFT 3.webp");
+const PassengerLiftDoor = imageUrl("images/Doors/PASSENGER LIFT.webp");
 
 // MS Cabins
-const MSCabin1 = imageUrl("images/cabin/Ms cabin 1.png");
-const MSCabin2 = imageUrl("images/cabin/Ms cabin 2.png");
-const MSCabin3 = imageUrl("images/cabin/Ms cabin 3.png");
-const MSCabin4 = imageUrl("images/cabin/Ms cabin 4.png");
-const MSCabin5 = imageUrl("images/cabin/Ms cabin 5.png");
-const MSCabin6 = imageUrl("images/cabin/Ms cabin 6.png");
-const MSCabin7 = imageUrl("images/cabin/Ms cabin 7.png");
-const MSCabin8 = imageUrl("images/cabin/Ms cabin 8.png");
-const MSCabin9 = imageUrl("images/cabin/Ms cabin 9.png");
+const MSCabin1 = imageUrl("images/cabin/Ms cabin 1.webp");
+const MSCabin2 = imageUrl("images/cabin/Ms cabin 2.webp");
+const MSCabin3 = imageUrl("images/cabin/Ms cabin 3.webp");
+const MSCabin4 = imageUrl("images/cabin/Ms cabin 4.webp");
+const MSCabin5 = imageUrl("images/cabin/Ms cabin 5.webp");
+const MSCabin6 = imageUrl("images/cabin/Ms cabin 6.webp");
+const MSCabin7 = imageUrl("images/cabin/Ms cabin 7.webp");
+const MSCabin8 = imageUrl("images/cabin/Ms cabin 8.webp");
+const MSCabin9 = imageUrl("images/cabin/Ms cabin 9.webp");
 
 const cabinPaths = imagesIn('images/cabin');
 const getCabinImages = (keywords) => cabinPaths
@@ -110,12 +110,12 @@ export const doorColorPalettes = {
 };
 
 // Ceiling product photos
-const FloralMandalaCeiling = imageUrl("ceiling/floralmandalaceiling.png");
-const GeometricCloverCeiling = imageUrl("ceiling/floralmandalaceiling2.png");
-const ConcentricRingCeiling = imageUrl("ceiling/floralmandalaceiling3.png");
-const RoyalChandelierCeiling = imageUrl("ceiling/floralmandalaceiling4.png");
-const FourCornerFloralCeiling = imageUrl("ceiling/floralmandalaceiling5.png");
-const SpiralSunburstCeiling = imageUrl("ceiling/floralmandalaceiling6.png");
+const FloralMandalaCeiling = imageUrl("ceiling/floralmandalaceiling.webp");
+const GeometricCloverCeiling = imageUrl("ceiling/floralmandalaceiling2.webp");
+const ConcentricRingCeiling = imageUrl("ceiling/floralmandalaceiling3.webp");
+const RoyalChandelierCeiling = imageUrl("ceiling/floralmandalaceiling4.webp");
+const FourCornerFloralCeiling = imageUrl("ceiling/floralmandalaceiling5.webp");
+const SpiralSunburstCeiling = imageUrl("ceiling/floralmandalaceiling6.webp");
 
 const fullGlassCabinPhotos = [
   imageUrl("images/cabin/full-glass-1.webp"),

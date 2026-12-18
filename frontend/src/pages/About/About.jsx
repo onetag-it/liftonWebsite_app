@@ -18,7 +18,7 @@ import 'swiper/css/bundle';
 
 // Import Testimonial Data
 import { testimonials } from '../../components/Data/AboutPageTestimonials';
-const homeImg = imageUrl("images/home_image.jpeg");
+const homeImg = imageUrl("images/home_image.webp");
 
 // ============================================
 // 3D ICON COMPONENT (Modern Isometric Badge)

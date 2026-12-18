@@ -4,7 +4,7 @@ import { ShieldCheck, Palette, HandMetal } from 'lucide-react';
 const door1 = imageUrl("images/Doors/SS  Large vision Door.jpg");
 const door2 = imageUrl("images/Doors/Small Vision Door 1.JPG");
 const door3 = imageUrl("images/Doors/Small Vision Door 2.jpg");
-const door4 = imageUrl("images/Doors/Fire Door 2.png");
+const door4 = imageUrl("images/Doors/Fire Door 2.webp");
 const handrail1 = imageUrl("images/Handler/handler1.jpg");
 const handrail2 = imageUrl("images/Handler/handler2.webp");
 
