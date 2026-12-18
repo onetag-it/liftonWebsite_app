@@ -1,11 +1,11 @@
 import { imageUrl } from "../../config/images";
-const HomeElevator = imageUrl("Product/Home Lift.png");
-const MRL = imageUrl("Product/MRL_LIFT.png");
-const MR = imageUrl("Product/machine_room.png");
-const Panoramic = imageUrl("Product/PANOROMIC.png");
-const Hospital = imageUrl("Product/hospital lift 1.png");
-const Car = imageUrl("Product/Car Lift 2.png");
-const Escalator = imageUrl("Product/Escalator.png");
+const HomeElevator = imageUrl("Product/Home Lift.webp");
+const MRL = imageUrl("Product/MRL_LIFT.webp");
+const MR = imageUrl("Product/machine_room.webp");
+const Panoramic = imageUrl("Product/PANOROMIC.webp");
+const Hospital = imageUrl("Product/hospital lift 1.webp");
+const Car = imageUrl("Product/Car Lift 2.webp");
+const Escalator = imageUrl("Product/Escalator.webp");
 const homeImg = imageUrl("Product/Home.jpeg");
 const passengerImg = imageUrl("Product/passenger.jpeg");
 
