@@ -119,16 +119,16 @@ const About = () => {
   };
 
   const solutions = [
-    "Passenger Elevators",
-    "Home Elevators",
-    "MRL Elevators",
-    "Hospital Elevators",
-    "Panoramic & Glass Elevators",
-    "Hydraulic Elevators",
-    "Car Elevators",
-    "Dumbwaiters",
-    "Elevator Modernization & Upgradation",
-    "Annual Maintenance Contracts (AMC)"
+    { label: "Passenger Elevators", to: "/products#machine-room-elevator" },
+    { label: "Home Elevators", to: "/products#home-elevator" },
+    { label: "MRL Elevators", to: "/products#machine-room-less-mrl-elevator" },
+    { label: "Hospital Elevators", to: "/products#hospital-elevators" },
+    { label: "Panoramic & Glass Elevators", to: "/products#panoramic-elevator" },
+    { label: "Hydraulic Elevators", to: "/products?subcategory=Hydraulic%20Elevator#home-elevator" },
+    { label: "Car Elevators", to: "/products#car-elevator" },
+    { label: "Dumbwaiters", to: "/products#dumbwaiter-elevators" },
+    { label: "Elevator Modernization & Upgradation", to: "/services?category=upgradation#services" },
+    { label: "Annual Maintenance Contracts (AMC)", to: "/services?category=amc#services" }
   ];
 
   // Smart Tech with individual icons and unique 3D colors
@@ -276,8 +276,8 @@ const About = () => {
       <section className="py-16 bg-white border-y border-slate-100 overflow-hidden">
         <div className="container mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-8">
           {[
-            { label: "Installations", value: 2500, suffix: "+" },
-            { label: "Cities Reached", value: 45, suffix: "+" },
+            { label: "Installations", value: 2454, suffix: "+" },
+            { label: "Cities Reached", value: 21, suffix: "+" },
             { label: "Safety Tests", value: 100, suffix: "%" },
             { label: "Support Hours", value: 24, suffix: "/7" },
           ].map((stat, i) => (
@@ -459,14 +459,19 @@ const About = () => {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-            {solutions.map((item, idx) => (
+            {solutions.map((item) => (
               <motion.div
-                key={idx}
+                key={item.label}
                 whileHover={{ scale: 1.02, y: -2 }}
-                className="bg-[#F9F9FF] p-6 rounded-2xl border border-slate-100 flex items-center justify-between group cursor-pointer hover:bg-[#0A1D56] hover:text-white transition-all shadow-sm"
+                className="bg-[#F9F9FF] p-6 rounded-2xl border border-slate-100 group hover:bg-[#0A1D56] hover:text-white transition-all shadow-sm"
               >
-                <span className="font-semibold text-sm transition-colors">{item}</span>
-                <ArrowUpRight size={18} className="text-slate-400 group-hover:text-blue-400 transition-colors shrink-0 ml-2" />
+                <Link
+                  to={item.to}
+                  className="flex items-center justify-between gap-2 font-semibold text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600"
+                >
+                  <span className="transition-colors">{item.label}</span>
+                  <ArrowUpRight size={18} className="text-slate-400 group-hover:text-blue-400 transition-colors shrink-0" />
+                </Link>
               </motion.div>
             ))}
           </div>

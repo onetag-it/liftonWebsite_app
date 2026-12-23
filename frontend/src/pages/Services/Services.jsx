@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   Shield,
@@ -111,7 +111,21 @@ const ThreeDIconBadge = ({
 };
 
 const ServicesPage = () => {
-  const [activeCategory, setActiveCategory] = useState('all');
+  const requestedCategory = new URLSearchParams(window.location.search).get('category');
+  const [activeCategory, setActiveCategory] = useState(() =>
+    ['amc', 'upgradation'].includes(requestedCategory) ? requestedCategory : 'all'
+  );
+
+  useEffect(() => {
+    const targetId = decodeURIComponent(window.location.hash.slice(1));
+    if (!targetId) return undefined;
+
+    const timeoutId = window.setTimeout(() => {
+      document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 0);
+
+    return () => window.clearTimeout(timeoutId);
+  }, []);
 
   const scrollDown = () => {
     window.scrollBy({
@@ -171,7 +185,7 @@ const ServicesPage = () => {
       ],
       options: [
         {
-          title: 'Basic AMC',
+          title: 'Basic AMC - Normal AMC',
           description:
             'Routine preventive maintenance and breakdown support.'
         },

@@ -147,7 +147,7 @@ const tftPanelPhotos = [
 export const catalogData = {
   doors: {
     id: 'doors',
-    title: "Types of Doors (SS & MS)",
+    title: "Types of Doors",
     subtitle: "Our Elevator Doors are designed to provide maximum safety, smooth operation, and long-lasting performance while enhancing the overall appearance of the elevator system. Manufactured using high-quality materials and advanced technology, these doors ensure reliable opening and closing with minimal noise and vibration. Available in a variety of finishes and designs, our elevator doors are suitable for residential, commercial, hospital, and industrial applications.",
     items: [
       {

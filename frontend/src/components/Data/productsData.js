@@ -15,7 +15,7 @@ const productsData = [
     name: "Home Elevator",
     line: "Residential / Home",
     desc: "A Home Elevator is a compact, stylish, and convenient vertical transportation solution designed to improve comfort, accessibility, and mobility within residential spaces. Home elevators provide safe and smooth movement between floors, making daily living easier for elderly family members, children, and individuals with mobility challenges.\n\nModern home elevators are designed with elegant interiors, space-efficient structures, and advanced safety features to seamlessly blend with contemporary home architecture. They operate quietly, consume minimal power, and require low maintenance, making them a practical and luxurious addition to villas, duplex homes, bungalows, and private residences.",
-    cap: "2 to 8 Passengers (250 kg to 630 kg)",
+    cap: "4 to 8 Passengers (272 kg to 544 kg)",
     spd: "0.30 m/s to 1.0 m/s",
     feats: [
       "Compact & space-efficient structure",
@@ -38,7 +38,7 @@ const productsData = [
     subCategories: [
       {
         name: "Hydraulic Elevator",
-        cap: "2 to 6 Passengers (250 kg to 450 kg)",
+        cap: "4 to 8 Passengers (272 kg to 544 kg)",
         spd: "0.30 m/s to 0.60 m/s",
         desc: "A Hydraulic Elevator is a powerful and reliable lifting solution that operates using a hydraulic system to move the elevator cab smoothly and efficiently. Known for their durability and strong load-carrying capacity, hydraulic elevators are ideal for low- to mid-rise buildings, residential complexes, commercial spaces, hospitals, warehouses, and industrial applications.\n\nThese elevators provide smooth and quiet operation, require minimal structural modifications, and offer excellent performance for heavy-duty usage. Hydraulic elevators are also valued for their safety, cost-effectiveness, and easy maintenance, making them a practical choice for both passenger and freight transportation.",
         feats: [
@@ -58,7 +58,7 @@ const productsData = [
       },
       {
         name: "MRL Cantilever Elevator",
-        cap: "3 to 6 Passengers (300 kg to 450 kg)",
+        cap: "4 to 8 Passengers (272 kg to 544 kg)",
         spd: "0.40 m/s to 1.0 m/s",
         desc: "An MRL Cantilever Elevator is an advanced space-saving elevator solution designed with a cantilever structure and Machine Room Less (MRL) technology. These elevators operate without a separate machine room, making them ideal for buildings with limited space or architectural constraints. The cantilever design allows installation without conventional support walls on all sides, offering greater flexibility and modern aesthetics.\n\nMRL cantilever elevators provide smooth, quiet, and energy-efficient performance while maintaining high safety and reliability standards. They are commonly used in residential buildings, villas, commercial spaces, showrooms, and luxury properties where both functionality and elegant design are important.",
         feats: [
@@ -79,7 +79,7 @@ const productsData = [
       },
       {
         name: "Mini Machine Room Elevator",
-        cap: "4 to 8 Passengers (320 kg to 630 kg)",
+       cap: "4 to 8 Passengers (272 kg to 544 kg)",
         spd: "0.50 m/s to 1.5 m/s",
         desc: "A Mini Machine Room Elevator is a modern elevator solution designed with a compact machine room that requires significantly less space compared to conventional elevator systems. Combining the benefits of traditional machine room elevators with space-efficient technology, these elevators offer reliable performance, easy maintenance access, and optimized building space utilization.\n\nMini machine room elevators are ideal for residential, commercial, and mid-rise buildings where space efficiency, smooth operation, and cost-effective installation are essential. They deliver quiet performance, energy efficiency, and advanced safety features while maintaining high operational reliability.",
         feats: [
@@ -223,7 +223,7 @@ const productsData = [
     name: "Hospital Elevators",
     line: "Medical / Healthcare",
     desc: "Specially designed bed and stretcher elevators engineered for the rapid, safe, and jerk-free transportation of patients, stretchers, wheelchairs, and critical medical equipment in healthcare institutions, nursing homes, and multi-specialty hospitals.",
-    cap: "13 Passengers to 26 Passengers (1000 kg to 2000 kg)",
+    cap: "13 Passengers to 26 Passengers (884 kg  to 1768 kg )",
     spd: "0.65 m/s to 1.75 m/s",
     feats: [
       "Deep cabin dimensions accommodating ICU beds & stretchers",

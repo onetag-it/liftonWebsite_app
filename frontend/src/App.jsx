@@ -14,7 +14,7 @@ import ProjectGallery from './pages/ProjectGallery/ProjectGallery';
 import Gallery from './pages/Gallery/Gallery';
 import Services from './pages/Services/Services';
 import Contact from './pages/Contact/Contact';
-import Updates from './pages/Updates/Updates';
+// import Updates from './pages/Updates/Updates';
 import Products from './pages/Products/Products';
 import Career from './components/Career/career';
 
@@ -55,9 +55,9 @@ function App() {
           <Route path={pagePaths.about} element={<About />} />
           <Route path={pagePaths.portfolio} element={<ProjectGallery />} />
           <Route path={pagePaths.gallery} element={<Gallery />} />
-          <Route path={pagePaths.services} element={<Services />} />
+          <Route path={pagePaths.services} element={<Services />} />  
           <Route path={pagePaths.products} element={<Products />} />
-          <Route path={pagePaths.updates} element={<Updates />} />
+          {/* <Route path={pagePaths.updates} element={<Updates />} /> */}
           <Route path={pagePaths.contact} element={<Contact />} />
           <Route path={pagePaths.careers} element={<Career />} />
           

@@ -33,6 +33,13 @@ const WhyChooseUsSectionData = [
     iconName: "Palette",
     accentColor: "#ec4899",
     bgColor: "rgba(236, 72, 153, 0.1)"
+  },
+  {
+    title: "Commitment to Safety & IS 17900 Standards",
+    description: "At LIFTON ELEVATORS, safety, quality and reliability are our top priorities. We are committed to adopting the latest applicable Bureau of Indian Standards (BIS) requirements, including IS 17900, for lift design, safety and performance. Our focus is on delivering elevators designed with attention to passenger safety, engineering quality and dependable operation",
+    iconName: "Palette",  
+  accentColor: "#facc15",
+  bgColor: "rgba(250, 204, 21, 0.1)"
   }
 ];
 

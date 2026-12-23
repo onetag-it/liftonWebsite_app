@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   Phone,
   Mail,
@@ -19,17 +19,34 @@ const initialForm = {
   phone: '',
   address: '',
   message: '',
+  website: '',
   serviceInterest: []
 };
 
+const submitCooldownSeconds = 30;
+
 const ContactPage = () => {
   const [formData, setFormData] = useState(initialForm);
-
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [cooldownSeconds, setCooldownSeconds] = useState(0);
   const [submitStatus, setSubmitStatus] = useState(null);
+  const submitLock = useRef(false);
+
+  useEffect(() => {
+    if (!cooldownSeconds) return undefined;
+
+    const timerId = window.setTimeout(() => {
+      setCooldownSeconds((seconds) => Math.max(0, seconds - 1));
+    }, 1000);
+
+    return () => window.clearTimeout(timerId);
+  }, [cooldownSeconds]);
 
   const handleInputChange = (e) => {
-    const { name, value } = e.target;
+    const { name } = e.target;
+    const value = name === 'phone'
+      ? e.target.value.replace(/\D/g, '').slice(0, 10)
+      : e.target.value;
     setFormData(prev => ({
       ...prev,
       [name]: value
@@ -48,17 +65,20 @@ const ContactPage = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
+    if (submitLock.current || cooldownSeconds > 0) return;
+
     if (formData.serviceInterest.length === 0) {
       alert("Please select at least one service");
       return;
     }
 
+    submitLock.current = true;
     setIsSubmitting(true);
     setSubmitStatus(null);
 
     try {
       const apiBase = import.meta.env.VITE_API_BASE_URL ||
-        (import.meta.env.DEV ? 'http://localhost:8000' : '');
+        (import.meta.env.DEV ? `${window.location.protocol}//${window.location.hostname}:8000` : '');
       if (!apiBase) {
         throw new Error('Online inquiries are currently unavailable. Please contact us by phone or email.');
       }
@@ -74,9 +94,11 @@ const ContactPage = () => {
 
       setSubmitStatus({ success: true, message: data.message });
       setFormData(initialForm);
+      setCooldownSeconds(submitCooldownSeconds);
     } catch (error) {
       setSubmitStatus({ success: false, message: error.message });
     } finally {
+      submitLock.current = false;
       setIsSubmitting(false);
     }
   };
@@ -124,8 +146,8 @@ const ContactPage = () => {
             <h2 className="text-2xl font-bold">Get in Touch</h2>
 
             {/* PHONE */}
-            <div className="flex gap-4 p-5 border rounded-xl">
-              <Phone className="text-sky-500" />
+            <div className="flex gap-4 p-5 border border-gray-300 rounded-xl">
+              <Phone className="text-[#155dfc]" />
               <div>
                 <p className="font-semibold">Call Us</p>
                 <a href="tel:9822922485" className="block text-sm text-gray-600">+91 9822922485</a>
@@ -134,8 +156,8 @@ const ContactPage = () => {
             </div>
 
             {/* EMAIL */}
-            <div className="flex gap-4 p-5 border rounded-xl">
-              <Mail className="text-sky-500" />
+            <div className="flex gap-4 p-5 border border-gray-300 rounded-xl">
+              <Mail className="text-[#155dfc]" />
               <div>
                 <p className="font-semibold">Email</p>
                 <a href="mailto:liftonelevators@gmail.com" className="text-sm text-gray-600">
@@ -145,8 +167,8 @@ const ContactPage = () => {
             </div>
 
             {/* WEBSITE */}
-            <div className="flex gap-4 p-5 border rounded-xl">
-              <Globe className="text-sky-500" />
+            <div className="flex gap-4 p-5 border border-gray-300 rounded-xl">
+              <Globe className="text-[#155dfc]" />
               <div>
                 <p className="font-semibold">Website</p>
                 <a href="https://www.liftonelevators.in" target="_blank" className="text-sm text-gray-600">
@@ -156,8 +178,8 @@ const ContactPage = () => {
             </div>
 
             {/* ADDRESS */}
-            <div className="flex gap-4 p-5 border rounded-xl">
-              <MapPin className="text-sky-500" />
+            <div className="flex gap-4 p-5 border border-gray-300 rounded-xl">
+              <MapPin className="text-[#155dfc]" />
               <div>
                 <p className="font-semibold">Office Address</p>
                 <p className="text-sm text-gray-600">
@@ -167,8 +189,8 @@ const ContactPage = () => {
               </div>
             </div>
 
-            <div className="flex gap-4 p-5 border rounded-xl">
-              <Clock className="text-sky-500" />
+            <div className="flex gap-4 p-5 border border-gray-300 rounded-xl">
+              <Clock className="text-[#155dfc]" />
               <div>
                 <p className="font-semibold">Technical Consultation Hours</p>
                 <p className="text-sm text-gray-600">Monday - Saturday, 10:00 AM - 7:00 PM</p>
@@ -179,7 +201,7 @@ const ContactPage = () => {
           {/* FORM */}
           <form
             onSubmit={handleSubmit}
-            className="bg-white p-8 rounded-2xl shadow-lg border"
+            className="bg-white p-8 rounded-2xl shadow-lg border border-gray-300"
           >
 
             <h2 className="text-2xl font-bold mb-6">
@@ -193,37 +215,56 @@ const ContactPage = () => {
               </div>
             )}
 
+            <div
+              aria-hidden="true"
+              className="absolute -left-[9999px] h-px w-px overflow-hidden"
+            >
+              <label htmlFor="contact-website">Leave this field empty</label>
+              <input
+                id="contact-website"
+                type="text"
+                name="website"
+                tabIndex={-1}
+                autoComplete="off"
+                value={formData.website}
+                onChange={handleInputChange}
+              />
+            </div>
+
             {/* NAME EMAIL */}
             <div className="grid md:grid-cols-2 gap-4 mb-4">
               <input
                 type="text"
                 name="name"
                 required
+                maxLength={100}
                 placeholder="Full Name *"
                 value={formData.name}
                 onChange={handleInputChange}
-                className="w-full px-4 py-3 rounded-xl border border-sky-200 focus:ring-2 focus:ring-sky-400 outline-none"
+                className="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-blue-400 outline-none"
               />
-              {/* The 'required' attribute has been removed below */}
               <input
                 type="email"
                 name="email"
-                placeholder="Email"
+                maxLength={254}
+                placeholder="Email Address *"
                 value={formData.email}
                 onChange={handleInputChange}
-                className="w-full px-4 py-3 rounded-xl border border-sky-200 focus:ring-2 focus:ring-sky-400 outline-none"
+                className="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-blue-400 outline-none"
               />
             </div>
 
             {/* PHONE ADDRESS */}
             <div className="grid md:grid-cols-2 gap-4 mb-4">
-              <input type="tel" name="phone" required placeholder="Contact Number *"
+              <input type="tel" name="phone" required inputMode="numeric" pattern="[0-9]{10}"
+                minLength={10} maxLength={10} autoComplete="tel-national"
+                title="Enter a 10-digit mobile number" placeholder="10-digit Contact Number *"
                 value={formData.phone} onChange={handleInputChange}
-                className="w-full px-4 py-3 rounded-xl border border-sky-200 focus:ring-2 focus:ring-sky-400 outline-none"
+                className="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-blue-400 outline-none"
               />
-              <input type="text" name="address" required placeholder="Site Address *"
+              <input type="text" name="address" required maxLength={300} placeholder="Site Address *"
                 value={formData.address} onChange={handleInputChange}
-                className="w-full px-4 py-3 rounded-xl border border-sky-200 focus:ring-2 focus:ring-sky-400 outline-none"
+                className="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-blue-400 outline-none"
               />
             </div>
 
@@ -240,9 +281,9 @@ const ContactPage = () => {
                     type="button"
                     key={service.id}
                     onClick={() => handleServiceToggle(service.id)}
-                    className={`flex flex-col items-center p-3 rounded-xl border text-xs ${formData.serviceInterest.includes(service.id)
-                        ? 'bg-sky-100 border-sky-400 text-sky-700'
-                        : 'border-sky-200 hover:bg-sky-50'
+                    className={`flex flex-col items-center p-3 rounded-xl cursor-pointer border border-gray-300 text-xs ${formData.serviceInterest.includes(service.id)
+                        ? 'bg-[#155dfc25] border-[#155dfc] text-[#155dfc]'
+                        : 'border-gray-300 hover:bg-[#155dfc15]'
                       }`}
                   >
                     {service.icon}
@@ -256,7 +297,9 @@ const ContactPage = () => {
             <textarea
               name="message"
               rows={4}
-              placeholder="Project Details"
+              required
+              maxLength={3000}
+              placeholder="Project Requirements *"
               value={formData.message}
               onChange={handleInputChange}
               className="w-full px-4 py-3 rounded-xl border border-sky-200 focus:ring-2 focus:ring-sky-400 outline-none mb-4"
@@ -265,10 +308,14 @@ const ContactPage = () => {
             {/* SUBMIT */}
             <button
               type="submit"
-              disabled={isSubmitting}
-              className="w-full py-3 bg-sky-500 text-white rounded-xl hover:bg-sky-600 transition"
+              disabled={isSubmitting || cooldownSeconds > 0}
+              className="w-full py-3 bg-[#155dfc] text-white rounded-full hover:bg-[#2d6bf3] disabled:cursor-not-allowed disabled:opacity-60 transition"
             >
-              {isSubmitting ? "Sending..." : "Submit Request"}
+              {isSubmitting
+                ? "Sending..."
+                : cooldownSeconds > 0
+                  ? `Please wait (${cooldownSeconds}s)`
+                  : "Submit Request"}
             </button>
 
           </form>
@@ -278,9 +325,9 @@ const ContactPage = () => {
       {/* FLOATING BUTTON */}
       <a
         href="tel:9130073387"
-        className="fixed bottom-5 right-5 z-[9999] w-16 h-16 bg-red-500 text-white rounded-full shadow-2xl flex items-center justify-center hover:bg-red-600 hover:scale-110 transition animate-pulse"
+        className="fixed bottom-5 right-5 z-[9999] w-12 h-12 bg-[#155dfc] text-white rounded-full shadow-2xl flex items-center justify-center hover:bg-[#2d6bf3] hover:scale-110 transition animate-pulse"
       >
-        <Phone size={26} />
+        <Phone size={22} />
       </a>
 
     </div>

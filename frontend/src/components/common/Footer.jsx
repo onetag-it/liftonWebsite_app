@@ -208,11 +208,14 @@ export default function Footer() {
             <div className="space-y-3">
               <div className="flex items-center gap-3 text-[#525252] text-[14px]">
                 <LocationOn style={{ fontSize: 18, color: '#155dfc' }} />
-                <span>Plot no. 28, Lifton Tower, Koradi<br/> Road,  Mankapur, Nagpur,<br /> 440030  India</span>
+                <span>Plot no. 27 , Lifton Tower, <br />
+                  koradi road, mankapur , NAGPUR - 440030</span>
               </div>
               <div className="flex items-center gap-3 text-[#525252] text-[14px]">
                 <Phone style={{ fontSize: 18, color: '#155dfc' }} />
-                <span>+91 91300 73387</span>
+                <a href="tel:9822922485" className="block text-sm text-gray-600">+91 9822922485</a>,
+                <a href="tel:9130073387" className="block text-sm text-gray-600">+91 9130073387</a>
+
               </div>
               <div className="flex items-center gap-3 text-[#525252] text-[14px]">
                 <AccessTime style={{ fontSize: 18, color: '#155dfc' }} />
@@ -323,11 +326,11 @@ export default function Footer() {
       </div>
 
       {/* ── Developer Credit ── */}
-      <div className='w-full py-7 border-t border-gray-300 text-center'>
+      {/* <div className='w-full py-7 border-t border-gray-300 text-center'>
         <p className="text-[#121212] text-[14px]">
           Developed & Maintained by <span className="font-semibold text-[#f00800]">Team@ OneTagIT</span>
         </p>
-      </div>
+      </div> */}
 
     </footer>
   )

@@ -1,5 +1,6 @@
 import { handleImageError, imageUrl, brandFallback } from "../../config/images";
 import React, { useState, useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import productsData from '../../components/Data/productsData';
 import { motion, AnimatePresence } from 'framer-motion';
 const Logo = imageUrl("logos/Logo.svg");
@@ -70,10 +71,13 @@ const ThreeDIconBadge = ({
 // ============================================
 // PRODUCT CARD
 // ============================================
-const ProductCard = ({ product, index, onOpenSpecs }) => {
-  // activeSubCatIndex: -1 means "Main / Overview" mode (starting default)
-  const [activeSubCatIndex, setActiveSubCatIndex] = useState(-1);
+const ProductCard = ({ product, index, onOpenSpecs, initialSubCategory }) => {
   const subCategories = product.subCategories || [];
+  const [activeSubCatIndex, setActiveSubCatIndex] = useState(() =>
+    subCategories.findIndex((subCategory) =>
+      subCategory.name.toLowerCase() === initialSubCategory?.toLowerCase()
+    )
+  );
   const hasSubCategories = subCategories.length > 0;
   
   // If activeSubCatIndex === -1, use parent product info; otherwise use the selected subcategory
@@ -113,6 +117,7 @@ const ProductCard = ({ product, index, onOpenSpecs }) => {
 
   return (
     <motion.div
+      id={product.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}
       data-index={index}
       className={`product-row grid grid-cols-1 lg:grid-cols-12 gap-8 bg-white/70 backdrop-blur-md border border-gray-200/80 p-6 md:p-8 rounded-[36px] shadow-[0_15px_40px_rgba(0,0,0,0.03)] hover:shadow-[0_25px_60px_rgba(0,0,0,0.06)] transition-all duration-500 ${
         index % 2 === 1 ? 'lg:[&>*:first-child]:order-2' : ''
@@ -363,9 +368,22 @@ const ProductCard = ({ product, index, onOpenSpecs }) => {
 // MAIN PAGE & SPECIFICATION MODAL
 // ============================================
 const Products = () => {
+  const location = useLocation();
   const [selectedProduct, setSelectedProduct] = useState(null);
+  const initialSubCategory = new URLSearchParams(location.search).get('subcategory');
   // -1 indicates Overview
   const [modalSubIndex, setModalSubIndex] = useState(-1);
+
+  useEffect(() => {
+    const targetId = decodeURIComponent(location.hash.slice(1));
+    if (!targetId) return undefined;
+
+    const timeoutId = window.setTimeout(() => {
+      document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 0);
+
+    return () => window.clearTimeout(timeoutId);
+  }, [location.hash]);
 
   // Sync subcategory index when modal opens
   useEffect(() => {
@@ -382,16 +400,16 @@ const Products = () => {
   const modalImages = activeModalSub?.images || selectedProduct?.images || [selectedProduct?.img].filter(Boolean);
 
   return (
-    <div className="bg-[#fcfbf9] text-[#0d0d0d] font-sans relative min-h-screen">
+    <div className="bg-[#ffffff] text-[#0d0d0d] font-sans relative min-h-screen">
       {/* Background Watermark */}
-      <img
+      {/* <img
         onError={handleImageError}
         loading="eager"
         data-image-fallback={brandFallback}
         src={Logo}
         alt="Lifton Logo"
         className="fixed inset-0 w-[95vw] mx-auto top-1/2 bottom-1/2 transform -translate-y-1/2 h-auto object-cover opacity-[0.06] select-none pointer-events-none -z-10"
-      />
+      /> */}
 
       {/* Hero Header */}
       <section className="pt-24 pb-16 px-6 flex flex-col items-center justify-center text-center relative">
@@ -417,6 +435,7 @@ const Products = () => {
             key={p.n || i}
             product={p}
             index={i}
+            initialSubCategory={initialSubCategory}
             onOpenSpecs={setSelectedProduct}
           />
         ))}

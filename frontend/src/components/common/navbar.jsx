@@ -10,7 +10,7 @@ const navLinks = [
   { label: 'About', href: '/about' },
   { label: 'Products', href: '/products' },
   { label: 'Services', href: '/services' },
-  { label: 'Updates', href: '/updates' },
+  // { label: 'Updates', href: '/updates' },
   { label: 'Gallery', href: '/gallery' },
   { label: 'Careers', href: '/careers' }, // ✅ Added Careers link to the navbar
   { label: 'Contact', href: '/contact' },
@@ -126,7 +126,7 @@ export default function Navbar() {
               animate={{ clipPath: 'circle(150% at calc(100% - 44px) 36px)', opacity: 1 }}
               exit={{ clipPath: 'circle(0% at calc(100% - 44px) 36px)', opacity: 0 }}
               transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1] }}
-              className="fixed top-4 left-1/2 -translate-x-1/2 w-[94vw] max-w-[480px] h-[calc(100vh-2rem)] z-50 flex flex-col bg-white backdrop-blur-xl rounded-[2.5rem] shadow-2xl overflow-hidden border border-gray-100"
+              className="fixed top-4 left-1/2 -translate-x-1/2 w-[94vw] max-w-[480px] h-fit max-h-[calc(100dvh-2rem)] z-50 flex flex-col bg-white backdrop-blur-xl rounded-[2.5rem] shadow-2xl overflow-hidden border border-gray-100"
             >
               {/* Header */}
               <div className="flex items-center justify-between p-4 border-b border-gray-100">

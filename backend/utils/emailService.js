@@ -7,6 +7,12 @@ let transporter = null;
 
 const getTransporter = () => {
   if (!transporter) {
+    const requiredSettings = ['SMTP_HOST', 'SMTP_USER', 'SMTP_PASS', 'EMAIL_TO'];
+    const missingSettings = requiredSettings.filter((setting) => !process.env[setting]);
+    if (missingSettings.length) {
+      throw new Error(`Missing email configuration: ${missingSettings.join(', ')}`);
+    }
+
     transporter = nodemailer.createTransport({
       host: process.env.SMTP_HOST,
       port: parseInt(process.env.SMTP_PORT) || 587,
@@ -33,34 +39,34 @@ const getTransporter = () => {
   return transporter;
 };
 
-// ✅ Removed floorCount parameter
-const sendContactEmail = async ({ name, email, phone, address, buildingType, serviceInterest, message }) => {
-  const inquiryType = buildingType || 'Elevator services';
+const sendContactEmail = async ({ name, email, phone, address, serviceInterest, message }) => {
+  const serviceLabels = { new: 'New Order', repair: 'Repair & Maintenance', amc: 'AMC' };
+  const selectedServices = serviceInterest.map((service) => serviceLabels[service] || service);
   const replyLink = email ? 'mailto:' + encodeURIComponent(email) : '';
   const mailOptions = {
     from: `"Lifton Website Inquiry" <${process.env.SMTP_USER}>`,
-    to: process.env.EMAIL_TO || process.env.SMTP_USER,
+    to: process.env.EMAIL_TO,
     cc: process.env.EMAIL_CC || undefined,
     replyTo: email || undefined,
-    // ✅ Removed emoji from subject
-    subject: `New Inquiry for -- ${inquiryType.toUpperCase()} - ${name}`,
+    subject: 'New Website Inquiry',
     
-    // ✅ Plain text version - no emojis, no floorCount
     text: `
 New inquiry received from Lifton Elevators website:
 
 Name: ${name}
 Email: ${email || "Not provided"}
-${phone ? "Phone: " + phone + "\n" : ""}${address ? "Site address: " + address + "\n" : ""}Inquiry: ${inquiryType}
-${serviceInterest?.length ? `Services Interested: ${serviceInterest.join(', ')}\n` : ''}
-Message: ${message || 'No additional details provided'}
+Phone: ${phone}
+Site address: ${address}
+Services Interested: ${selectedServices.join(', ')}
+
+Project requirements:
+${message}
 
 ---
 Sent from Lifton Elevators Website
 ${new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })}
     `.trim(),
     
-    // ✅ HTML version - professional, no emojis, no floorCount
     html: `
 <!DOCTYPE html>
 <html>
@@ -77,7 +83,7 @@ ${new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })}
           <!-- Header -->
           <tr>
             <td style="background: linear-gradient(135deg, #155dfc 0%, #0f46c7 100%); padding: 28px 24px; text-align: center;">
-              <h1 style="margin: 0; color: white; font-size: 22px; font-weight: 700;">New Inquiry: ${inquiryType.toUpperCase()}</h1>
+              <h1 style="margin: 0; color: white; font-size: 22px; font-weight: 700;">New Website Inquiry</h1>
               <p style="margin: 8px 0 0 0; color: rgba(255,255,255,0.95); font-size: 14px;">Lifton Elevators Website</p>
             </td>
           </tr>
@@ -100,36 +106,34 @@ ${new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })}
                 </tr>
                 <tr>
                   <td style="padding: 10px 0; border-bottom: 1px solid #e5e7eb;">
-                    <span style="color: #6b7280; font-size: 13px; font-weight: 600; display: block; margin-bottom: 3px;">Building Type</span>
-                    <span style="color: #111827; font-size: 16px; font-weight: 600; text-transform: capitalize;">${escapeHtml(inquiryType)}</span>
+                    <span style="color: #6b7280; font-size: 13px; font-weight: 600; display: block; margin-bottom: 3px;">Phone</span>
+                    <span style="color: #111827; font-size: 16px;">${escapeHtml(phone)}</span>
                   </td>
                 </tr>
-                ${[["Phone", phone], ["Site address", address]].filter(([, value]) => value).map(([label, value]) => `
                 <tr>
                   <td style="padding: 10px 0; border-bottom: 1px solid #e5e7eb;">
-                    <strong>${label}:</strong> ${escapeHtml(value)}
+                    <span style="color: #6b7280; font-size: 13px; font-weight: 600; display: block; margin-bottom: 3px;">Site address</span>
+                    <span style="color: #111827; font-size: 16px;">${escapeHtml(address)}</span>
                   </td>
-                </tr>`).join("")}
-                ${serviceInterest?.length ? `
+                </tr>
                 <tr>
                   <td style="padding: 10px 0; border-bottom: 1px solid #e5e7eb;">
                     <span style="color: #6b7280; font-size: 13px; font-weight: 600; display: block; margin-bottom: 3px;">Services Interested</span>
-                    <span style="color: #111827; font-size: 16px;">${serviceInterest.map(escapeHtml).join(', ')}</span>
+                    <span style="color: #111827; font-size: 16px;">${selectedServices.map(escapeHtml).join(', ')}</span>
                   </td>
-                </tr>` : ''}
-                ${message ? `
+                </tr>
                 <tr>
                   <td style="padding: 14px 0 8px 0;">
-                    <span style="color: #6b7280; font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px;">Message</span>
+                    <span style="color: #6b7280; font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px;">Project requirements</span>
                     <div style="background: #f9fafb; padding: 14px; border-radius: 6px; color: #374151; font-size: 15px; line-height: 1.6; white-space: pre-wrap;">${escapeHtml(message)}</div>
                   </td>
-                </tr>` : ''}
+                </tr>
               </table>
               
               ${email ? `<table role="presentation" style="margin-top: 24px; width: 100%;">
                 <tr>
                   <td align="center">
-                    <a href="${replyLink}?subject=${encodeURIComponent("Re: Inquiry - " + inquiryType + " - " + name)}"
+                    <a href="${replyLink}?subject=${encodeURIComponent("Re: Website Inquiry - " + name)}"
                        style="display: inline-block; background: #155dfc; color: white; padding: 12px 28px; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 14px;">
                       Reply to ${escapeHtml(name)}
                     </a>

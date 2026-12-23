@@ -15,6 +15,17 @@ const contactLimiter = rateLimit({
   }
 });
 
-router.post('/', contactLimiter, handleContactForm);
+const requireJsonBody = (req, res, next) => {
+  if (!req.is('application/json')) {
+    return res.status(415).json({
+      success: false,
+      message: 'Contact inquiries must be submitted as JSON.',
+    });
+  }
+
+  return next();
+};
+
+router.post('/', contactLimiter, requireJsonBody, handleContactForm);
 
 module.exports = router;
