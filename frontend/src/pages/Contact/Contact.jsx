@@ -274,20 +274,20 @@ const ContactPage = () => {
               <div className="grid grid-cols-3 gap-3">
                 {[
                   { id: 'new', label: 'New Order', icon: <Zap size={18} /> },
-                  { id: 'repair', label: 'Repair&Maintainace', icon: <Sliders size={18} /> },
+                  { id: 'repair', label: 'Repair & Maintenance', icon: <Sliders size={18} /> },
                   { id: 'amc', label: 'AMC', icon: <Shield size={18} /> }
                 ].map(service => (
                   <button
                     type="button"
                     key={service.id}
                     onClick={() => handleServiceToggle(service.id)}
-                    className={`flex flex-col items-center p-3 rounded-xl cursor-pointer border border-gray-300 text-xs ${formData.serviceInterest.includes(service.id)
+                    className={`flex flex-col items-center justify-center gap-1 min-w-0 p-2 sm:p-3 rounded-xl cursor-pointer border border-gray-300 text-xs text-center ${formData.serviceInterest.includes(service.id)
                         ? 'bg-[#155dfc25] border-[#155dfc] text-[#155dfc]'
                         : 'border-gray-300 hover:bg-[#155dfc15]'
                       }`}
                   >
                     {service.icon}
-                    {service.label}
+                    <span className="max-w-full break-words leading-tight">{service.label}</span>
                   </button>
                 ))}
               </div>

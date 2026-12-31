@@ -253,12 +253,10 @@ const getIcon = (iconName, props) => {
 export const HeroSection = () => (
   <div className="relative min-h-screen h-full w-full overflow-hidden flex items-center">
     <div
-      className="absolute inset-0 z-0"
+      className="absolute inset-0 z-0 bg-cover bg-right xl:bg-center"
       style={{
         backgroundImage: `url("${Cover_Image}")`,
         backgroundColor: "#0A1D56",
-        backgroundSize: "cover",
-        backgroundPosition: "center",
       }}
     />
     <div className="absolute inset-0 bg-black/40 z-1" />
