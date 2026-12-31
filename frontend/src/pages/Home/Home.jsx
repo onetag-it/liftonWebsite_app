@@ -1,8 +1,9 @@
-import { imageUrl } from "../../config/images";
+import { handleImageError, imageUrl } from "../../config/images";
 import React, { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import {
   ArrowRight,
+  ChevronDown,
   Shield,
   TrendingUp,
   Clock,
@@ -22,7 +23,7 @@ import {
   Rocket,
   Handshake,
 } from "lucide-react";
-import { motion, useScroll, useTransform, useInView } from "framer-motion";
+import { AnimatePresence, motion, useScroll, useTransform, useInView } from "framer-motion";
 import WhyChooseUsSectionData from "../../components/Data/WhyChooseUsSection";
 const Cover_Image = imageUrl("images/Cover_background/Cover_background1.jpg");
 
@@ -448,6 +449,11 @@ export const WhyChooseUsSection = () => {
   const { scrollYProgress } = useScroll();
   const y1 = useTransform(scrollYProgress, [0, 1], [0, -150]);
   const y2 = useTransform(scrollYProgress, [0, 1], [0, 150]);
+  const [openAccordions, setOpenAccordions] = useState({});
+
+  const toggleAccordion = (idx) => {
+    setOpenAccordions((prev) => ({ ...prev, [idx]: !prev[idx] }));
+  };
 
   return (
     <section
@@ -481,28 +487,104 @@ export const WhyChooseUsSection = () => {
           <div className="w-20 h-1.5 mx-auto rounded-full" style={{ backgroundColor: BRAND }} />
         </motion.div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
-          {WhyChooseUsSectionData.map((f, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.1, duration: 0.5 }}
-              className="group relative bg-white rounded-[40px] p-10 shadow-lg border transition-all duration-500 cursor-pointer overflow-hidden hover:-translate-y-2"
-              style={{ borderColor: "#f1f5f9", "--current-icon-bg": f.bgColor }}
-            >
-              <div
-                className="w-16 h-16 rounded-2xl flex items-center justify-center mb-8 transition-transform duration-300 group-hover:scale-110"
-                style={{ background: "var(--current-icon-bg)" }}
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto items-start">
+          {WhyChooseUsSectionData.map((f, i) => {
+            const isOpen = Boolean(openAccordions[i]);
+
+            return (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1, duration: 0.5 }}
+                onClick={f.isAccordion ? () => toggleAccordion(i) : undefined}
+                className={`group relative bg-white rounded-[40px] p-10 shadow-lg border transition-all duration-500 overflow-hidden hover:-translate-y-2 md:min-h-[310px] flex flex-col ${
+                  f.isAccordion ? "cursor-pointer" : ""
+                }`}
+                style={{ borderColor: "#f1f5f9", "--current-icon-bg": f.bgColor }}
               >
-                {getIcon(f.iconName, { className: "w-8 h-8", style: { color: f.accentColor } })}
-              </div>
-              <h3 className="text-xl font-bold mb-4">{f.title}</h3>
-              <p className="text-gray-500 text-sm leading-relaxed">{f.description}</p>
-              <div className="absolute inset-0 bg-gradient-to-br from-white/0 to-white/20 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
-            </motion.div>
-          ))}
+                {f.image ? (
+                  <div
+                    className="w-full h-24 rounded-2xl flex items-center justify-center p-2 mb-5 transition-transform duration-300 group-hover:scale-105"
+                    style={{ background: "var(--current-icon-bg)" }}
+                  >
+                    <img
+                      onError={handleImageError}
+                      loading="lazy"
+                      src={f.image}
+                      alt={f.title}
+                      className="max-h-full w-auto object-contain"
+                    />
+                  </div>
+                ) : (
+                  <div
+                    className="w-16 h-16 rounded-2xl flex items-center justify-center mb-6 transition-transform duration-300 group-hover:scale-110"
+                    style={{ background: "var(--current-icon-bg)" }}
+                  >
+                    {getIcon(f.iconName, { className: "w-8 h-8", style: { color: f.accentColor } })}
+                  </div>
+                )}
+
+                <h3 className="text-xl font-bold mb-3">{f.title}</h3>
+
+                {f.isAccordion ? (
+                  <div className="flex-1 flex flex-col justify-between">
+                    {f.showPreview ? (
+                      <motion.div
+                        layout="position"
+                        transition={{ duration: 0.25, ease: "easeOut" }}
+                      >
+                        <p
+                          className={`text-gray-500 text-sm leading-relaxed ${
+                            isOpen ? "" : "line-clamp-2"
+                          }`}
+                        >
+                          {f.description}
+                        </p>
+                      </motion.div>
+                    ) : (
+                      <AnimatePresence initial={false}>
+                        {isOpen && (
+                          <motion.div
+                            initial={{ height: 0, opacity: 0 }}
+                            animate={{ height: "auto", opacity: 1 }}
+                            exit={{ height: 0, opacity: 0 }}
+                            transition={{ duration: 0.25, ease: "easeOut" }}
+                            className="overflow-hidden"
+                          >
+                            <p className="text-gray-500 text-sm leading-relaxed">{f.description}</p>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    )}
+
+                    <div className="pt-3 mt-auto">
+                      <button
+                        type="button"
+                        aria-expanded={isOpen}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          toggleAccordion(i);
+                        }}
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-[#155dfc] hover:text-[#0f46c7] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#155dfc]/40 rounded cursor-pointer"
+                      >
+                        <span>{isOpen ? "Read Less" : "Read More"}</span>
+                        <ChevronDown
+                          className="w-4 h-4 transition-transform duration-300"
+                          style={{ transform: isOpen ? "rotate(180deg)" : "rotate(0deg)" }}
+                        />
+                      </button>
+                    </div>
+                  </div>
+                ) : (
+                  <p className="text-gray-500 text-sm leading-relaxed">{f.description}</p>
+                )}
+
+                <div className="absolute inset-0 bg-gradient-to-br from-white/0 to-white/20 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
+              </motion.div>
+            );
+          })}
         </div>
       </div>
     </section>

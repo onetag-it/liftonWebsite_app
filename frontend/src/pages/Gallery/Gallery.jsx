@@ -9,7 +9,7 @@ import {
   ChevronLeft, ChevronRight, Lock
 } from 'lucide-react';
 
-const Hero = imageUrl("images/Cover_background/Cover_background1.jpg");
+const Hero = imageUrl("images/Cover_background/gallery_hero.webp");
 const homeImg = imageUrl("Product/Home.jpeg");
 
 // 1. Fire Rated Doors
@@ -490,9 +490,9 @@ export const catalogData = {
         images: ssCabinImages.length
           ? ssCabinImages
           : [
-              'https://placehold.co/800x600/64748b/ffffff?text=SS+Silver+Finish+Cabin+1',
-              'https://placehold.co/800x600/94a3b8/ffffff?text=SS+Silver+Finish+Cabin+2',
-            ],
+            'https://placehold.co/800x600/64748b/ffffff?text=SS+Silver+Finish+Cabin+1',
+            'https://placehold.co/800x600/94a3b8/ffffff?text=SS+Silver+Finish+Cabin+2',
+          ],
         type: 'Stainless Steel Cabin',
         specs: {
           finish: 'SS 304 / 316 Satin Hairline & Mirror',
@@ -1157,15 +1157,23 @@ const filterTabs = [
   { id: 'powder_coated_shades', label: 'Powder Coat Shades', icon: Palette },
 ];
 
-const Button = ({ children, variant = 'primary', className = '', ...props }) => {
+const Button = ({ children, variant = 'primary', className = '', href, ...props }) => {
   const baseStyle = "px-6 py-3 rounded-full font-semibold transition-all duration-300 flex items-center gap-2";
   const variants = {
     primary: "bg-[#0040c1] text-white hover:bg-blue-700 shadow-lg shadow-blue-500/30",
     secondary: "bg-white text-gray-900 border border-gray-200 hover:bg-gray-50",
     outline: "border-2 border-white text-white hover:bg-white hover:text-gray-900"
   };
+  const classes = `${baseStyle} ${variants[variant]} ${className}`;
+  if (href) {
+    return (
+      <a href={href} className={classes} {...props}>
+        {children}
+      </a>
+    );
+  }
   return (
-    <button className={`${baseStyle} ${variants[variant]} ${className}`} {...props}>
+    <button className={classes} {...props}>
       {children}
     </button>
   );
@@ -1179,8 +1187,8 @@ const ProductCard = ({ product, onOpen }) => {
   const cardImages = product.images?.length
     ? product.images
     : product.image
-    ? [product.image]
-    : [];
+      ? [product.image]
+      : [];
 
   useEffect(() => {
     if (!isHovered || cardImages.length <= 1 || product.hex) return;
@@ -1238,9 +1246,8 @@ const ProductCard = ({ product, onOpen }) => {
               {cardImages.slice(0, 6).map((_, idx) => (
                 <span
                   key={idx}
-                  className={`h-1.5 rounded-full transition-all ${
-                    cardImageIndex === idx ? 'w-3 bg-white' : 'w-1.5 bg-white/50'
-                  }`}
+                  className={`h-1.5 rounded-full transition-all ${cardImageIndex === idx ? 'w-3 bg-white' : 'w-1.5 bg-white/50'
+                    }`}
                 />
               ))}
             </div>
@@ -1303,8 +1310,8 @@ export default function LiftGallery() {
   const modalImages = selectedProduct?.images?.length
     ? selectedProduct.images
     : selectedProduct?.image
-    ? [selectedProduct.image]
-    : [];
+      ? [selectedProduct.image]
+      : [];
 
   // Automatic image slideshow inside Quick View modal (pauses on hover)
   useEffect(() => {
@@ -1342,7 +1349,7 @@ export default function LiftGallery() {
 
   return (
     <div className="min-h-screen bg-gray-50 font-sans text-gray-800">
-      
+
       {/* 1. HERO SECTION */}
       <section className="relative h-[520px] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0">
@@ -1385,9 +1392,8 @@ export default function LiftGallery() {
                 <button
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`flex items-center gap-2 whitespace-nowrap px-5 py-2 rounded-full text-sm font-medium transition-all ${
-                    activeTab === tab.id ? 'bg-[#0040c1] text-white shadow-md' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
-                  }`}
+                  className={`flex items-center gap-2 whitespace-nowrap px-5 py-2 rounded-full text-sm font-medium transition-all ${activeTab === tab.id ? 'bg-[#0040c1] text-white shadow-md' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                    }`}
                 >
                   <tab.icon size={16} />
                   {tab.label}
@@ -1461,8 +1467,14 @@ export default function LiftGallery() {
             Our engineering team will help you configure the right doors, security systems, and SS/RAL shades matching your building architecture.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button variant="secondary" className="justify-center text-sm">Request Technical Consultation</Button>
-            <Button variant="outline" className="justify-center border-blue-200 text-blue-50 hover:bg-blue-700 hover:text-white text-sm">
+            <Button href="tel:9130073387" variant="secondary" className="justify-center text-sm">Request Technical Consultation</Button>
+            <Button
+              href="https://wa.me/919130073387"
+              target="_blank"
+              rel="noopener noreferrer"
+              variant="outline"
+              className="justify-center border-blue-200 text-blue-50 hover:bg-blue-700 hover:text-black text-sm"
+            >
               <MessageCircle size={18} /> WhatsApp Inquiry
             </Button>
           </div>
@@ -1575,11 +1587,10 @@ export default function LiftGallery() {
                             key={idx}
                             type="button"
                             onClick={() => setActiveImageIndex(idx)}
-                            className={`w-14 h-14 rounded-xl overflow-hidden shrink-0 border-2 transition-all bg-slate-50 ${
-                              activeImageIndex === idx
-                                ? 'border-[#0040c1] ring-2 ring-blue-100 scale-105 opacity-100'
-                                : 'border-gray-200 opacity-60 hover:opacity-100'
-                            }`}
+                            className={`w-14 h-14 rounded-xl overflow-hidden shrink-0 border-2 transition-all bg-slate-50 ${activeImageIndex === idx
+                              ? 'border-[#0040c1] ring-2 ring-blue-100 scale-105 opacity-100'
+                              : 'border-gray-200 opacity-60 hover:opacity-100'
+                              }`}
                           >
                             <img
                               onError={handleImageError}
@@ -1634,11 +1645,10 @@ export default function LiftGallery() {
                               setPaletteTab('ss');
                               setSelectedSwatch(doorColorPalettes.ss.colors[0]);
                             }}
-                            className={`px-3 py-1 rounded-md text-[11px] font-bold transition-all ${
-                              paletteTab === 'ss'
-                                ? 'bg-[#0040c1] text-white shadow-sm'
-                                : 'text-gray-600 hover:text-gray-900'
-                            }`}
+                            className={`px-3 py-1 rounded-md text-[11px] font-bold transition-all ${paletteTab === 'ss'
+                              ? 'bg-[#0040c1] text-white shadow-sm'
+                              : 'text-gray-600 hover:text-gray-900'
+                              }`}
                           >
                             SS Finishes (14)
                           </button>
@@ -1648,11 +1658,10 @@ export default function LiftGallery() {
                               setPaletteTab('ms');
                               setSelectedSwatch(doorColorPalettes.ms.colors[0]);
                             }}
-                            className={`px-3 py-1 rounded-md text-[11px] font-bold transition-all ${
-                              paletteTab === 'ms'
-                                ? 'bg-[#0040c1] text-white shadow-sm'
-                                : 'text-gray-600 hover:text-gray-900'
-                            }`}
+                            className={`px-3 py-1 rounded-md text-[11px] font-bold transition-all ${paletteTab === 'ms'
+                              ? 'bg-[#0040c1] text-white shadow-sm'
+                              : 'text-gray-600 hover:text-gray-900'
+                              }`}
                           >
                             MS Powder Coat (14)
                           </button>
@@ -1668,11 +1677,10 @@ export default function LiftGallery() {
                               type="button"
                               onClick={() => setSelectedSwatch(swatch)}
                               title={`${swatch.name} (${swatch.hex})`}
-                              className={`h-8 w-full rounded-lg border transition-all ${
-                                isSelected
-                                  ? 'ring-2 ring-[#0040c1] ring-offset-1 scale-105 border-white shadow-sm'
-                                  : 'border-gray-300 hover:scale-105'
-                              }`}
+                              className={`h-8 w-full rounded-lg border transition-all ${isSelected
+                                ? 'ring-2 ring-[#0040c1] ring-offset-1 scale-105 border-white shadow-sm'
+                                : 'border-gray-300 hover:scale-105'
+                                }`}
                               style={{ background: swatch.gradient || swatch.hex }}
                               aria-label={swatch.name}
                             />

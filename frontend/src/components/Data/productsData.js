@@ -3,8 +3,15 @@ const HomeElevator = imageUrl("Product/Home Lift.webp");
 const MRL = imageUrl("Product/MRL_LIFT.webp");
 const MR = imageUrl("Product/machine_room.webp");
 const Panoramic = imageUrl("Product/PANOROMIC.webp");
+const Panoramic2 = imageUrl("Product/Panoramic 2.webp");
 const Hospital = imageUrl("Product/hospital lift 1.webp");
+const Hospital2 = imageUrl("Product/hospital lift 2.webp");
 const Car = imageUrl("Product/Car Lift 2.webp");
+const Car2 = imageUrl("Product/Car Lift 3.webp");
+const Car3 = imageUrl("Product/Car Lift 4.webp");
+const Car4 = imageUrl("Product/Car Lift 5.webp");
+const Dumbwaiter1 = imageUrl("Product/Dumbwaiter 1.webp");
+const Dumbwaiter2 = imageUrl("Product/Dumbwaiter 2.webp");
 const Escalator = imageUrl("Product/Escalator.webp");
 const homeImg = imageUrl("Product/Home.jpeg");
 const passengerImg = imageUrl("Product/passenger.jpeg");
@@ -52,8 +59,8 @@ const productsData = [
         images: [
           HomeElevator,
           homeImg,
-          MR,
-          passengerImg
+          // MR,
+          // passengerImg
         ]
       },
       {
@@ -79,7 +86,7 @@ const productsData = [
       },
       {
         name: "Mini Machine Room Elevator",
-       cap: "4 to 8 Passengers (272 kg to 544 kg)",
+        cap: "4 to 8 Passengers (272 kg to 544 kg)",
         spd: "0.50 m/s to 1.5 m/s",
         desc: "A Mini Machine Room Elevator is a modern elevator solution designed with a compact machine room that requires significantly less space compared to conventional elevator systems. Combining the benefits of traditional machine room elevators with space-efficient technology, these elevators offer reliable performance, easy maintenance access, and optimized building space utilization.\n\nMini machine room elevators are ideal for residential, commercial, and mid-rise buildings where space efficiency, smooth operation, and cost-effective installation are essential. They deliver quiet performance, energy efficiency, and advanced safety features while maintaining high operational reliability.",
         feats: [
@@ -120,8 +127,7 @@ const productsData = [
     images: [
       MRL,
       passengerImg,
-      HomeElevator,
-      MR
+      HomeElevator
     ]
   },
   {
@@ -145,9 +151,9 @@ const productsData = [
     img: MR,
     images: [
       MR,
-      passengerImg,
-      MRL,
-      HomeElevator
+      // passengerImg,
+      // MRL,
+      // HomeElevator
     ]
   },
   {
@@ -171,9 +177,10 @@ const productsData = [
     img: Panoramic,
     images: [
       Panoramic,
-      passengerImg,
-      HomeElevator,
-      MRL
+      Panoramic2
+      // passengerImg,
+      // HomeElevator,
+      // MRL
     ],
     subCategories: [
       {
@@ -239,9 +246,7 @@ const productsData = [
     img: Hospital,
     images: [
       Hospital,
-      passengerImg,
-      MR,
-      MRL
+      Hospital2
     ],
     subCategories: [
       {
@@ -308,9 +313,9 @@ const productsData = [
     img: Car,
     images: [
       Car,
-      homeImg,
-      MR,
-      passengerImg
+      Car2,
+      Car3,
+      Car4
     ]
   },
   {
@@ -332,12 +337,10 @@ const productsData = [
     ac: "#7f8c8d",
     tag: "Utility",
     cat: "Service",
-    img: homeImg,
+    img: Dumbwaiter1,
     images: [
-      homeImg,
-      MR,
-      HomeElevator,
-      passengerImg
+      Dumbwaiter1,
+      Dumbwaiter2
     ]
   },
   {
@@ -361,10 +364,7 @@ const productsData = [
     cat: "Escalator",
     img: Escalator,
     images: [
-      Escalator,
-      Panoramic,
-      passengerImg,
-      homeImg
+      Escalator
     ]
   }
 ];

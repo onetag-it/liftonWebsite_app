@@ -1,17 +1,24 @@
 {
-  "sourceRevision": "e9d66c301491b77537e2e70972c52a4b3efadb83",
+  "sourceRevision": "78fcbba17ded81a4314c57338792234c43af36f3",
   "snapshots": [
     {
-      "tag": "images-e9d66c301491-1",
-      "revision": "1537bb6c714e5506c0a4227a02d8132534576489",
+      "tag": "images-78fcbba17ded-1",
+      "revision": "3c405490d2e9a50b98bfbefcb713a3a1739c62a1",
       "paths": [
         "Product/Car Lift 2.webp",
+        "Product/Car Lift 3.webp",
+        "Product/Car Lift 4.webp",
+        "Product/Car Lift 5.webp",
+        "Product/Dumbwaiter 1.webp",
+        "Product/Dumbwaiter 2.webp",
         "Product/Escalator.webp",
         "Product/Home Lift.webp",
         "Product/Home.jpeg",
         "Product/MRL_LIFT.webp",
         "Product/PANOROMIC.webp",
+        "Product/Panoramic 2.webp",
         "Product/hospital lift 1.webp",
+        "Product/hospital lift 2.webp",
         "Product/machine_room.webp",
         "Product/passenger.jpeg",
         "ceiling/floralmandalaceiling.webp",
@@ -26,6 +33,7 @@
         "images/Cover_background/Cover_background2.jpg",
         "images/Cover_background/Cover_background3.jpg",
         "images/Cover_background/Cover_background4.jpg",
+        "images/Cover_background/gallery_hero.webp",
         "images/Doors/COMMERCIAL LIFT.webp",
         "images/Doors/Fire Door 1.webp",
         "images/Doors/Fire Door 2.webp",
@@ -105,6 +113,7 @@
         "images/controls/tft-touch-1.webp",
         "images/controls/tft-touch-2.webp",
         "images/home_image.webp",
+        "images/make_in_india.webp",
         "logos/Deserve the trust .svg",
         "logos/Logo.svg"
       ]
